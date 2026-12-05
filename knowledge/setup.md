@@ -23,7 +23,8 @@ npm run build   # ends with "Complete!" when the environment works
 |---|---|
 | Run locally, with live reload | `npm run dev` (http://localhost:4321) |
 | Type-check pages and content | `npm run check` |
-| Test the download builders | `npm test` |
+| Test the download builders and copy measures | `npm test` |
+| Measure a sample of a brand's copy | `npm run measure -- sample.txt` |
 | Build the static site into `dist/` | `npm run build` |
 | Serve the built site | `npm run preview` |
 | Check conventions | `python3 knowledge/tools/adf.py check` |

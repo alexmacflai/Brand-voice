@@ -26,6 +26,7 @@ verified: 2026-12-05
 | Dimensions, traits and basis labels | `src/lib/taxonomy.ts` |
 | Guideline builder | `src/lib/exports.ts` |
 | Popular-trait rule | `src/lib/quick.ts` |
+| Copy measures for scoring | `src/lib/measure.ts`, run by `scripts/measure-copy.ts` |
 | Scale illustrations | `src/components/ScaleArt.astro` |
 | Browse page | `src/pages/index.astro` |
 | Brand page and its downloads | `src/pages/brands/[slug].astro`, `src/pages/brands/[slug]/guidelines.md.ts` |
