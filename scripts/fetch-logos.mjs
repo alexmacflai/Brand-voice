@@ -1,5 +1,8 @@
 // Fetches a logo for every brand that Simple Icons doesn't cover, from the
 // brand's own site: an SVG icon if it has one, else its largest touch icon.
+// When a site only has tiny favicons, it falls back to the brand's logo on
+// Wikidata (Wikimedia Commons), then the logo in the site's header. Those are
+// usually wordmarks, so they are saved as <slug>.mark.<ext> and shown whole.
 // Runs in CI (see .github/workflows/logos.yml); files land in public/logos/.
 // Existing files are kept, so a hand-picked logo is never overwritten.
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -12,6 +15,44 @@ const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (K
 
 const field = (text, key) => text.match(new RegExp(`^${key}:\\s*"?([^"\\n]+)"?`, 'm'))?.[1]?.trim();
 const attr = (tag, name) => tag.match(new RegExp(`${name}\\s*=\\s*["']([^"']+)["']`, 'i'))?.[1];
+
+// Pixel width of a PNG, WebP or JPEG, or 0 when it can't be read.
+function width(buf) {
+  if (buf.subarray(1, 4).toString() === 'PNG') return buf.readUInt32BE(16);
+  if (buf.subarray(0, 4).toString() === 'RIFF' && buf.subarray(8, 12).toString() === 'WEBP') {
+    const kind = buf.subarray(12, 16).toString();
+    if (kind === 'VP8X') return 1 + buf.readUIntLE(24, 3);
+    if (kind === 'VP8 ') return buf.readUInt16LE(26) & 0x3fff;
+    if (kind === 'VP8L') return 1 + (((buf[22] & 0x3f) << 8) | buf[21]);
+  }
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    for (let i = 2; i < buf.length - 9; ) {
+      if (buf[i] !== 0xff) break;
+      const m = buf[i + 1];
+      if (m >= 0xc0 && m <= 0xc3) return buf.readUInt16BE(i + 7);
+      i += 2 + buf.readUInt16BE(i + 2);
+    }
+  }
+  return 0;
+}
+const kindOf = (buf) =>
+  buf.subarray(1, 4).toString() === 'PNG' ? 'png'
+  : buf.subarray(8, 12).toString() === 'WEBP' ? 'webp'
+  : buf[0] === 0xff && buf[1] === 0xd8 ? 'jpg'
+  : buf.subarray(0, 600).toString().includes('<svg') ? 'svg'
+  : undefined;
+// An ICO file can hold PNG images: return the largest one, if any.
+function fromIco(buf) {
+  if (buf.readUInt16LE(0) !== 0 || buf.readUInt16LE(2) !== 1) return undefined;
+  let best;
+  for (let i = 0; i < buf.readUInt16LE(4); i++) {
+    const e = 6 + i * 16;
+    const size = buf[e] || 256;
+    const data = buf.subarray(buf.readUInt32LE(e + 12), buf.readUInt32LE(e + 12) + buf.readUInt32LE(e + 8));
+    if (data.subarray(1, 4).toString() === 'PNG' && (!best || size > best.size)) best = { size, data };
+  }
+  return best?.data;
+}
 
 async function get(url) {
   const res = await fetch(url, { headers: { 'user-agent': UA, accept: '*/*' }, redirect: 'follow', signal: AbortSignal.timeout(15000) });
@@ -39,12 +80,51 @@ function candidates(html, base) {
   return list.sort((a, b) => b.score - a.score);
 }
 
+// Wikipedia titles where the brand's name alone finds the wrong article.
+const wikiTitles = { Lush: 'Lush (company)', Surreal: 'Surreal (company)' };
+
+// The brand's logo (P154) on Wikidata, if the item's official website matches.
+async function wikidataLogo(name, domain, tried) {
+  try {
+    const title = wikiTitles[name] ?? name;
+    const page = await (await get(`https://en.wikipedia.org/w/api.php?action=query&prop=pageprops&redirects=1&format=json&titles=${encodeURIComponent(title)}`)).json();
+    const qid = Object.values(page.query?.pages ?? {})[0]?.pageprops?.wikibase_item;
+    if (!qid) { tried.push(`wikidata: no item for ${title}`); return []; }
+    const claims = (await (await get(`https://www.wikidata.org/wiki/Special:EntityData/${qid}.json`)).json()).entities[qid].claims;
+    const sites = (claims.P856 ?? []).map((c) => c.mainsnak.datavalue?.value ?? '');
+    const label = domain.split('.')[0];
+    if (!sites.some((u) => u.includes(label))) { tried.push(`wikidata ${qid}: website ${sites.join(' ') || 'missing'}`); return []; }
+    return (claims.P154 ?? []).map((c) => ({ url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(c.mainsnak.datavalue.value)}`, mark: true }));
+  } catch (e) { tried.push(`wikidata (${e.message})`); return []; }
+}
+
+// The logo in the site's header: an image or inline SVG marked as the logo.
+function headerLogo(html, base) {
+  const list = [];
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = m[0];
+    const src = attr(tag, 'src');
+    if (src && !src.startsWith('data:') && /logo/i.test(`${attr(tag, 'class')} ${attr(tag, 'alt')} ${attr(tag, 'id')} ${src}`)) {
+      list.push({ url: new URL(src.replace(/&amp;/g, '&'), base).href, mark: true });
+    }
+  }
+  const svgs = [
+    ...[...html.matchAll(/<svg\b[^>]*(?:logo|brand)[^>]*>[\s\S]*?<\/svg>/gi)].map((m) => m[0]),
+    ...[...html.matchAll(/<(?:a|div|span|h1)\b[^>]*(?:logo|brand)[^>]*>\s*(?:<[^s>][^>]*>\s*)*(<svg\b[\s\S]*?<\/svg>)/gi)].map((m) => m[1]),
+  ];
+  for (let svg of svgs) {
+    if (!/xmlns=/.test(svg)) svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    list.push({ url: `${base} (inline svg)`, body: Buffer.from(svg), mark: true });
+  }
+  return list.slice(0, 4);
+}
+
 const results = [];
 for (const file of readdirSync('brands').filter((f) => f.endsWith('.md'))) {
   const slug = file.replace(/\.md$/, '');
   const text = readFileSync(`brands/${file}`, 'utf8');
   if (field(text, 'logo')) continue; // Simple Icons covers it
-  if (['svg', 'png'].some((e) => existsSync(`${out}/${slug}.${e}`))) continue;
+  if (readdirSync(out).some((f) => f.startsWith(`${slug}.`))) continue;
   const domain = field(text, 'domain');
   let saved = false;
   let html = '';
@@ -61,17 +141,24 @@ for (const file of readdirSync('brands').filter((f) => f.endsWith('.md'))) {
     `https://icons.duckduckgo.com/ip3/${domain}.ico`,
   ].map((url) => ({ url, ext: 'png', score: 0 }));
   try {
-    for (const c of [...(html ? candidates(html, base) : []), ...fallbacks]) {
+    const name = field(text, 'name');
+    const marks = [...(await wikidataLogo(name, domain, tried)), ...(html ? headerLogo(html, base) : [])];
+    for (const c of [...(html ? candidates(html, base) : []), ...marks, ...fallbacks]) {
       try {
-        const res = await get(c.url);
-        const type = res.headers.get('content-type') ?? '';
-        const buf = Buffer.from(await res.arrayBuffer());
-        const isSvg = type.includes('svg') || buf.subarray(0, 300).toString().includes('<svg');
-        const isPng = buf.subarray(1, 4).toString() === 'PNG';
-        if (!isSvg && !isPng) { tried.push(`${c.url} (${type || 'unknown type'})`); continue; }
-        if (isPng && buf.readUInt32BE(16) < 96) { tried.push(`${c.url} (${buf.readUInt32BE(16)}px)`); continue; } // too small to show at 112px
-        const ext = isSvg ? 'svg' : 'png';
-        writeFileSync(`${out}/${slug}.${ext}`, buf);
+        let buf = c.body;
+        let type = 'inline svg';
+        if (!buf) {
+          const res = await get(c.url);
+          type = res.headers.get('content-type') ?? '';
+          buf = Buffer.from(await res.arrayBuffer());
+        }
+        buf = fromIco(buf) ?? buf;
+        const ext = type.includes('svg') ? 'svg' : kindOf(buf);
+        if (!ext) { tried.push(`${c.url} (${type || 'unknown type'})`); continue; }
+        if (ext !== 'svg' && !c.mark && width(buf) < 96) { tried.push(`${c.url} (${width(buf)}px)`); continue; } // too small to show at 112px
+        if (ext !== 'svg' && c.mark && width(buf) < 200) { tried.push(`${c.url} (${width(buf)}px wide)`); continue; }
+        if (ext === 'svg' && /<use\b/.test(buf.toString())) { tried.push(`${c.url} (svg points elsewhere)`); continue; }
+        writeFileSync(`${out}/${slug}${c.mark ? '.mark' : ''}.${ext}`, buf);
         sources[slug] = c.url;
         results.push(`ok   ${slug} ${c.url}`);
         saved = true;
