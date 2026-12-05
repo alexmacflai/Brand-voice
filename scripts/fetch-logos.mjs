@@ -49,13 +49,18 @@ for (const file of readdirSync('brands').filter((f) => f.endsWith('.md'))) {
   let saved = false;
   let html = '';
   let base = `https://${domain}/`;
-  for (const b of [`https://${domain}/`, `https://www.${domain}/`]) {
+  const sourceHost = text.match(/url:\s*"https:\/\/([^/"]+)/)?.[1];
+  for (const b of [`https://${domain}/`, `https://www.${domain}/`, ...(sourceHost ? [`https://${sourceHost}/`] : [])]) {
     try { html = await (await get(b)).text(); base = b; break; } catch {}
   }
   // If the site blocks us, Google's favicon service often still has its large icon.
-  const fallback = { url: `https://www.google.com/s2/favicons?domain=${domain}&sz=256`, ext: 'png', score: 0 };
+  const fallbacks = [
+    `https://www.google.com/s2/favicons?domain=${domain}&sz=256`,
+    `https://icon.horse/icon/${domain}`,
+    `https://icons.duckduckgo.com/ip3/${domain}.ico`,
+  ].map((url) => ({ url, ext: 'png', score: 0 }));
   try {
-    for (const c of [...(html ? candidates(html, base) : []), fallback]) {
+    for (const c of [...(html ? candidates(html, base) : []), ...fallbacks]) {
       try {
         const res = await get(c.url);
         const type = res.headers.get('content-type') ?? '';
