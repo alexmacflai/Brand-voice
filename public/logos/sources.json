@@ -24,5 +24,12 @@
   "hermes": "https://www.google.com/s2/favicons?domain=hermes.com&sz=256",
   "lego": "https://www.google.com/s2/favicons?domain=lego.com&sz=256",
   "18f": "https://guides.18f.org/img/favicons/favicon.svg",
-  "tangle": "https://icon.horse/icon/tangle.music"
+  "tangle": "https://icon.horse/icon/tangle.music",
+  "dollar-shave-club": "https://us.dollarshaveclub.com/cdn/shop/files/assets-logo-stacked-orange_3x_d3a0487c-4de7-44fe-9400-88fd1410289a.png?v=1674761535&width=600",
+  "glossier": "https://glossier-prod.imgix.net/files/Cropped_logo_white.png?auto=compress,format&cs=srgb&w={width}",
+  "liquid-death": "https://liquiddeath.com/ (inline svg)",
+  "muji": "https://cdn11.bigcommerce.com/s-36unquhwg5/stencil/61930c90-d056-013f-b59c-02220cf724a6/e/4c87ead0-bc2d-013f-a486-2e74b5adbdf3/img/logos/logo-inline-black.svg",
+  "old-spice": "https://cdn11.bigcommerce.com/s-ut7gqeu5eo/stencil/eca58810-bfd3-013f-65f1-66a980bd0443/e/c6df10d0-bb6a-013f-28af-7ea93088210b/img/oldspice-logo.svg",
+  "patek-philippe": "https://patek.com/ (inline svg)",
+  "surreal": "https://eatsurreal.co.uk/cdn/shop/t/56/assets/surreal-logo.svg?v=131267419909595460561762349743"
 }
