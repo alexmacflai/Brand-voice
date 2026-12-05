@@ -37,6 +37,16 @@ import { basisLabel, basisNote, dimensions, traits } from '../lib/taxonomy';
     </section>
 
     <section class="block rise" style="--i:3">
+      <h2>How a brand is placed</h2>
+      <ol class="steps">
+        <li><b>Evidence.</b> The brand's own voice guide if it publishes one; otherwise at least five pieces of its own copy from three or more places, such as its home page, pricing, help and press.</li>
+        <li><b>Dimensions.</b> Each is scored 1 to 5 against fixed anchors: for humour, 1 means no jokes anywhere and 5 means humour in most messages. We score the everyday voice, not the loudest campaign, and a published guide outranks our reading.</li>
+        <li><b>Traits.</b> Two to four that tell the brand apart from its neighbours on the dimensions.</li>
+        <li><b>Review.</b> Every entry lists its sources and is reviewed before it goes live.</li>
+      </ol>
+    </section>
+
+    <section class="block rise" style="--i:4">
       <h2>Where it comes from</h2>
       <dl class="traits">
         {(['published', 'analysis'] as const).map((k) => (<div><dt>{basisLabel[k]}</dt><dd>{basisNote[k]}</dd></div>))}
@@ -65,4 +75,7 @@ import { basisLabel, basisNote, dimensions, traits } from '../lib/taxonomy';
   .traits { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 24px; }
   dt { font-weight: 500; }
   dd { margin: 0; color: var(--ink-2); font-size: 14px; }
+  .steps { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--ink-2); }
+  .steps b { color: var(--ink); font-weight: 500; }
+  .steps li::marker { font: 600 11px var(--sans); color: var(--ink-3); }
 </style>

@@ -34,7 +34,4 @@ Each brand is `published` (it publishes voice guidelines, which we summarise and
 
 ## Placing a brand
 
-- Place from evidence: the brand's guide, or at least five pieces of its own copy across contexts.
-- Place the brand's default voice, not its most extreme campaign; tone shifts go in "Tone by situation".
-- Use 1 or 5 only when the brand is clearly at the end of the scale. NN/g notes that extremes rarely suit a business.
-- Pick traits that would help someone tell this brand from its neighbours on the dimensions.
+Follow [method.md](method.md): what counts as evidence, the anchors for scoring each dimension, choosing traits and review.

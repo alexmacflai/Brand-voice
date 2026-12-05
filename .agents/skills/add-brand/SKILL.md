@@ -14,14 +14,15 @@ Researches a named brand from its own public material and adds it as one file in
 
 ## Read first
 
-- [taxonomy.md](../../../knowledge/product/taxonomy.md), especially "Placing a brand".
+- [method.md](../../../knowledge/product/method.md): evidence, scoring anchors, traits and review.
+- [taxonomy.md](../../../knowledge/product/taxonomy.md) for the dimensions and the list of traits.
 - An existing brand with the same basis, such as `brands/monzo.md` (published) or `brands/oatly.md` (analysis).
 
 ## Steps
 
 1. Search for the brand's own voice or tone guidelines: style guide, design system, content guide. If one exists and can be read, the basis is `published`; otherwise `analysis`.
 2. Gather evidence: the guide, or at least five pieces of the brand's own copy from different places (home page, product page, help, social, packaging). Write down each source URL.
-3. Place the brand on each dimension and choose two to four traits, following "Placing a brand".
+3. Score each dimension with the anchors in method.md and choose two to four traits.
 4. Write `brands/<slug>.md`, copying the fields of the example file: summary, rules, tone by situation, examples and sources, then two short paragraphs on the voice.
    - Quote only lines read on a source page, each under 15 words, with `kind: quoted` and its `source`.
    - Mark any line you write yourself `kind: illustrative`.
