@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import { basisLabel, dimensions, traits, traitById } from '../lib/taxonomy';
+import { basisLabel, basisTip, dimensions, traits, traitById } from '../lib/taxonomy';
+import Verified from '../components/Verified.astro';
 import { quickTraits } from '../lib/quick';
 
 const brands = (await getCollection('brands')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'en'));
@@ -10,10 +11,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const usedTraits = traits.filter((t) => brands.some((b) => b.data.traits.includes(t.id)));
 // The traits worth one tap, picked from the brands themselves: see src/lib/quick.ts.
 const quick = quickTraits(brands.map((b) => b.data.traits), traits.map((t) => t.id)).map((id) => traitById.get(id)!);
-const basisTip = {
-  published: 'Summarised from the brand’s own published voice guide.',
-  analysis: 'Our reading of the brand’s public copy. It doesn’t publish a voice guide.',
-};
 const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id, [d.left, d.right]])));
 ---
 <Base>
@@ -68,7 +65,7 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
           <h2 class="label">Source</h2>
           <div class="seg" role="radiogroup" aria-label="Source" id="basis">
             <button type="button" role="radio" aria-checked="true" data-basis="">All</button>
-            <button type="button" role="radio" aria-checked="false" data-basis="published">Published guides</button>
+            <button type="button" role="radio" aria-checked="false" data-basis="published">Verified</button>
             <button type="button" role="radio" aria-checked="false" data-basis="analysis">Analysis</button>
             <span class="thumb" aria-hidden="true"></span>
           </div>
@@ -101,8 +98,8 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
       >
         <div class="head">
           <Logo id={b.id} name={b.data.name} slug={b.data.logo} color={b.data.color} />
-          <span class:list={['tag', b.data.basis]} data-tip={basisTip[b.data.basis]}>
-            {basisLabel[b.data.basis]}<span class="sr">: {basisTip[b.data.basis]}</span>
+          <span class="tag" data-tip={basisTip[b.data.basis]}>
+            {b.data.basis === 'published' && <Verified />}{basisLabel[b.data.basis]}<span class="sr">: {basisTip[b.data.basis]}</span>
           </span>
         </div>
         <h2>{b.data.name}</h2>
@@ -125,7 +122,7 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
 
 <script>
   type State = { q: string; traits: Set<string>; dims: Map<string, number>; basis: string };
-  const basisNames: Record<string, string> = { published: 'Published guides', analysis: 'Analysis' };
+  const basisNames: Record<string, string> = { published: 'Verified', analysis: 'Analysis' };
 
   function init() {
     const grid = document.getElementById('grid');
@@ -436,29 +433,9 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
   .card:hover :global(.logo svg), .card:hover :global(.logo .mono), .card:hover :global(.logo img) { transform: scale(1.1) rotate(-4deg); }
 
   .head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
-  /* Where the entry comes from, said up front; the tooltip says what that means. */
-  .tag { position: relative; padding-top: 4px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: help; text-decoration: underline dotted var(--ink-3); text-underline-offset: 4px; }
-  .tag.analysis { font-weight: 500; color: var(--ink-2); }
-  .tag::after {
-    content: attr(data-tip);
-    position: absolute;
-    z-index: 2;
-    right: 0;
-    bottom: calc(100% + 10px);
-    width: 220px;
-    padding: 10px 14px;
-    border-radius: var(--r-sm);
-    background: var(--ink);
-    color: var(--bg);
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.4;
-    opacity: 0;
-    transform: translateY(4px);
-    pointer-events: none;
-    transition: opacity var(--fast), transform var(--med) var(--spring);
-  }
-  .tag:hover::after { opacity: 1; transform: none; transition-delay: 120ms; }
+  /* Where the entry comes from, said up front; the tooltip says what that means.
+     One colour for both: the verified badge alone tells them apart. */
+  .tag { display: inline-flex; align-items: center; gap: 5px; padding-top: 4px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: help; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .card h2 { font-size: 30px; line-height: 1.05; }
   .industry { font-size: 14px; color: var(--ink-3); margin-bottom: 8px; }

@@ -18,7 +18,7 @@ The first look is calm. The care shows when you interact: a tag explains itself,
 
 ## Every claim is labelled
 
-Micro labels say what something is and where it came from: published guide or analysis, quoted or illustrative. This rules out unlabelled example lines and copy that implies a brand endorses us.
+Micro labels say what something is and where it came from: verified or analysis, quoted or illustrative. This rules out unlabelled example lines and copy that implies a brand endorses us.
 
 ## Soft details, sharp contrast
 
@@ -30,7 +30,7 @@ Group with space and type first; use a card only when something is one object, a
 
 ## Motion explains, then gets out of the way
 
-Transitions show where something came from: the brand card grows into the brand page, because the page is the card opened up (Alex, 2026-12-05). The card scales as one piece and cuts to the page in a short cross-fade part way, while the box keeps growing; going back runs in reverse. Single pieces never fly on their own: a lone logo moving while the rest fades read as disconnected. Text is never stretched; it scales with its snapshot and cross-fades. Nothing re-animates on a return visit. Motion respects Reduce Motion.
+Transitions show where something came from: the brand card grows into the brand page, because the page is the card opened up (Alex, 2026-12-05). The card scales as one piece and cross-fades into the page's heading block over the whole move, never a hard cut (Alex), with the card's logo held on top of the page's logo as the anchor; going back runs in reverse. Single pieces never fly on their own: a lone logo moving while the rest fades read as disconnected. Text is never stretched; it scales with its snapshot and cross-fades. Nothing re-animates on a return visit. Motion respects Reduce Motion.
 
 ## Reviewing a design
 
