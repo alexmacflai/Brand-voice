@@ -30,5 +30,7 @@
   "patek-philippe": "https://patek.com/ (inline svg)",
   "surreal": "https://eatsurreal.co.uk/cdn/shop/t/56/assets/surreal-logo.svg?v=131267419909595460561762349743",
   "liquid-death": "https://commons.wikimedia.org/wiki/Special:FilePath/Liquid-Death-Logo.svg",
-  "lush": "https://commons.wikimedia.org/wiki/Special:FilePath/Lush%20(Unternehmen)%20logo.svg"
+  "lush": "https://commons.wikimedia.org/wiki/Special:FilePath/Lush%20(Unternehmen)%20logo.svg",
+  "glossier": "https://glossier-prod.imgix.net/files/Cropped_logo_white.png?auto=compress,format&cs=srgb&w=600",
+  "tangle": "https://www.tangle.music/brand/tangle-mark-flat.svg"
 }
