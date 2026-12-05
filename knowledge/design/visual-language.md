@@ -16,7 +16,7 @@ Calm, editorial and monochrome. It started from Alex's Dictionary app (soft roun
 - **Shapes:** 32px corners on cards, 20px on tiles. Chunky pill buttons (54px) and filled pill chips. No shadows and no borders: surfaces separate by colour.
 - **Logos:** marks from Simple Icons on a tile filled with the brand colour, always. Brands without a mark get a serif italic monogram.
 - **Illustration:** see below; where it is used is in [components.md](components.md#illustrations).
-- **Motion:** content rises in with a short stagger; springs for presses and markers; only the logo travels between pages; everything else cross-fades in 180ms, and entrance animations play on the first visit only. Tokens are in [src/styles/global.css](../../src/styles/global.css).
+- **Motion:** content rises in with a short stagger; springs for presses and markers; opening a brand, the whole card grows into its page and cross-fades into it part way, and shrinks back on return; everything else cross-fades in 180ms, and entrance animations play on the first visit only. Tokens are in [src/styles/global.css](../../src/styles/global.css).
 
 ## Illustration
 

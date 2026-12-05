@@ -2,8 +2,8 @@
 import { existsSync } from 'node:fs';
 import { logoPath } from '../lib/logos';
 
-interface Props { id: string; name: string; slug?: string; color: string; size?: 'sm' | 'lg'; transitionName?: string }
-const { id, name, slug, color, size = 'sm', transitionName } = Astro.props;
+interface Props { id: string; name: string; slug?: string; color: string; size?: 'sm' | 'lg' }
+const { id, name, slug, color, size = 'sm' } = Astro.props;
 const path = logoPath(slug);
 // A brand Simple Icons doesn't cover can have its own file in public/logos/,
 // fetched from its site by scripts/fetch-logos.mjs or added by hand.
@@ -23,7 +23,7 @@ const onBrand = lum > 0.4 ? '#0b0c0e' : '#ffffff';
 // Without a mark, a serif monogram stands in: never a made-up logo.
 const monogram = name.replace(/[^A-Za-z]/g, '').slice(0, 1);
 ---
-<span class:list={['logo', size, file, { ink: found?.includes('.ink.') }, { dark: !file && onBrand === '#ffffff' && lum < 0.03 }]} style={`--brand:${color};--on-brand:${onBrand}`} transition:name={transitionName}>
+<span class:list={['logo', size, file, { ink: found?.includes('.ink.') }, { dark: !file && onBrand === '#ffffff' && lum < 0.03 }]} style={`--brand:${color};--on-brand:${onBrand}`}>
   {path ? (
     <svg viewBox="0 0 24 24" role="img" aria-label={`${name} logo`}><path d={path} /></svg>
   ) : file ? (
