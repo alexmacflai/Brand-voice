@@ -100,7 +100,7 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
         {...Object.fromEntries(dimensions.map((d) => [`data-${d.id}`, b.data.dimensions[d.id]]))}
       >
         <div class="head">
-          <Logo id={b.id} name={b.data.name} slug={b.data.logo} color={b.data.color} transitionName={`logo-${b.id}`} />
+          <Logo id={b.id} name={b.data.name} slug={b.data.logo} color={b.data.color} />
           <span class:list={['tag', b.data.basis]} data-tip={basisTip[b.data.basis]}>
             {basisLabel[b.data.basis]}<span class="sr">: {basisTip[b.data.basis]}</span>
           </span>

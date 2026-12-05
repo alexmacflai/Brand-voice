@@ -30,7 +30,7 @@ Group with space and type first; use a card only when something is one object, a
 
 ## Motion explains, then gets out of the way
 
-Transitions show where something came from: the logo travels from the card to the brand page. Only things that are the same object on both pages move; text that changes size or alignment cross-fades instead, because stretching it reads as a glitch. Nothing re-animates on a return visit. Motion respects Reduce Motion.
+Transitions show where something came from: the brand card grows into the brand page, because the page is the card opened up (Alex, 2026-12-05). The card scales as one piece and cuts to the page in a short cross-fade part way, while the box keeps growing; going back runs in reverse. Single pieces never fly on their own: a lone logo moving while the rest fades read as disconnected. Text is never stretched; it scales with its snapshot and cross-fades. Nothing re-animates on a return visit. Motion respects Reduce Motion.
 
 ## Reviewing a design
 

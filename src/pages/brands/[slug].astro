@@ -22,13 +22,13 @@ const lead = b.examples.find((e) => e.kind === 'quoted');
 const rest = b.examples.filter((e) => e !== lead);
 ---
 <Base title={b.name} description={b.summary}>
-  <article class="page brand" style={`--brand:${b.color}`}>
+  <article class="page brand" style={`--brand:${b.color}`} data-sheet>
     <a href={`${base}/`} class="back" data-astro-history="auto">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>All brands
     </a>
 
     <header class="intro">
-      <Logo id={brand.id} name={b.name} slug={b.logo} color={b.color} size="lg" transitionName={`logo-${brand.id}`} />
+      <Logo id={brand.id} name={b.name} slug={b.logo} color={b.color} size="lg" />
       <h1>{b.name}</h1>
       <p class="meta rise">{b.industry} · <a href={`https://${b.domain}`} rel="noopener" target="_blank">{b.domain}</a></p>
       <p class="summary serif rise" style="--i:1">{b.summary}</p>

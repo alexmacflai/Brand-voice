@@ -21,6 +21,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       document.addEventListener('astro:before-swap', (e) => {
         e.newDocument.documentElement.dataset.nav = '';
       });
+
+      // Between a brand card and its page, the card grows into the page and
+      // cross-fades into it part way (and shrinks back on the way out). Only
+      // the card being opened, or returned to, carries the shared name.
+      const slugOf = (url: URL) => url.pathname.match(/\/brands\/([^/]+)\/?$/)?.[1];
+      const name = (doc: Document, url: URL) => {
+        doc.querySelectorAll<HTMLElement>('.card').forEach((c) => (c.style.viewTransitionName = ''));
+        const slug = slugOf(url);
+        const card = slug && doc.querySelector<HTMLElement>(`.card[href$="/brands/${slug}"]`);
+        if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) card.style.viewTransitionName = 'brand';
+      };
+      document.addEventListener('astro:before-preparation', (e) => name(document, e.to));
+      document.addEventListener('astro:before-swap', (e) => name(e.newDocument, e.from));
     </script>
   </head>
   <body>

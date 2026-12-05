@@ -142,10 +142,28 @@ button { font: inherit; color: inherit; }
 .rise { animation: rise var(--slow) var(--ease) both; animation-delay: calc(min(var(--i, 0), 8) * 45ms); }
 [data-nav] .rise { animation: none; }
 
-/* Between pages only the logo travels; everything else is a short cross-fade. */
+/* Between pages the rest of the page is a short cross-fade. */
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 180ms; }
 ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease); }
+
+/* A brand card grows into its page: the whole card scales up, and part way
+   through it cross-fades into the page, which keeps growing into place.
+   Going back runs the same in reverse. Both snapshots scale with the width,
+   so the pair is clipped to the moving box. */
+[data-sheet] { view-transition-name: brand; }
+/* With reduced motion, pages only cross-fade: nothing grows or moves. */
+@media (prefers-reduced-motion: reduce) { [data-sheet] { view-transition-name: none; } }
+::view-transition-group(brand) { animation-duration: 560ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+/* The page has no fill of its own, so the moving box gets the page colour:
+   shrinking back, it covers the list instead of floating text over it. */
+::view-transition-image-pair(brand) { overflow: clip; background: var(--bg); border-radius: var(--r-lg); }
+::view-transition-old(brand) { animation: brand-out 560ms linear both; }
+::view-transition-new(brand) { animation: brand-in 560ms linear both; }
+/* The swap is quick, a cut softened into a short cross-fade, so the two
+   layouts are never seen ghosting over each other for long. */
+@keyframes brand-out { 0%, 30% { opacity: 1; } 46%, 100% { opacity: 0; } }
+@keyframes brand-in { 0%, 30% { opacity: 0; } 46%, 100% { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
