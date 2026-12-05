@@ -1,0 +1,84 @@
+---
+/**
+ * Spot illustrations for the ends of each scale. Style rules live in
+ * knowledge/design/visual-language.md#illustration: one ink line, one white
+ * fill, a speech bubble acting out the end of the scale.
+ */
+interface Props { id: string; label: string; size?: number }
+const { id, label, size = 96 } = Astro.props;
+
+// The shared body: a speech bubble with its tail at the bottom left.
+const bubble = 'M30 26H66Q80 26 80 40V54Q80 68 66 68H40L27 80L30 68Q16 68 16 54V40Q16 26 30 26Z';
+
+const art: Record<string, { tilt?: number; inner: string; outer?: string }> = {
+  // A flat line and a full stop: it says the thing and stops.
+  'humour-left': { inner: '<path d="M31 47H58"/><circle class="dot" cx="65" cy="47" r="2.4"/>' },
+  // Laughing so hard it tips over.
+  'humour-right': {
+    tilt: -9,
+    inner: '<path d="M29 46q4.5 7 9 0q4.5 7 9 0q4.5 7 9 0q4.5 7 9 0"/>',
+    outer: '<path d="M83 17l3-5M88 26l6-2M76 13l-1-6"/>',
+  },
+  // Sits up straight in a bow tie.
+  'formality-left': {
+    inner: '<path d="M31 41H65M31 51H65"/><path class="fill" d="M40 62L48 68L40 74ZM56 62L48 68L56 74Z"/>',
+  },
+  // Cap on backwards, leaning back.
+  'formality-right': {
+    tilt: 8,
+    inner: '<path d="M31 47q8-6 16 0t16 0"/><path class="fill" d="M35 27Q36 12 50 12Q63 12 64 27Z"/><path class="thick" d="M62 27H80"/><circle class="dot" cx="50" cy="10" r="2.2"/>',
+  },
+  // Tips its hat.
+  'respect-left': {
+    tilt: 5,
+    inner: '<path d="M33 47H63"/><g transform="rotate(-14 54 14)"><path class="fill" d="M44 2H62V16H44Z"/><path d="M38 17H68"/></g>',
+    outer: '<path d="M72 6l4-3M75 13h5"/>',
+  },
+  // Sticks its tongue out.
+  'respect-right': {
+    tilt: -10,
+    inner: '<path d="M32 44H64"/><path class="paper" d="M43 44V50A5 5 0 0 0 53 50V44"/><path d="M48 45V49"/>',
+  },
+  // A checklist: facts, in order.
+  'energy-left': {
+    inner: '<path d="M29 40l3 3l5-6M42 40H66M29 53l3 3l5-6M42 53H60"/>',
+  },
+  // Bigger, louder, bursting out of itself.
+  'energy-right': {
+    tilt: -6,
+    inner: '<path class="thick" d="M48 36V50"/><circle class="dot" cx="48" cy="58" r="2.8"/>',
+    outer: '<path d="M13 22l-6-5M22 15l-2-7M84 20l6-5M88 30l7-1"/>',
+  },
+  // Three plain lines of the same weight.
+  'language-left': { inner: '<path d="M31 39H65M31 47H65M31 55H53"/>' },
+  // A flourish and a spark.
+  'language-right': {
+    tilt: 4,
+    inner: '<path d="M29 52C33 36 45 40 41 49S43 60 52 46S64 38 66 48"/>',
+    outer: '<path class="fill" d="M85 10l2.2 6.2l6.3 2.3l-6.3 2.2L85 27l-2.2-6.3l-6.3-2.2l6.3-2.3Z"/>',
+  },
+};
+const a = art[id];
+---
+<svg class="art" viewBox="0 0 96 96" width={size} height={size} role="img" aria-label={label}>
+  <g transform={a?.tilt ? `rotate(${a.tilt} 48 50)` : undefined}>
+    <path class="paper" d={bubble} />
+    <g set:html={a?.inner ?? ''} />
+  </g>
+  <g set:html={a?.outer ?? ''} />
+</svg>
+
+<style>
+  .art { display: block; overflow: visible; }
+  .art :global(path), .art :global(circle) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .art :global(.paper) { fill: var(--surface); }
+  .art :global(.fill), .art :global(.dot) { fill: var(--ink); }
+  .art :global(.dot) { stroke: none; }
+  .art :global(.thick) { stroke-width: 4.6; }
+</style>

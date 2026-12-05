@@ -109,7 +109,7 @@ button { font: inherit; color: inherit; }
 .chip:hover { background: color-mix(in srgb, var(--surface-2) 70%, var(--ink-3)); }
 .chip:active { transform: scale(0.95); }
 .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
-.chip.small { height: 28px; padding: 0 12px; font-size: 12.5px; cursor: inherit; }
+.chip.small { height: 30px; padding: 0 12px; font-size: 12.5px; cursor: inherit; }
 .chip.small:hover { background: var(--surface-2); }
 
 /* Chunky, flat buttons. */
@@ -139,7 +139,13 @@ button { font: inherit; color: inherit; }
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
-.rise { animation: rise var(--slow) var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.rise { animation: rise var(--slow) var(--ease) both; animation-delay: calc(min(var(--i, 0), 8) * 45ms); }
+[data-nav] .rise { animation: none; }
+
+/* Between pages only the logo travels; everything else is a short cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 180ms; }
+::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

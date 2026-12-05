@@ -15,10 +15,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <title>{title ? `${title} · brand voice` : 'brand voice'}</title>
     <ClientRouter />
+    <script>
+      // Entrance animations are for the first visit. On a move between pages the
+      // view transition already animates, and replaying them made content flicker in.
+      document.addEventListener('astro:before-swap', (e) => {
+        e.newDocument.documentElement.dataset.nav = '';
+      });
+    </script>
   </head>
   <body>
     <header class="top page">
-      <a href={`${base}/`} class="wordmark serif" aria-label="brand voice, home">brand voice<span>.</span></a>
+      <a href={`${base}/`} class="wordmark serif" aria-label="brand voice, home">brand voice</a>
       <nav>
         <a href={`${base}/about`} class="navlink">How we describe voice</a>
       </nav>
@@ -41,8 +48,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     view-transition-name: top;
   }
   .wordmark { font-size: 24px; font-weight: 500; letter-spacing: -0.025em; }
-  .wordmark span { display: inline-block; transition: transform var(--med) var(--spring); }
-  .wordmark:hover span { transform: translateY(-3px) scale(1.3); }
   .navlink {
     font-size: 14px;
     font-weight: 500;

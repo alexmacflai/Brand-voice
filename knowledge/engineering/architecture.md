@@ -25,7 +25,8 @@ verified: 2026-12-05
 | Brand schema | `src/content.config.ts` |
 | Dimensions, traits and basis labels | `src/lib/taxonomy.ts` |
 | Guideline builder | `src/lib/exports.ts` |
-| Voice shape geometry and component | `src/lib/shape.ts`, `src/components/VoiceShape.astro` |
+| Popular-trait rule | `src/lib/quick.ts` |
+| Scale illustrations | `src/components/ScaleArt.astro` |
 | Browse page | `src/pages/index.astro` |
 | Brand page and its downloads | `src/pages/brands/[slug].astro`, `src/pages/brands/[slug]/guidelines.md.ts` |
 | Taxonomy page | `src/pages/about.astro` |
@@ -35,6 +36,7 @@ verified: 2026-12-05
 
 - **Schema guards honesty.** A brand cannot build without a `basis`, at least one source and examples marked `quoted` or `illustrative`. Keep these required.
 - **Traits are a closed list.** The schema accepts only ids from `taxonomy.ts`.
+- **Filters apply before the page shows.** The browse script runs on `astro:after-swap`, not only `astro:page-load`, so returning to a filtered list never flashes the full list.
 - **Exports are pure.** `exports.ts` takes plain data and returns text, so it is tested without building the site.
 
 ## Data flow

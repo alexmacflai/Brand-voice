@@ -14,7 +14,7 @@ The site is monochrome; colour belongs to the brands and appears only where a br
 
 ## Detail on touch
 
-The first look is calm. The care shows when you interact: a voice shape turns, the dimension markers slide into place, "Copy as Markdown" turns into "Copied", the count ticks over as filters change. This rules out animation that plays without a reason and effects that slow down browsing.
+The first look is calm. The care shows when you interact: a tag explains itself, the dimension markers slide into place, "Copy as Markdown" turns into "Copied", the count ticks over as filters change. This rules out animation that plays without a reason and effects that slow down browsing.
 
 ## Every claim is labelled
 
@@ -30,7 +30,7 @@ Group with space and type first; use a card only when something is one object, a
 
 ## Motion explains, then gets out of the way
 
-Transitions show where something came from: the logo and name travel from the card to the brand page. Motion respects Reduce Motion.
+Transitions show where something came from: the logo travels from the card to the brand page. Only things that are the same object on both pages move; text that changes size or alignment cross-fades instead, because stretching it reads as a glitch. Nothing re-animates on a return visit. Motion respects Reduce Motion.
 
 ## Reviewing a design
 
