@@ -54,8 +54,12 @@ function fromIco(buf) {
   return best?.data;
 }
 
+// Wikimedia asks scripts to name themselves, and rate-limits ones that don't.
+const BOT = 'BrandVoiceLogoFetcher/1.0 (https://github.com/alexmacflai/Brand-voice)';
+
 async function get(url) {
-  const res = await fetch(url, { headers: { 'user-agent': UA, accept: '*/*' }, redirect: 'follow', signal: AbortSignal.timeout(15000) });
+  const ua = /wiki(pedia|data|media)\.org/.test(url) ? BOT : UA;
+  const res = await fetch(url, { headers: { 'user-agent': ua, accept: '*/*' }, redirect: 'follow', signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return res;
 }
@@ -104,8 +108,9 @@ function headerLogo(html, base) {
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
     const tag = m[0];
     const src = attr(tag, 'src');
-    if (src && !src.startsWith('data:') && /logo/i.test(`${attr(tag, 'class')} ${attr(tag, 'alt')} ${attr(tag, 'id')} ${src}`)) {
-      list.push({ url: new URL(src.replace(/&amp;/g, '&'), base).href, mark: true });
+    // Skip white versions, drawn for dark headers: they vanish on a white tile.
+    if (src && !src.startsWith('data:') && /logo/i.test(`${attr(tag, 'class')} ${attr(tag, 'alt')} ${attr(tag, 'id')} ${src}`) && !/white|light|inverse|reverse/i.test(src)) {
+      list.push({ url: new URL(src.replace(/&amp;/g, '&').replace(/\{width\}/g, '600'), base).href, mark: true });
     }
   }
   const svgs = [
@@ -113,6 +118,9 @@ function headerLogo(html, base) {
     ...[...html.matchAll(/<(?:a|div|span|h1)\b[^>]*(?:logo|brand)[^>]*>\s*(?:<[^s>][^>]*>\s*)*(<svg\b[\s\S]*?<\/svg>)/gi)].map((m) => m[1]),
   ];
   for (let svg of svgs) {
+    // A small square icon (account, menu, basket) isn't the logo.
+    const w = Number(attr(svg.match(/<svg\b[^>]*>/)[0], 'width')) || 0;
+    if (w && w <= 32) continue;
     if (!/xmlns=/.test(svg)) svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
     list.push({ url: `${base} (inline svg)`, body: Buffer.from(svg), mark: true });
   }
@@ -137,7 +145,6 @@ for (const file of readdirSync('brands').filter((f) => f.endsWith('.md'))) {
   // If the site blocks us, Google's favicon service often still has its large icon.
   const fallbacks = [
     `https://www.google.com/s2/favicons?domain=${domain}&sz=256`,
-    `https://icon.horse/icon/${domain}`,
     `https://icons.duckduckgo.com/ip3/${domain}.ico`,
   ].map((url) => ({ url, ext: 'png', score: 0 }));
   try {
