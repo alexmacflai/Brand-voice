@@ -2,15 +2,17 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Logo from '../../components/Logo.astro';
+import Verified from '../../components/Verified.astro';
 import { basisLabel, basisNote, dimensions, positionLabel, traitById, type Position } from '../../lib/taxonomy';
 import { guidelineMarkdown } from '../../lib/exports';
+import { similarVoices, type VoicePoint } from '../../lib/similar';
 
 export async function getStaticPaths() {
   const brands = await getCollection('brands');
-  return brands.map((b) => ({ params: { slug: b.id }, props: { brand: b } }));
+  return brands.map((b) => ({ params: { slug: b.id }, props: { brand: b, all: brands } }));
 }
 
-const { brand } = Astro.props;
+const { brand, all } = Astro.props;
 const b = brand.data;
 const { Content } = await render(brand);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -20,20 +22,32 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 // Lead with the brand's own words: the first quoted line, set large.
 const lead = b.examples.find((e) => e.kind === 'quoted');
 const rest = b.examples.filter((e) => e !== lead);
+
+// Brands that sound like this one: within a step on every scale, two steps in
+// all (src/lib/similar.ts). Each says how it differs, in the scales' own words.
+const point = (x: (typeof all)[number]): VoicePoint => ({ id: x.id, name: x.data.name, dims: x.data.dimensions, traits: x.data.traits });
+const near = similarVoices(point(brand), all.map(point)).map((s) => {
+  const other = all.find((x) => x.id === s.id)!;
+  const moves = dimensions
+    .filter((d) => other.data.dimensions[d.id] !== b.dimensions[d.id])
+    .map((d) => (other.data.dimensions[d.id] > b.dimensions[d.id] ? d.right : d.left).toLowerCase());
+  const how = moves.length ? `A step more ${moves.join(' and more ')}` : 'Same on every scale';
+  return { brand: other, how };
+});
 ---
 <Base title={b.name} description={b.summary}>
-  <article class="page brand" style={`--brand:${b.color}`} data-sheet>
+  <article class="page brand" style={`--brand:${b.color}`}>
     <a href={`${base}/`} class="back" data-astro-history="auto">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>All brands
     </a>
 
-    <header class="intro">
+    <header class="intro" data-sheet>
       <Logo id={brand.id} name={b.name} slug={b.logo} color={b.color} size="lg" />
       <h1>{b.name}</h1>
       <p class="meta rise">{b.industry} · <a href={`https://${b.domain}`} rel="noopener" target="_blank">{b.domain}</a></p>
       <p class="summary serif rise" style="--i:1">{b.summary}</p>
       <p class="basis rise" style="--i:2">
-        <strong class="tag">{basisLabel[b.basis]}.</strong>{' '}
+        <strong class="tag">{b.basis === 'published' && <Verified size={14} />}{basisLabel[b.basis]}.</strong>{' '}
         {basisNote[b.basis]}
       </p>
       <div class="actions rise" style="--i:3">
@@ -136,6 +150,23 @@ const rest = b.examples.filter((e) => e !== lead);
       </ul>
       <p>Reviewed {reviewed}</p>
     </footer>
+
+    {near.length > 0 && (
+      <section class="flow similar">
+        <h2>Similar voices</h2>
+        <div class="near">
+          {near.map(({ brand: o, how }) => (
+            <a class="card" href={`${base}/brands/${o.id}`}>
+              <Logo id={o.id} name={o.data.name} slug={o.data.logo} color={o.data.color} />
+              <span class="who">
+                <span class="name serif">{o.data.name}</span>
+                <span class="how">{how}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </article>
 </Base>
 
@@ -189,6 +220,7 @@ const rest = b.examples.filter((e) => e !== lead);
   .basis { max-width: 36em; color: var(--ink-2); font-size: 15px; margin-top: 6px; text-wrap: pretty; }
   /* The source reads as text, like the card's, not as a chip: chips are for traits you can filter by. */
   .tag { font-weight: 600; color: var(--ink); }
+  .tag :global(.verified) { display: inline; vertical-align: -2px; margin-right: 4px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   .btn svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .label { display: inline-grid; overflow: hidden; height: 1.3em; }
@@ -283,7 +315,21 @@ const rest = b.examples.filter((e) => e !== lead);
   .sources a:hover { color: var(--ink); }
   .sources p { color: var(--ink-3); font-size: 14px; }
 
+  /* One brand per card; the line under the name says how its voice differs. */
+  .near { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .near .card {
+    display: flex; align-items: center; gap: 16px; padding: 18px;
+    border-radius: var(--r-lg); background: var(--surface);
+    transition: transform var(--med) var(--spring);
+  }
+  .near .card:hover { transform: translateY(-3px); }
+  .near .card:active { transform: scale(0.985); }
+  .who { display: grid; gap: 2px; min-width: 0; }
+  .name { font-size: 24px; line-height: 1.1; }
+  .how { font-size: 14px; color: var(--ink-3); }
+
   @media (max-width: 760px) {
+    .near { grid-template-columns: 1fr; }
     .brand { gap: 72px; }
     .instrument { padding: var(--pad); }
     .dims li { grid-template-columns: 1fr 104px 1fr; gap: 10px; }

@@ -27,7 +27,15 @@ Every brand should show its real logo; a serif monogram is the last resort. Mark
 
 ## Source tag
 
-Each brand card says up front, as text with a dotted underline, whether it summarises a **published guide** (in ink) or is our **analysis** (in grey), because that is the first thing to know before trusting an entry. The brand page opens its note with the same label in bold text. Neither is a chip: chips are for traits, which you can filter by. A tooltip explains the label on hover, and the same sentence is in the markup for screen readers. The label must make sense without the tooltip, since touch screens never show it.
+Each brand card says up front where the entry comes from: **Verified**, with a verified badge, when it is checked against the brand's own published guide, or **Analysis** when it is our reading of public copy. Both are plain text in the same colour with no underline; the badge alone tells them apart (Alex, 2026-12-05: "Published guide" was too long). The brand page opens its note with the same label in bold. Neither is a chip: chips are for traits, which you can filter by. The label must make sense without its tooltip, since touch screens never show it, and the tooltip text is also in the markup for screen readers.
+
+## Tooltips
+
+Any element with `data-tip` gets a tooltip that follows the pointer (script in `src/layouts/Base.astro`). It sits wholly above the pointer, or wholly below when there is no room above, and is centred on it, sliding sideways only as far as the window edge needs. It never appears on touch.
+
+## Similar voices
+
+Each brand page ends with up to four brands that sound alike: no scale more than one step apart and two steps at most in all (`src/lib/similar.ts`). "Really similar" was Alex's bar, so a brand with no close match shows none rather than a loose one. Each card says how the voice differs, in the scales' own words.
 
 ## Illustrations
 
@@ -37,7 +45,7 @@ A data-drawn "voice shape" blob was tried and removed: five scores folded into o
 
 ## Micro labels
 
-Micro labels (small uppercase sans) are for metadata and status: published guide or analysis, quoted or illustrative, the count of results. They are not eyebrows above headings. A heading that needs an eyebrow to make sense needs a better heading. Use one only when it adds a fact the heading cannot carry.
+Micro labels (small uppercase sans) are for metadata and status: verified or analysis, quoted or illustrative, the count of results. They are not eyebrows above headings. A heading that needs an eyebrow to make sense needs a better heading. Use one only when it adds a fact the heading cannot carry.
 
 ## Search and filters
 

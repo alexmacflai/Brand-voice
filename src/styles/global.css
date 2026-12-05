@@ -147,23 +147,39 @@ button { font: inherit; color: inherit; }
 ::view-transition-new(root) { animation-duration: 180ms; }
 ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease); }
 
-/* A brand card grows into its page: the whole card scales up, and part way
-   through it cross-fades into the page, which keeps growing into place.
-   Going back runs the same in reverse. Both snapshots scale with the width,
-   so the pair is clipped to the moving box. */
+/* A brand card grows into its page's opening: the whole card scales up and
+   cross-fades into the brand's heading block over the full move, which keeps
+   growing into place. Going back runs the same in reverse. The card's title
+   scales to about the size of the page's, so the two line up as they blend.
+   The rest of the page fades in around it. */
 [data-sheet] { view-transition-name: brand; }
 /* With reduced motion, pages only cross-fade: nothing grows or moves. */
 @media (prefers-reduced-motion: reduce) { [data-sheet] { view-transition-name: none; } }
-::view-transition-group(brand) { animation-duration: 560ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-/* The page has no fill of its own, so the moving box gets the page colour:
-   shrinking back, it covers the list instead of floating text over it. */
-::view-transition-image-pair(brand) { overflow: clip; background: var(--bg); border-radius: var(--r-lg); }
-::view-transition-old(brand) { animation: brand-out 560ms linear both; }
-::view-transition-new(brand) { animation: brand-in 560ms linear both; }
-/* The swap is quick, a cut softened into a short cross-fade, so the two
-   layouts are never seen ghosting over each other for long. */
-@keyframes brand-out { 0%, 30% { opacity: 1; } 46%, 100% { opacity: 0; } }
-@keyframes brand-in { 0%, 30% { opacity: 0; } 46%, 100% { opacity: 1; } }
+::view-transition-group(brand) { animation-duration: 520ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+/* Clip both snapshots to the moving box. No fill here: the snapshots blend
+   additively, so a fill would wash them out. The page's heading block has the
+   page colour itself, so shrinking back its text never floats over the list. */
+::view-transition-image-pair(brand) { overflow: clip; border-radius: var(--r-lg); }
+[data-sheet] { background: var(--bg); }
+/* From a list card, keep the card's logo on top of the page's logo all the
+   way: the card's 56px logo sits 28px in; the page's 112px logo sits 32px
+   down. Scaling the card by 2 from its corner and nudging it lines them up, so
+   the logo is the cut's anchor while everything else cross-fades. */
+:root[data-morph='open-list']::view-transition-old(brand) { transform-origin: 0 0; animation-name: vt-fade-out, card-up; }
+:root[data-morph='open-list']::view-transition-new(brand) { transform-origin: 0 0; animation-name: vt-fade-in, page-in; }
+:root[data-morph='close-list']::view-transition-old(brand) { transform-origin: 0 0; animation-name: vt-fade-out, page-out; }
+:root[data-morph='close-list']::view-transition-new(brand) { transform-origin: 0 0; animation-name: vt-fade-in, card-down; }
+/* Shown at their own size, so the transforms above are all that scale them. */
+:root[data-morph$='-list']::view-transition-old(brand),
+:root[data-morph$='-list']::view-transition-new(brand) { inline-size: auto; block-size: auto; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes card-up { to { transform: translate(-56px, -24px) scale(2); } }
+@keyframes page-in { from { transform: translate(28px, 12px) scale(0.5); } }
+@keyframes page-out { to { transform: translate(28px, 12px) scale(0.5); } }
+@keyframes card-down { from { transform: translate(-56px, -24px) scale(2); } }
+::view-transition-old(brand),
+::view-transition-new(brand) { animation-duration: 520ms; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -172,3 +188,23 @@ button { font: inherit; color: inherit; }
     transition-duration: 1ms !important;
   }
 }
+
+/* The pointer-following tooltip: see the script in Base.astro. */
+.tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  max-width: 240px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--fast);
+}
+.tip.on { opacity: 1; transition-delay: 120ms; }

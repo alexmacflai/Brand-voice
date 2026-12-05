@@ -22,18 +22,76 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         e.newDocument.documentElement.dataset.nav = '';
       });
 
-      // Between a brand card and its page, the card grows into the page and
-      // cross-fades into it part way (and shrinks back on the way out). Only
-      // the card being opened, or returned to, carries the shared name.
+      // Between a brand card and its page, the card grows into the page's
+      // heading block, cross-fading as it goes, and shrinks back on the way out.
+      // Only the card being opened, or returned to, carries the shared name.
+      // data-morph tells the CSS which way it runs, so a list card's logo can be
+      // kept lined up with the page's logo the whole way.
       const slugOf = (url: URL) => url.pathname.match(/\/brands\/([^/]+)\/?$/)?.[1];
       const name = (doc: Document, url: URL) => {
         doc.querySelectorAll<HTMLElement>('.card').forEach((c) => (c.style.viewTransitionName = ''));
         const slug = slugOf(url);
         const card = slug && doc.querySelector<HTMLElement>(`.card[href$="/brands/${slug}"]`);
-        if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) card.style.viewTransitionName = 'brand';
+        if (!card || matchMedia('(prefers-reduced-motion: reduce)').matches) return '';
+        card.style.viewTransitionName = 'brand';
+        // On a brand page, the page's own heading block gives way to the card.
+        const sheet = doc.querySelector<HTMLElement>('[data-sheet]');
+        if (sheet) sheet.style.viewTransitionName = 'none';
+        return card.closest('.near') ? 'similar' : 'list';
       };
-      document.addEventListener('astro:before-preparation', (e) => name(document, e.to));
-      document.addEventListener('astro:before-swap', (e) => name(e.newDocument, e.from));
+      const html = document.documentElement;
+      document.addEventListener('astro:before-preparation', (e) => {
+        const kind = name(document, e.to);
+        if (kind) html.dataset.morph = `open-${kind}`;
+        else delete html.dataset.morph;
+      });
+      document.addEventListener('astro:before-swap', (e) => {
+        const kind = name(e.newDocument, e.from);
+        // Astro copies the new page's root attributes over, so set them there too.
+        const morph = kind ? `close-${kind}` : html.dataset.morph;
+        if (morph) e.newDocument.documentElement.dataset.morph = morph;
+      });
+
+      // Tooltips follow the pointer. Any element with data-tip gets one. It sits
+      // wholly above the pointer, or wholly below when there is no room above,
+      // centred on it, and slides sideways only as far as the window edge needs.
+      // Touch has no hover, so the same text is in the markup for everyone.
+      const GAP = 14, EDGE = 12;
+      let tip: HTMLDivElement | null = null;
+      let current: HTMLElement | null = null;
+      const tipFor = () => {
+        if (!tip || !tip.isConnected) {
+          tip = document.createElement('div');
+          tip.className = 'tip';
+          tip.setAttribute('aria-hidden', 'true');
+          document.body.append(tip);
+        }
+        return tip;
+      };
+      const place = (x: number, y: number) => {
+        const t = tipFor();
+        const { width: w, height: h } = t.getBoundingClientRect();
+        const left = Math.min(Math.max(x - w / 2, EDGE), innerWidth - EDGE - w);
+        const below = y - GAP - h < EDGE;
+        t.style.transform = `translate(${Math.round(left)}px, ${Math.round(below ? y + GAP + 8 : y - GAP - h)}px)`;
+        t.dataset.side = below ? 'below' : 'above';
+      };
+      document.addEventListener('pointerover', (e) => {
+        if (e.pointerType === 'touch') return;
+        const el = (e.target as Element).closest<HTMLElement>('[data-tip]');
+        if (!el || el === current) return;
+        current = el;
+        const t = tipFor();
+        t.textContent = el.dataset.tip!;
+        place(e.clientX, e.clientY);
+        t.classList.add('on');
+        const move = (m: PointerEvent) => place(m.clientX, m.clientY);
+        const leave = () => { t.classList.remove('on'); el.removeEventListener('pointermove', move); current = null; };
+        el.addEventListener('pointermove', move);
+        el.addEventListener('pointerleave', leave, { once: true });
+      });
+      document.addEventListener('astro:before-swap', () => { tip?.classList.remove('on'); current = null; });
+
     </script>
   </head>
   <body>
