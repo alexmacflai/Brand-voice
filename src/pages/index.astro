@@ -100,7 +100,7 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
         {...Object.fromEntries(dimensions.map((d) => [`data-${d.id}`, b.data.dimensions[d.id]]))}
       >
         <div class="head">
-          <Logo name={b.data.name} slug={b.data.logo} color={b.data.color} transitionName={`logo-${b.id}`} />
+          <Logo id={b.id} name={b.data.name} slug={b.data.logo} color={b.data.color} transitionName={`logo-${b.id}`} />
           <span class:list={['tag', b.data.basis]} data-tip={basisTip[b.data.basis]}>
             {basisLabel[b.data.basis]}<span class="sr">: {basisTip[b.data.basis]}</span>
           </span>
@@ -108,7 +108,9 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
         <h2>{b.data.name}</h2>
         <p class="industry">{b.data.industry}</p>
         <p class="summary">{b.data.summary}</p>
-        <p class="foot">{b.data.traits.map((t) => traitById.get(t)?.label).join(' · ')}</p>
+        <div class="foot">
+          {b.data.traits.map((t) => <span class="chip small">{traitById.get(t)?.label}</span>)}
+        </div>
       </a>
     ))}
   </section>
@@ -431,12 +433,12 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
   .card:active { transform: scale(0.985); }
   .card:focus-visible { border-radius: var(--r-lg); }
   .card.out { display: none; }
-  .card:hover :global(.logo svg), .card:hover :global(.logo .mono) { transform: scale(1.1) rotate(-4deg); }
+  .card:hover :global(.logo svg), .card:hover :global(.logo .mono), .card:hover :global(.logo img) { transform: scale(1.1) rotate(-4deg); }
 
   .head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
   /* Where the entry comes from, said up front; the tooltip says what that means. */
-  .tag { position: relative; padding: 5px 11px; border-radius: var(--pill); font-size: 12.5px; font-weight: 600; background: var(--surface-2); cursor: help; }
-  .tag.analysis { background: transparent; box-shadow: inset 0 0 0 1.5px var(--surface-2); color: var(--ink-2); }
+  .tag { position: relative; padding-top: 4px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: help; text-decoration: underline dotted var(--ink-3); text-underline-offset: 4px; }
+  .tag.analysis { font-weight: 500; color: var(--ink-2); }
   .tag::after {
     content: attr(data-tip);
     position: absolute;
@@ -461,8 +463,9 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
   .card h2 { font-size: 30px; line-height: 1.05; }
   .industry { font-size: 14px; color: var(--ink-3); margin-bottom: 8px; }
   .summary { color: var(--ink-2); font-size: 15px; text-wrap: pretty; }
-  /* Traits as text, not chips: inside a link they are not buttons and should not look like them. */
-  .foot { margin-top: auto; padding-top: 20px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+  /* Traits as chips (Alex's call), but flat and without hover, so they don't read as buttons. */
+  .foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 20px; }
+  .foot .chip { cursor: inherit; }
 
   /* ---------- Empty ---------- */
   .empty { display: grid; justify-items: center; gap: 12px; padding-block: 96px; text-align: center; }

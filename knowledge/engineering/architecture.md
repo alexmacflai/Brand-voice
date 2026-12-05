@@ -12,7 +12,7 @@ verified: 2026-12-05
 |---|---|---|
 | Site | Astro 7, static output | Content-driven pages with no server; view transitions built in |
 | Content | One Markdown file per brand in `brands/`, front-matter checked by a schema | Reviewable in pull requests; no database |
-| Logos | `simple-icons` package, read at build time | CC0, monochrome, no network calls |
+| Logos | `simple-icons` package, read at build time; otherwise a file in `public/logos/` | Simple Icons is CC0 and needs no network. Other brands' icons are fetched from their own sites by a workflow (`logos.yml`) and committed, so builds stay offline |
 | Fonts | `@fontsource-variable/newsreader`, bundled | No third-party font requests |
 | Interactivity | A small script on the browse page; no framework | Filtering a dozen to a few hundred cards needs nothing more |
 | Tests | Node's built-in test runner on the TypeScript sources | No test dependency |
