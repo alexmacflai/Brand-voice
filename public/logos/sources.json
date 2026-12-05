@@ -32,5 +32,8 @@
   "liquid-death": "https://commons.wikimedia.org/wiki/Special:FilePath/Liquid-Death-Logo.svg",
   "lush": "https://commons.wikimedia.org/wiki/Special:FilePath/Lush%20(Unternehmen)%20logo.svg",
   "glossier": "https://glossier-prod.imgix.net/files/Cropped_logo_white.png?auto=compress,format&cs=srgb&w=600",
-  "tangle": "https://www.tangle.music/brand/tangle-mark-flat.svg"
+  "tangle": "https://www.tangle.music/brand/tangle-mark-flat.svg",
+  "ableton": "https://cdn-resources.ableton.com/80bA26cPQ1hEJDFjpUKntxfqdmG3ZykO/static/images/apple-touch-icon.fb3597184cb0.png",
+  "nothing": "https://cdn.shopify.com/oxygen-v2/43495/38485/80939/5304764/assets/Y_6swvx7.svg",
+  "teenage-engineering": "https://teenage.engineering/apple-touch-icon.png"
 }
