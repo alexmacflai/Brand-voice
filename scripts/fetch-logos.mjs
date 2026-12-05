@@ -48,6 +48,7 @@ for (const file of readdirSync('brands').filter((f) => f.endsWith('.md'))) {
   const domain = field(text, 'domain');
   let saved = false;
   let html = '';
+  const tried = [];
   let base = `https://${domain}/`;
   const sourceHost = text.match(/url:\s*"https:\/\/([^/"]+)/)?.[1];
   for (const b of [`https://${domain}/`, `https://www.${domain}/`, ...(sourceHost ? [`https://${sourceHost}/`] : [])]) {
@@ -67,17 +68,17 @@ for (const file of readdirSync('brands').filter((f) => f.endsWith('.md'))) {
         const buf = Buffer.from(await res.arrayBuffer());
         const isSvg = type.includes('svg') || buf.subarray(0, 300).toString().includes('<svg');
         const isPng = buf.subarray(1, 4).toString() === 'PNG';
-        if (!isSvg && !isPng) continue;
-        if (isPng && buf.readUInt32BE(16) < 96) continue; // too small to show at 112px
+        if (!isSvg && !isPng) { tried.push(`${c.url} (${type || 'unknown type'})`); continue; }
+        if (isPng && buf.readUInt32BE(16) < 96) { tried.push(`${c.url} (${buf.readUInt32BE(16)}px)`); continue; } // too small to show at 112px
         const ext = isSvg ? 'svg' : 'png';
         writeFileSync(`${out}/${slug}.${ext}`, buf);
         sources[slug] = c.url;
         results.push(`ok   ${slug} ${c.url}`);
         saved = true;
         break;
-      } catch {}
+      } catch (e) { tried.push(`${c.url} (${e.message})`); }
     }
-    if (!saved) results.push(`none ${slug}`);
+    if (!saved) results.push(`none ${slug}: ${html ? 'page read' : 'page blocked'}; ${tried.join('; ')}`);
   } catch (e) {
     saved = false;
     results.push(`fail ${slug} ${e.message}`);
