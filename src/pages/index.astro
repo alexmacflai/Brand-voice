@@ -2,17 +2,23 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import VoiceShape from '../components/VoiceShape.astro';
 import { basisLabel, dimensions, traits, traitById } from '../lib/taxonomy';
+import { quickTraits } from '../lib/quick';
 
 const brands = (await getCollection('brands')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'en'));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const usedTraits = traits.filter((t) => brands.some((b) => b.data.traits.includes(t.id)));
+// The traits worth one tap, picked from the brands themselves: see src/lib/quick.ts.
+const quick = quickTraits(brands.map((b) => b.data.traits), traits.map((t) => t.id)).map((id) => traitById.get(id)!);
+const basisTip = {
+  published: 'Summarised from the brand’s own published voice guide.',
+  analysis: 'Our reading of the brand’s public copy. It doesn’t publish a voice guide.',
+};
 const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id, [d.left, d.right]])));
 ---
 <Base>
   <section class="hero page">
-    <h1 class="rise">How brands sound.</h1>
+    <h1 class="rise">How brands sound</h1>
     <p class="lede rise" style="--i:1">
       Find a voice you like, see how it works, and take its guidelines with you.
     </p>
@@ -71,7 +77,12 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
     </div>
 
     <div class="status">
-      <div class="active" id="active" aria-label="Active filters"></div>
+      <div class="quick" role="group" aria-label="Popular traits">
+        {quick.map((t) => (
+          <button class="chip" type="button" aria-pressed="false" data-trait={t.id} data-quick title={t.means}>{t.label}</button>
+        ))}
+      </div>
+      <div class="active" id="active" aria-label="Other active filters"></div>
       <p class="count" aria-live="polite"><span id="shown">{brands.length}</span> of {brands.length}</p>
       <button type="button" class="reset" id="reset" hidden>Clear all</button>
     </div>
@@ -90,17 +101,14 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
       >
         <div class="head">
           <Logo name={b.data.name} slug={b.data.logo} color={b.data.color} transitionName={`logo-${b.id}`} />
-          <VoiceShape values={b.data.dimensions} size={44} label={b.data.name} transitionName={`shape-${b.id}`} />
+          <span class:list={['tag', b.data.basis]} data-tip={basisTip[b.data.basis]}>
+            {basisLabel[b.data.basis]}<span class="sr">: {basisTip[b.data.basis]}</span>
+          </span>
         </div>
-        <h2 transition:name={`name-${b.id}`}>{b.data.name}</h2>
+        <h2>{b.data.name}</h2>
         <p class="industry">{b.data.industry}</p>
         <p class="summary">{b.data.summary}</p>
-        <div class="foot">
-          <span class="traits">
-            {b.data.traits.slice(0, 2).map((t) => <span class="chip small">{traitById.get(t)?.label}</span>)}
-          </span>
-          <span class:list={['micro basis', b.data.basis]}>{basisLabel[b.data.basis]}</span>
-        </div>
+        <p class="foot">{b.data.traits.map((t) => traitById.get(t)?.label).join(' · ')}</p>
       </a>
     ))}
   </section>
@@ -172,7 +180,8 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
     const renderActive = () => {
       const items: [string, () => void][] = [];
       for (const t of state.traits) {
-        const label = document.querySelector<HTMLElement>(`[data-trait="${t}"]`)?.textContent ?? t;
+        if (document.querySelector(`[data-quick][data-trait="${t}"]`)) continue; // already visible as a pressed chip
+        const label = document.querySelector<HTMLElement>(`.panel [data-trait="${t}"]`)?.textContent ?? t;
         items.push([label, () => state.traits.delete(t)]);
       }
       for (const [d, v] of state.dims) items.push([dimText(d, v), () => state.dims.delete(d)]);
@@ -288,14 +297,24 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
     apply();
   }
 
-  document.addEventListener('astro:page-load', init);
+  // Apply filters from the URL as soon as the new page is in the DOM, before it is
+  // shown, so a filtered list never flashes the full list first.
+  const boot = () => {
+    const grid = document.getElementById('grid');
+    if (!grid || grid.dataset.ready) return;
+    grid.dataset.ready = '1';
+    init();
+  };
+  document.addEventListener('astro:after-swap', boot);
+  document.addEventListener('astro:page-load', boot);
+  boot();
 </script>
 
 <style>
   /* ---------- Hero: one line of what, one of why, then the brands ---------- */
-  .hero { padding-block: 72px 40px; display: grid; gap: 14px; justify-items: center; text-align: center; }
+  .hero { padding-block: 64px 40px; display: grid; gap: 14px; }
   h1 { font-size: clamp(44px, 6.4vw, 76px); line-height: 0.98; }
-  .lede { max-width: 30em; color: var(--ink-2); font-size: 18px; }
+  .lede { max-width: 36em; color: var(--ink-2); font-size: 19px; text-wrap: pretty; }
 
   /* ---------- Tools: search and a Filters button; the rest on demand ---------- */
   .tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -380,8 +399,14 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
   .seg button[aria-checked='true'] { color: var(--bg); }
   .thumb { position: absolute; top: 4px; left: 4px; height: 40px; border-radius: var(--pill); background: var(--ink); transition: transform var(--med) var(--spring), width var(--med) var(--spring); }
 
-  .status { display: flex; align-items: center; gap: 12px; min-height: 38px; flex-wrap: wrap; }
-  .active { display: flex; flex-wrap: wrap; gap: 6px; }
+  /* Popular traits stay one tap away; everything else waits behind Filters. */
+  .status { display: flex; align-items: center; gap: 8px; min-height: 38px; flex-wrap: wrap; }
+  .quick, .active { display: flex; flex-wrap: wrap; gap: 8px; }
+  .active:empty { display: none; }
+  .quick .chip { background: var(--surface); }
+  .quick .chip:hover { background: var(--surface-2); }
+  .quick .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .active:not(:empty)::before { content: ''; align-self: center; width: 1.5px; height: 22px; margin: 0 6px; background: var(--ink-3); opacity: 0.4; }
   .active :global(.chip.on) { background: var(--ink); color: var(--bg); padding-right: 12px; animation: pop var(--med) var(--spring); }
   .active :global(.chip.on svg) { width: 10px; height: 10px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; opacity: 0.6; transition: opacity var(--fast); }
   .active :global(.chip.on:hover svg) { opacity: 1; }
@@ -392,12 +417,12 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
   .reset { border: 0; background: none; cursor: pointer; padding: 8px 10px; border-radius: var(--pill); font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
 
   /* ---------- Grid: each brand is a card, because it is one clickable object ---------- */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: 20px; padding-top: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: 20px; padding-top: 20px; }
   .card {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 24px;
+    padding: 28px;
     border-radius: var(--r-lg);
     background: var(--surface);
     transition: transform var(--med) var(--spring);
@@ -407,16 +432,37 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
   .card:focus-visible { border-radius: var(--r-lg); }
   .card.out { display: none; }
   .card:hover :global(.logo svg), .card:hover :global(.logo .mono) { transform: scale(1.1) rotate(-4deg); }
-  .card:hover :global(.shape path) { transform: rotate(36deg) scale(1.06); }
 
-  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
+  /* Where the entry comes from, said up front; the tooltip says what that means. */
+  .tag { position: relative; padding: 5px 11px; border-radius: var(--pill); font-size: 12.5px; font-weight: 600; background: var(--surface-2); cursor: help; }
+  .tag.analysis { background: transparent; box-shadow: inset 0 0 0 1.5px var(--surface-2); color: var(--ink-2); }
+  .tag::after {
+    content: attr(data-tip);
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: calc(100% + 10px);
+    width: 220px;
+    padding: 10px 14px;
+    border-radius: var(--r-sm);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity var(--fast), transform var(--med) var(--spring);
+  }
+  .tag:hover::after { opacity: 1; transform: none; transition-delay: 120ms; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .card h2 { font-size: 30px; line-height: 1.05; }
   .industry { font-size: 14px; color: var(--ink-3); margin-bottom: 8px; }
-  .summary { color: var(--ink-2); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; }
-  .traits { display: flex; gap: 6px; flex-wrap: wrap; }
-  .basis { white-space: nowrap; }
-  .basis.published { color: var(--ink-2); }
+  .summary { color: var(--ink-2); font-size: 15px; text-wrap: pretty; }
+  /* Traits as text, not chips: inside a link they are not buttons and should not look like them. */
+  .foot { margin-top: auto; padding-top: 20px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
 
   /* ---------- Empty ---------- */
   .empty { display: grid; justify-items: center; gap: 12px; padding-block: 96px; text-align: center; }
@@ -436,6 +482,8 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
     .pole { font-size: 12.5px; }
     .steps button { width: 21px; }
     .chip { height: 34px; padding: 0 14px; font-size: 13.5px; }
+    .quick { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; width: calc(100% + 32px); }
+    .count { margin-left: 0; }
     .seg button { padding: 0 12px; }
   }
 </style>

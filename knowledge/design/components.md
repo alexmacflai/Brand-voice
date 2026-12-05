@@ -1,33 +1,39 @@
 ---
 kind: doc
-description: When to use cards, logos, the voice shape, micro labels and filters on the brand voice site, and why.
+description: When to use cards, logos, tags, illustrations, micro labels and filters on the brand voice site, and why.
 tags: [principles]
 ---
 
 # Components
 
-Decisions from the design audit Alex asked for on 2026-12-05. Each rule says when to use the component and when not to.
+Decisions from Alex's two design audits on 2026-12-05. Each rule says when to use the component and when not to.
 
 ## Cards
 
 A card is a white surface with 32px corners and padding from `--pad`. It says "this is one thing". Use a card only for:
 
 - **One object you can act on as a whole**, such as a brand in the grid. The whole card is the link.
-- **A self-contained instrument or illustration**, such as the voice shape with its scales on a brand page.
+- **A self-contained instrument**, such as the scales and traits on a brand page.
 - **Panels read against each other**, such as Do and Don't side by side.
 - **A control surface that opens on demand**, such as the filters panel.
 
 Never put prose, headings, metadata, a page intro or a whole page section in a card. These sit on the page and are grouped by space and type size, as Stoic's site does. A page that is all cards has no hierarchy: when everything is boxed, nothing stands out, and the padding of each box eats the space that should separate ideas.
 
-Never nest cards. Inside a card, group with space or a `surface-2` fill, not another card.
+Never nest cards. Inside a card, group with space or a `surface-2` fill, not another card. Inside a card that is a link, nothing may look like a button: traits on brand cards are text, not chips.
 
 ## Logos
 
 Logo tiles are always filled with the brand colour, with the mark in white or near-black, whichever contrasts. Colour is the fastest way to recognise a brand, touch screens have no hover, and on a monochrome site colour already means "this is a brand". Hover adds motion only. Near-black tiles get an inset ring in dark mode so they keep an edge.
 
-## Voice shape
+## Source tag
 
-Each brand has a black blob with one lobe per dimension: the further from the middle, the louder that end of the scale. It is the site's illustration, in the spirit of Stoic's bold black shapes, but drawn from data, so it never invents art for a brand. Use it small on cards for comparing at a glance, and large with axes on the brand page and on the [taxonomy page](../../src/pages/about.astro). Always give it an accessible label listing the positions.
+Each brand card says up front whether it summarises a **published guide** (filled tag) or is our **analysis** (outlined tag), because that is the first thing to know before trusting an entry. A tooltip explains the label on hover, and the same sentence is in the markup for screen readers. The label must make sense without the tooltip, since touch screens never show it.
+
+## Illustrations
+
+Spot illustrations explain ideas; they never decorate a brand. They are used for the ends of each scale on the taxonomy page, and nowhere they would compete with data or a brand's own marks. The style is defined in [visual-language.md](visual-language.md#illustration). Traits are not illustrated: sixteen adjectives drawn small turn into clip art, and the word with its one-line meaning reads faster.
+
+A data-drawn "voice shape" blob was tried and removed: five scores folded into one outline could not be read back, so it looked like decoration pretending to be data.
 
 ## Micro labels
 
@@ -35,8 +41,8 @@ Micro labels (small uppercase sans) are for metadata and status: published guide
 
 ## Search and filters
 
-Search is always visible: most people arrive knowing a brand's name. Traits, dimensions and source sit behind a Filters button that shows how many are active. Active filters stay visible as removable chips beside the count, so hidden controls never hide state. Filters live in the URL so a filtered view can be shared, and Escape closes the panel.
+Search is always visible: most people arrive knowing a brand's name. Next to it, the most useful traits are one tap away. A trait is exposed when it matches at least two brands and no more than 60% of them, so it is worth a tap and actually narrows the list; the five most common of those are shown. The rule runs at build time in `src/lib/quick.ts`, so the row changes as brands are added. Dimensions need explaining and source is a trust check rather than a taste, so both, with the full trait list, sit behind a Filters button that shows how many are active. Active filters that are not already visible stay on screen as removable chips, so hidden controls never hide state. Filters live in the URL so a filtered view can be shared, and Escape closes the panel.
 
 ## Page openings
 
-The home page gives a title, one line and search, then brands in the first screen. Explanation lives on the taxonomy page, linked from the filters and the header. A brand page opens with the brand's own words before our analysis.
+The home page gives a title, one line, search and the popular traits, then brands in the first screen. Headings are left-aligned with the content below them, and headlines carry no full stop. Explanation lives on the taxonomy page, linked from the filters and the header. A brand page opens with the brand's own words before our analysis.
