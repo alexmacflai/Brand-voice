@@ -1,0 +1,41 @@
+---
+kind: doc
+description: The brand voice site's stack, file layout, invariants and data flow.
+verified: 2026-12-05
+---
+
+# Architecture
+
+## Stack
+
+| Part | Choice | Why |
+|---|---|---|
+| Site | Astro 7, static output | Content-driven pages with no server; view transitions built in |
+| Content | One Markdown file per brand in `brands/`, front-matter checked by a schema | Reviewable in pull requests; no database |
+| Logos | `simple-icons` package, read at build time | CC0, monochrome, no network calls |
+| Fonts | `@fontsource-variable/newsreader`, bundled | No third-party font requests |
+| Interactivity | A small script on the browse page; no framework | Filtering eight to a few hundred cards needs nothing more |
+| Tests | Node's built-in test runner on the TypeScript sources | No test dependency |
+
+## Layout
+
+| Content | Path |
+|---|---|
+| A brand | `brands/<slug>.md` |
+| Brand schema | `src/content.config.ts` |
+| Dimensions, traits and basis labels | `src/lib/taxonomy.ts` |
+| Guideline and skill builders | `src/lib/exports.ts` |
+| Browse page | `src/pages/index.astro` |
+| Brand page and its downloads | `src/pages/brands/[slug].astro`, `src/pages/brands/[slug]/guidelines.md.ts`, `src/pages/brands/[slug]/SKILL.md.ts` |
+| Taxonomy page | `src/pages/about.astro` |
+| Design tokens | `src/styles/global.css` |
+
+## Invariants
+
+- **Schema guards honesty.** A brand cannot build without a `basis`, at least one source and examples marked `quoted` or `illustrative`. Keep these required.
+- **Traits are a closed list.** The schema accepts only ids from `taxonomy.ts`.
+- **Exports are pure.** `exports.ts` takes plain data and returns text, so it is tested without building the site.
+
+## Data flow
+
+At build time Astro loads `brands/*.md`, validates each against the schema, and renders the browse page, a page per brand and two Markdown files per brand. Filter state lives in the browse page's URL query, so a filtered view can be shared.
