@@ -1,0 +1,28 @@
+name: Fetch logos
+
+# Fetches missing brand logos from each brand's own site and commits them to
+# the branch that triggered the run, for review in its pull request.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/logos']
+    paths: ['scripts/fetch-logos.mjs', 'brands/**']
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-logos.mjs
+      - name: Commit new logos
+        run: |
+          git add public/logos
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -m "Fetch brand logos"
+          git push

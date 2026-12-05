@@ -28,7 +28,7 @@ const rest = b.examples.filter((e) => e !== lead);
     </a>
 
     <header class="intro">
-      <Logo name={b.name} slug={b.logo} color={b.color} size="lg" transitionName={`logo-${brand.id}`} />
+      <Logo id={brand.id} name={b.name} slug={b.logo} color={b.color} size="lg" transitionName={`logo-${brand.id}`} />
       <h1>{b.name}</h1>
       <p class="meta rise">{b.industry} · <a href={`https://${b.domain}`} rel="noopener" target="_blank">{b.domain}</a></p>
       <p class="summary serif rise" style="--i:1">{b.summary}</p>
