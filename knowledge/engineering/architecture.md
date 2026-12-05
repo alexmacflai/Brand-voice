@@ -24,9 +24,9 @@ verified: 2026-12-05
 | A brand | `brands/<slug>.md` |
 | Brand schema | `src/content.config.ts` |
 | Dimensions, traits and basis labels | `src/lib/taxonomy.ts` |
-| Guideline and skill builders | `src/lib/exports.ts` |
+| Guideline builder | `src/lib/exports.ts` |
 | Browse page | `src/pages/index.astro` |
-| Brand page and its downloads | `src/pages/brands/[slug].astro`, `src/pages/brands/[slug]/guidelines.md.ts`, `src/pages/brands/[slug]/SKILL.md.ts` |
+| Brand page and its downloads | `src/pages/brands/[slug].astro`, `src/pages/brands/[slug]/guidelines.md.ts` |
 | Taxonomy page | `src/pages/about.astro` |
 | Design tokens | `src/styles/global.css` |
 
@@ -38,4 +38,4 @@ verified: 2026-12-05
 
 ## Data flow
 
-At build time Astro loads `brands/*.md`, validates each against the schema, and renders the browse page, a page per brand and two Markdown files per brand. Filter state lives in the browse page's URL query, so a filtered view can be shared.
+At build time Astro loads `brands/*.md`, validates each against the schema, and renders the browse page, a page per brand and a Markdown guideline per brand. Filter state lives in the browse page's URL query, so a filtered view can be shared.

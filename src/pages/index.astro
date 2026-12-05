@@ -14,7 +14,7 @@ const usedTraits = traits.filter((t) => brands.some((b) => b.data.traits.include
     <p class="micro rise">A library of tone of voice</p>
     <h1 class="rise" style="--i:1">How brands sound.</h1>
     <p class="lede rise" style="--i:2">
-      Find a voice you like, read how it works, and take it with you as a guideline or a Claude skill.
+      Find a voice you like, see how it works, and take its guidelines with you.
     </p>
   </section>
 
@@ -230,18 +230,18 @@ const usedTraits = traits.filter((t) => brands.some((b) => b.data.traits.include
 </script>
 
 <style>
-  .hero { padding-block: 56px 36px; display: grid; gap: 14px; }
-  h1 { font-size: clamp(44px, 7vw, 76px); line-height: 0.98; }
-  .lede { max-width: 30em; color: var(--ink-2); font-size: 17px; }
+  .hero { padding-block: 104px 64px; display: grid; gap: 18px; justify-items: center; text-align: center; }
+  h1 { font-size: clamp(48px, 8vw, 92px); line-height: 0.95; }
+  .lede { max-width: 28em; color: var(--ink-2); font-size: 18px; }
 
   /* ---------- Tuner ---------- */
   .tuner {
     display: grid;
-    gap: 22px;
-    padding: 22px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: var(--pad);
     background: var(--surface);
     border-radius: var(--r-lg);
-    box-shadow: var(--shadow);
   }
   .group { display: grid; gap: 10px; }
   .hint { text-transform: none; letter-spacing: 0; font-weight: 400; }
@@ -250,25 +250,25 @@ const usedTraits = traits.filter((t) => brands.some((b) => b.data.traits.include
     display: flex;
     align-items: center;
     gap: 10px;
-    height: 46px;
-    padding: 0 16px;
+    height: 56px;
+    padding: 0 22px;
     border-radius: var(--pill);
     background: var(--bg);
     transition: box-shadow var(--fast);
   }
   .search:focus-within { box-shadow: var(--focus); }
   .search svg { width: 18px; height: 18px; fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-linecap: round; }
-  .search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 15px; color: var(--ink); outline: none; }
+  .search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 16px; color: var(--ink); outline: none; }
   .search input::placeholder { color: var(--ink-3); }
   .search input::-webkit-search-cancel-button { display: none; }
   kbd { padding: 4px 7px; border-radius: 6px; border: 1px solid var(--line); }
   .search:focus-within kbd { opacity: 0; transition: opacity var(--fast); }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
   .scales { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 28px; }
-  .scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 4px 0; }
-  .pole { font-size: 13px; color: var(--ink-3); text-align: right; transition: color var(--fast); }
+  .scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding: 6px 0; }
+  .pole { font-size: 14px; color: var(--ink-3); text-align: right; transition: color var(--fast); }
   .pole.right { text-align: left; }
   .scale.set .pole, .scale:hover .pole { color: var(--ink-2); }
   .steps {
@@ -282,8 +282,8 @@ const usedTraits = traits.filter((t) => brands.some((b) => b.data.traits.include
     left: 12px;
     right: 12px;
     top: 50%;
-    height: 1px;
-    background: var(--line);
+    height: 1.5px;
+    background: var(--surface-2);
   }
   .steps button {
     position: relative;
@@ -298,16 +298,15 @@ const usedTraits = traits.filter((t) => brands.some((b) => b.data.traits.include
     border-radius: 50%;
   }
   .steps i {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--surface-2);
-    box-shadow: 0 0 0 1px var(--line);
     transition: transform var(--med) var(--spring), background var(--fast);
   }
   .steps button:hover i { transform: scale(1.5); background: var(--ink-3); }
   .steps button.near i { background: var(--ink-3); transform: scale(1.1); }
-  .steps button[aria-checked='true'] i { background: var(--ink); transform: scale(1.8); box-shadow: none; }
+  .steps button[aria-checked='true'] i { background: var(--ink); transform: scale(1.9); }
 
   .bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .seg {
@@ -320,25 +319,25 @@ const usedTraits = traits.filter((t) => brands.some((b) => b.data.traits.include
   .seg button {
     position: relative;
     z-index: 1;
-    height: 30px;
-    padding: 0 14px;
+    height: 40px;
+    padding: 0 18px;
+    font-weight: 500;
     border: 0;
     background: none;
     border-radius: var(--pill);
-    font-size: 13px;
-    color: var(--ink-3);
+    font-size: 14px;
+    color: var(--ink-2);
     cursor: pointer;
     transition: color var(--fast);
   }
-  .seg button[aria-checked='true'] { color: var(--ink); }
+  .seg button[aria-checked='true'] { color: var(--bg); }
   .thumb {
     position: absolute;
     top: 3px;
     left: 3px;
-    height: 30px;
+    height: 40px;
     border-radius: var(--pill);
-    background: var(--surface);
-    box-shadow: var(--shadow);
+    background: var(--ink);
     transition: transform var(--med) var(--spring), width var(--med) var(--spring);
   }
   .count { margin-left: auto; }
@@ -358,25 +357,20 @@ const usedTraits = traits.filter((t) => brands.some((b) => b.data.traits.include
   /* ---------- Grid ---------- */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
-    gap: 16px;
-    padding-top: 28px;
+    grid-template-columns: repeat(auto-fill, minmax(264px, 1fr));
+    gap: 20px;
+    padding-top: 32px;
   }
   .card {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 18px;
+    gap: 8px;
+    padding: 26px;
     border-radius: var(--r-lg);
     background: var(--surface);
-    box-shadow: var(--shadow);
-    transition:
-      transform var(--med) var(--spring),
-      box-shadow var(--med) var(--ease),
-      opacity var(--med) var(--ease),
-      filter var(--med) var(--ease);
+    transition: transform var(--med) var(--spring), opacity var(--med) var(--ease);
   }
-  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  .card:hover { transform: translateY(-4px); }
   .card:active { transform: scale(0.985); }
   .card:focus-visible { border-radius: var(--r-lg); }
   .card.out { display: none; }
@@ -385,34 +379,38 @@ const usedTraits = traits.filter((t) => brands.some((b) => b.data.traits.include
   .card:hover :global(.logo) { color: var(--on-brand); }
   .card:hover :global(.logo svg) { transform: scale(1.08) rotate(-3deg); }
 
-  .head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
   .basis { padding: 5px 8px; border-radius: var(--pill); background: var(--bg); }
   .basis.published { color: var(--ink-2); }
-  h2 { font-size: 26px; line-height: 1.1; }
+  h2 { font-size: 30px; line-height: 1.05; }
   .industry { margin-bottom: 6px; }
   .summary {
     color: var(--ink-2);
-    font-size: 14px;
+    font-size: 15px;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: auto; padding-top: 16px; }
-  .traits { display: flex; gap: 4px; flex-wrap: wrap; min-width: 0; }
-  .foot :global(.mini) { flex: none; padding-bottom: 10px; }
+  .foot { display: grid; gap: 16px; margin-top: auto; padding-top: 22px; }
+  .traits { display: flex; gap: 6px; flex-wrap: wrap; }
 
   /* ---------- Empty ---------- */
-  .empty { display: grid; justify-items: center; gap: 10px; padding-block: 64px; text-align: center; }
+  .empty { display: grid; justify-items: center; gap: 12px; padding-block: 96px; text-align: center; }
   .empty[hidden] { display: none; }
   .empty svg { width: 120px; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 200; animation: draw 1.4s var(--ease) both; }
   .empty svg circle { fill: var(--ink); }
   @keyframes draw { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
-  .empty h2 { font-size: 28px; }
+  .empty h2 { font-size: 34px; }
   .empty p { color: var(--ink-2); margin-bottom: 8px; }
 
   @media (max-width: 560px) {
-    .scales { grid-template-columns: 1fr; }
+    .scales { grid-template-columns: minmax(0, 1fr); }
+    .scale { gap: 8px; }
+    .pole { font-size: 12.5px; }
+    .steps button { width: 21px; }
+    .chip { height: 34px; padding: 0 14px; font-size: 13.5px; }
+    .seg button { padding: 0 13px; }
     .count { margin-left: 0; }
   }
 </style>

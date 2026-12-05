@@ -14,7 +14,7 @@ export interface Dimension {
   right: string;
   /** One line on what the dimension measures. */
   question: string;
-  /** What each pole sounds like, for guideline and skill exports. */
+  /** What each pole sounds like, for guideline exports. */
   leftMeans: string;
   rightMeans: string;
 }

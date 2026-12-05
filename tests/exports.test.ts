@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { guidelineMarkdown, skillMarkdown, slugify, type BrandData } from '../src/lib/exports.ts';
+import { guidelineMarkdown, type BrandData } from '../src/lib/exports.ts';
 
 const brand: BrandData = {
   name: 'Acme & Co',
@@ -21,20 +21,8 @@ const brand: BrandData = {
   reviewed: new Date('2026-12-05'),
 };
 
-test('slugify makes skill-safe names', () => {
-  assert.equal(slugify('Acme & Co'), 'acme-co');
-  assert.equal(slugify('GOV.UK'), 'gov-uk');
-});
-
-test('skill has valid front matter and never claims to be the brand', () => {
-  const s = skillMarkdown(brand);
-  assert.match(s, /^---\nname: write-like-acme-co\ndescription: ".+"\n---\n/);
-  assert.match(s, /must never present the text as written by Acme & Co/);
-  assert.match(s, /not an official guide/);
-});
-
 test('dimension positions are drawn on the right step', () => {
-  const s = skillMarkdown(brand);
+  const s = guidelineMarkdown(brand, '');
   assert.match(s, /Serious ↔ Funny \| ●○○○○ \| Very serious/);
   assert.match(s, /Formal ↔ Casual \| ○○●○○ \| Balanced/);
   assert.match(s, /Matter-of-fact ↔ Enthusiastic \| ○○○○● \| Very enthusiastic/);
