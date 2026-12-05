@@ -1,0 +1,418 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import MiniScale from '../components/MiniScale.astro';
+import { basisLabel, dimensions, traits, traitById } from '../lib/taxonomy';
+
+const brands = (await getCollection('brands')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'en'));
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const usedTraits = traits.filter((t) => brands.some((b) => b.data.traits.includes(t.id)));
+---
+<Base>
+  <section class="hero page">
+    <p class="micro rise">A library of tone of voice</p>
+    <h1 class="rise" style="--i:1">How brands sound.</h1>
+    <p class="lede rise" style="--i:2">
+      Find a voice you like, read how it works, and take it with you as a guideline or a Claude skill.
+    </p>
+  </section>
+
+  <section class="tuner page rise" style="--i:3" aria-label="Filter brands">
+    <div class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" /><path d="m13.2 13.2 3.3 3.3" /></svg>
+      <input id="q" type="search" placeholder="Search brands or industries" autocomplete="off" spellcheck="false" />
+      <kbd class="micro">/</kbd>
+    </div>
+
+    <div class="group">
+      <p class="micro">Traits</p>
+      <div class="chips" id="traits">
+        {usedTraits.map((t) => (
+          <button class="chip" type="button" aria-pressed="false" data-trait={t.id} title={t.means}>{t.label}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="group">
+      <p class="micro">Dimensions <span class="hint">· pick a point, we match within one step</span></p>
+      <div class="scales">
+        {dimensions.map((d) => (
+          <div class="scale" data-dim={d.id}>
+            <span class="pole">{d.left}</span>
+            <span class="steps" role="radiogroup" aria-label={`${d.left} to ${d.right}`}>
+              {[1, 2, 3, 4, 5].map((p) => (
+                <button type="button" role="radio" aria-checked="false" data-pos={p} aria-label={`${p} of 5`}><i /></button>
+              ))}
+            </span>
+            <span class="pole right">{d.right}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="seg" role="radiogroup" aria-label="Source" id="basis">
+        <button type="button" role="radio" aria-checked="true" data-basis="">All</button>
+        <button type="button" role="radio" aria-checked="false" data-basis="published">Published guides</button>
+        <button type="button" role="radio" aria-checked="false" data-basis="analysis">Analysis</button>
+        <span class="thumb" aria-hidden="true"></span>
+      </div>
+      <p class="count micro" aria-live="polite"><span id="shown">{brands.length}</span> of {brands.length} brands</p>
+      <button type="button" class="reset micro" id="reset" hidden>Clear</button>
+    </div>
+  </section>
+
+  <section class="grid page" id="grid">
+    {brands.map((b, i) => (
+      <a
+        class="card rise"
+        style={`--i:${i + 4}`}
+        href={`${base}/brands/${b.id}`}
+        data-name={`${b.data.name} ${b.data.industry}`.toLowerCase()}
+        data-traits={b.data.traits.join(' ')}
+        data-basis={b.data.basis}
+        {...Object.fromEntries(dimensions.map((d) => [`data-${d.id}`, b.data.dimensions[d.id]]))}
+      >
+        <div class="head">
+          <Logo name={b.data.name} slug={b.data.logo} color={b.data.color} transitionName={`logo-${b.id}`} />
+          <span class:list={['basis micro', b.data.basis]}>{basisLabel[b.data.basis]}</span>
+        </div>
+        <h2 transition:name={`name-${b.id}`}>{b.data.name}</h2>
+        <p class="micro industry">{b.data.industry}</p>
+        <p class="summary">{b.data.summary}</p>
+        <div class="foot">
+          <span class="traits">
+            {b.data.traits.slice(0, 2).map((t) => <span class="chip small">{traitById.get(t)?.label}</span>)}
+          </span>
+          <MiniScale values={b.data.dimensions} />
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <section class="empty page" id="empty" hidden>
+    <svg viewBox="0 0 120 60" aria-hidden="true"><path d="M10 40 Q 30 10 50 34 T 90 30 T 112 22" /><circle cx="112" cy="22" r="3" /></svg>
+    <h2>No brand sounds quite like that yet.</h2>
+    <p>Loosen a filter, or ask for a brand to be added.</p>
+    <button type="button" class="btn" id="reset2">Clear filters</button>
+  </section>
+</Base>
+
+<script>
+  type State = { q: string; traits: Set<string>; dims: Map<string, number>; basis: string };
+
+  function init() {
+    const grid = document.getElementById('grid');
+    if (!grid) return;
+    const cards = [...grid.querySelectorAll<HTMLAnchorElement>('.card')];
+    const q = document.getElementById('q') as HTMLInputElement;
+    const shown = document.getElementById('shown')!;
+    const empty = document.getElementById('empty')!;
+    const reset = document.getElementById('reset')!;
+    const basisSeg = document.getElementById('basis')!;
+
+    const params = new URLSearchParams(location.search);
+    const state: State = {
+      q: params.get('q') ?? '',
+      traits: new Set((params.get('traits') ?? '').split(',').filter(Boolean)),
+      dims: new Map(
+        [...params.entries()].filter(([k]) => k.startsWith('d.')).map(([k, v]) => [k.slice(2), Number(v)]),
+      ),
+      basis: params.get('basis') ?? '',
+    };
+
+    const matches = (c: HTMLElement) => {
+      if (state.q && !c.dataset.name!.includes(state.q.toLowerCase().trim())) return false;
+      const ts = c.dataset.traits!.split(' ');
+      for (const t of state.traits) if (!ts.includes(t)) return false;
+      for (const [d, p] of state.dims) if (Math.abs(Number(c.dataset[d]) - p) > 1) return false;
+      if (state.basis && c.dataset.basis !== state.basis) return false;
+      return true;
+    };
+
+    const syncUrl = () => {
+      const p = new URLSearchParams();
+      if (state.q) p.set('q', state.q);
+      if (state.traits.size) p.set('traits', [...state.traits].join(','));
+      for (const [d, v] of state.dims) p.set(`d.${d}`, String(v));
+      if (state.basis) p.set('basis', state.basis);
+      const s = p.toString();
+      history.replaceState(history.state, '', s ? `?${s}` : location.pathname);
+    };
+
+    let last = -1;
+    const apply = () => {
+      let n = 0;
+      cards.forEach((c) => {
+        const ok = matches(c);
+        c.classList.toggle('out', !ok);
+        c.setAttribute('aria-hidden', String(!ok));
+        c.tabIndex = ok ? 0 : -1;
+        if (ok) n++;
+      });
+      if (n !== last) {
+        shown.textContent = String(n);
+        shown.classList.remove('tick');
+        void shown.offsetWidth;
+        shown.classList.add('tick');
+        last = n;
+      }
+      empty.hidden = n > 0;
+      const active = !!(state.q || state.traits.size || state.dims.size || state.basis);
+      reset.hidden = !active;
+      document.querySelectorAll<HTMLButtonElement>('[data-trait]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(state.traits.has(b.dataset.trait!))),
+      );
+      document.querySelectorAll<HTMLElement>('.scale').forEach((s) => {
+        const v = state.dims.get(s.dataset.dim!);
+        s.classList.toggle('set', v !== undefined);
+        s.querySelectorAll<HTMLButtonElement>('[data-pos]').forEach((b) => {
+          const p = Number(b.dataset.pos);
+          b.setAttribute('aria-checked', String(p === v));
+          b.classList.toggle('near', v !== undefined && Math.abs(p - v) === 1);
+        });
+      });
+      basisSeg.querySelectorAll<HTMLButtonElement>('[data-basis]').forEach((b, i) => {
+        const on = b.dataset.basis === state.basis;
+        b.setAttribute('aria-checked', String(on));
+        if (on) moveThumb(b, i);
+      });
+      syncUrl();
+    };
+
+    const thumb = basisSeg.querySelector<HTMLElement>('.thumb')!;
+    const moveThumb = (b: HTMLElement, _i: number) => {
+      thumb.style.width = `${b.offsetWidth}px`;
+      thumb.style.transform = `translateX(${b.offsetLeft - 3}px)`;
+    };
+
+    q.value = state.q;
+    q.addEventListener('input', () => { state.q = q.value; apply(); });
+    document.querySelectorAll<HTMLButtonElement>('[data-trait]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const t = b.dataset.trait!;
+        state.traits.has(t) ? state.traits.delete(t) : state.traits.add(t);
+        apply();
+      }),
+    );
+    document.querySelectorAll<HTMLElement>('.scale').forEach((s) =>
+      s.querySelectorAll<HTMLButtonElement>('[data-pos]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const d = s.dataset.dim!;
+          const p = Number(b.dataset.pos);
+          state.dims.get(d) === p ? state.dims.delete(d) : state.dims.set(d, p);
+          apply();
+        }),
+      ),
+    );
+    basisSeg.querySelectorAll<HTMLButtonElement>('[data-basis]').forEach((b) =>
+      b.addEventListener('click', () => { state.basis = b.dataset.basis!; apply(); }),
+    );
+    const clear = () => {
+      state.q = ''; q.value = ''; state.traits.clear(); state.dims.clear(); state.basis = '';
+      apply();
+    };
+    reset.addEventListener('click', clear);
+    document.getElementById('reset2')!.addEventListener('click', clear);
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+      if (e.key === 'Escape' && document.activeElement === q) { q.blur(); }
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('astro:before-swap', () => document.removeEventListener('keydown', onKey), { once: true });
+
+    apply();
+  }
+
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .hero { padding-block: 56px 36px; display: grid; gap: 14px; }
+  h1 { font-size: clamp(44px, 7vw, 76px); line-height: 0.98; }
+  .lede { max-width: 30em; color: var(--ink-2); font-size: 17px; }
+
+  /* ---------- Tuner ---------- */
+  .tuner {
+    display: grid;
+    gap: 22px;
+    padding: 22px;
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+  }
+  .group { display: grid; gap: 10px; }
+  .hint { text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 16px;
+    border-radius: var(--pill);
+    background: var(--bg);
+    transition: box-shadow var(--fast);
+  }
+  .search:focus-within { box-shadow: var(--focus); }
+  .search svg { width: 18px; height: 18px; fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-linecap: round; }
+  .search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 15px; color: var(--ink); outline: none; }
+  .search input::placeholder { color: var(--ink-3); }
+  .search input::-webkit-search-cancel-button { display: none; }
+  kbd { padding: 4px 7px; border-radius: 6px; border: 1px solid var(--line); }
+  .search:focus-within kbd { opacity: 0; transition: opacity var(--fast); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .scales { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 28px; }
+  .scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 4px 0; }
+  .pole { font-size: 13px; color: var(--ink-3); text-align: right; transition: color var(--fast); }
+  .pole.right { text-align: left; }
+  .scale.set .pole, .scale:hover .pole { color: var(--ink-2); }
+  .steps {
+    position: relative;
+    display: flex;
+    gap: 2px;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 50%;
+    height: 1px;
+    background: var(--line);
+  }
+  .steps button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  .steps i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    box-shadow: 0 0 0 1px var(--line);
+    transition: transform var(--med) var(--spring), background var(--fast);
+  }
+  .steps button:hover i { transform: scale(1.5); background: var(--ink-3); }
+  .steps button.near i { background: var(--ink-3); transform: scale(1.1); }
+  .steps button[aria-checked='true'] i { background: var(--ink); transform: scale(1.8); box-shadow: none; }
+
+  .bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .seg {
+    position: relative;
+    display: inline-flex;
+    padding: 3px;
+    border-radius: var(--pill);
+    background: var(--bg);
+  }
+  .seg button {
+    position: relative;
+    z-index: 1;
+    height: 30px;
+    padding: 0 14px;
+    border: 0;
+    background: none;
+    border-radius: var(--pill);
+    font-size: 13px;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: color var(--fast);
+  }
+  .seg button[aria-checked='true'] { color: var(--ink); }
+  .thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    height: 30px;
+    border-radius: var(--pill);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform var(--med) var(--spring), width var(--med) var(--spring);
+  }
+  .count { margin-left: auto; }
+  #shown { display: inline-block; color: var(--ink); }
+  #shown.tick { animation: tick var(--med) var(--spring); }
+  @keyframes tick { from { transform: translateY(-5px); opacity: 0; } }
+  .reset {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: var(--pill);
+    color: var(--ink-2);
+  }
+  .reset:hover { background: var(--bg); color: var(--ink); }
+
+  /* ---------- Grid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+    gap: 16px;
+    padding-top: 28px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition:
+      transform var(--med) var(--spring),
+      box-shadow var(--med) var(--ease),
+      opacity var(--med) var(--ease),
+      filter var(--med) var(--ease);
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  .card:active { transform: scale(0.985); }
+  .card:focus-visible { border-radius: var(--r-lg); }
+  .card.out { display: none; }
+
+  .card:hover :global(.logo::before) { clip-path: circle(150% at 50% 110%); }
+  .card:hover :global(.logo) { color: var(--on-brand); }
+  .card:hover :global(.logo svg) { transform: scale(1.08) rotate(-3deg); }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .basis { padding: 5px 8px; border-radius: var(--pill); background: var(--bg); }
+  .basis.published { color: var(--ink-2); }
+  h2 { font-size: 26px; line-height: 1.1; }
+  .industry { margin-bottom: 6px; }
+  .summary {
+    color: var(--ink-2);
+    font-size: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: auto; padding-top: 16px; }
+  .traits { display: flex; gap: 4px; flex-wrap: wrap; min-width: 0; }
+  .foot :global(.mini) { flex: none; padding-bottom: 10px; }
+
+  /* ---------- Empty ---------- */
+  .empty { display: grid; justify-items: center; gap: 10px; padding-block: 64px; text-align: center; }
+  .empty[hidden] { display: none; }
+  .empty svg { width: 120px; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 200; animation: draw 1.4s var(--ease) both; }
+  .empty svg circle { fill: var(--ink); }
+  @keyframes draw { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
+  .empty h2 { font-size: 28px; }
+  .empty p { color: var(--ink-2); margin-bottom: 8px; }
+
+  @media (max-width: 560px) {
+    .scales { grid-template-columns: 1fr; }
+    .count { margin-left: 0; }
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { basisLabel, basisNote, dimensions, traits } from '../lib/taxonomy';
+---
+<Base title="How we describe voice">
+  <article class="page about">
+    <header class="rise">
+      <p class="micro">The taxonomy</p>
+      <h1>How we describe voice.</h1>
+      <p class="lede">Every brand is placed on five dimensions and given a few traits from a fixed list. The dimensions make brands comparable; the traits say what makes each one distinct.</p>
+    </header>
+
+    <section class="block rise" style="--i:1">
+      <h2>Five dimensions</h2>
+      <p class="note">The first four are Nielsen Norman Group's tone dimensions, from Kate Moran's research. We add a fifth, for how crafted the words themselves are, because it is what separates a plain voice from a literary one when the other four agree.</p>
+      <ol class="dims">
+        {dimensions.map((d, i) => (
+          <li>
+            <span class="n micro">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{d.left} <span>↔</span> {d.right}</h3>
+              <p>{d.question}</p>
+              <p class="ends"><span><b>{d.left}:</b> {d.leftMeans}.</span> <span><b>{d.right}:</b> {d.rightMeans}.</span></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="micro">Positions run 1 to 5 · 3 is balanced</p>
+    </section>
+
+    <section class="block rise" style="--i:2">
+      <h2>Traits</h2>
+      <p class="note">Two to four per brand, from this list only, so filters stay meaningful.</p>
+      <dl class="traits">
+        {traits.map((t) => (<div><dt>{t.label}</dt><dd>{t.means}</dd></div>))}
+      </dl>
+    </section>
+
+    <section class="block rise" style="--i:3">
+      <h2>Where it comes from</h2>
+      <dl class="traits">
+        {(['published', 'analysis'] as const).map((k) => (<div><dt>{basisLabel[k]}</dt><dd>{basisNote[k]}</dd></div>))}
+      </dl>
+      <p class="note">Example lines are marked as quoted, with a link, or as illustrative, written by us. Nothing here is endorsed by the brands.</p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .about { display: grid; gap: 16px; max-width: 820px; padding-top: 32px; }
+  header { display: grid; gap: 12px; padding-bottom: 16px; }
+  h1 { font-size: clamp(44px, 7vw, 72px); line-height: 1; }
+  .lede { color: var(--ink-2); font-size: 18px; max-width: 34em; }
+  .block { display: grid; gap: 16px; padding: 24px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); }
+  h2 { font-size: 26px; }
+  .note { color: var(--ink-2); max-width: 40em; }
+  .dims { list-style: none; margin: 0; padding: 0; display: grid; }
+  .dims li { display: grid; grid-template-columns: 40px 1fr; gap: 8px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .n { padding-top: 8px; }
+  h3 { font-size: 22px; }
+  h3 span { color: var(--ink-3); font-family: var(--sans); font-size: 16px; }
+  .dims p { color: var(--ink-2); }
+  .ends { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13.5px; margin-top: 4px; }
+  .ends b { font-weight: 500; color: var(--ink); }
+  .traits { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 24px; }
+  dt { font-weight: 500; }
+  dd { margin: 0; color: var(--ink-2); font-size: 14px; }
+</style>
