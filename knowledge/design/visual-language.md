@@ -12,9 +12,10 @@ Calm, editorial and monochrome. It started from Alex's Dictionary app (soft roun
 ## Elements
 
 - **Colour:** cool grey page, white cards and near-black ink in light mode; near-black page and charcoal cards in dark mode. No site accent. Brand colours appear only on logo tiles.
-- **Type:** Newsreader (variable, bundled) at weight 500 for headings, brand names and quoted lines; the system sans-serif (SF Pro on Apple devices) for everything else. Micro labels are 10.5px uppercase sans with wide tracking.
+- **Type:** Newsreader (variable, bundled) at weight 500 for headings, brand names and quoted lines; the system sans-serif (SF Pro on Apple devices) for everything else. Micro labels are 10.5px uppercase sans with wide tracking, for metadata only, not eyebrows.
 - **Shapes:** 32px corners on cards, 20px on tiles. Chunky pill buttons (54px) and filled pill chips. No shadows and no borders: surfaces separate by colour.
-- **Logos:** monochrome marks from Simple Icons on a grey tile; the brand colour wells up from below on hover. Brands without a mark get a serif italic monogram.
+- **Logos:** marks from Simple Icons on a tile filled with the brand colour, always. Brands without a mark get a serif italic monogram.
+- **Illustration:** the voice shape, a black blob drawn from a brand's dimension scores. No stock or invented art. See [components.md](components.md).
 - **Motion:** content rises in with a short stagger; springs for presses and markers; view transitions carry logo and name between pages. Tokens are in [src/styles/global.css](../../src/styles/global.css).
 
 ## Sources

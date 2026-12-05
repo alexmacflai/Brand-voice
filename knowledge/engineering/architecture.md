@@ -14,7 +14,7 @@ verified: 2026-12-05
 | Content | One Markdown file per brand in `brands/`, front-matter checked by a schema | Reviewable in pull requests; no database |
 | Logos | `simple-icons` package, read at build time | CC0, monochrome, no network calls |
 | Fonts | `@fontsource-variable/newsreader`, bundled | No third-party font requests |
-| Interactivity | A small script on the browse page; no framework | Filtering eight to a few hundred cards needs nothing more |
+| Interactivity | A small script on the browse page; no framework | Filtering a dozen to a few hundred cards needs nothing more |
 | Tests | Node's built-in test runner on the TypeScript sources | No test dependency |
 
 ## Layout
@@ -25,6 +25,7 @@ verified: 2026-12-05
 | Brand schema | `src/content.config.ts` |
 | Dimensions, traits and basis labels | `src/lib/taxonomy.ts` |
 | Guideline builder | `src/lib/exports.ts` |
+| Voice shape geometry and component | `src/lib/shape.ts`, `src/components/VoiceShape.astro` |
 | Browse page | `src/pages/index.astro` |
 | Brand page and its downloads | `src/pages/brands/[slug].astro`, `src/pages/brands/[slug]/guidelines.md.ts` |
 | Taxonomy page | `src/pages/about.astro` |

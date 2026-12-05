@@ -8,11 +8,12 @@ const path = logoPath(slug);
 // Pick dark or light ink so the mark stays legible on the brand colour.
 const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255);
 const lin = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-const onBrand = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) > 0.4 ? '#111111' : '#ffffff';
+const lum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+const onBrand = lum > 0.4 ? '#0b0c0e' : '#ffffff';
 // Without a mark, a serif monogram stands in: never a made-up logo.
 const monogram = name.replace(/[^A-Za-z]/g, '').slice(0, 1);
 ---
-<span class:list={['logo', size]} style={`--brand:${color};--on-brand:${onBrand}`} transition:name={transitionName}>
+<span class:list={['logo', size, { dark: onBrand === '#ffffff' && lum < 0.03 }]} style={`--brand:${color};--on-brand:${onBrand}`} transition:name={transitionName}>
   {path ? (
     <svg viewBox="0 0 24 24" role="img" aria-label={`${name} logo`}><path d={path} /></svg>
   ) : (
@@ -21,31 +22,24 @@ const monogram = name.replace(/[^A-Za-z]/g, '').slice(0, 1);
 </span>
 
 <style>
+  /* Always in the brand's colour: colour is how people recognise a brand, and touch screens have no hover. */
   .logo {
     position: relative;
     display: grid;
     place-items: center;
     aspect-ratio: 1;
     border-radius: var(--r-md);
-    background: var(--surface-2);
-    color: var(--ink);
-    overflow: hidden;
-    isolation: isolate;
-    transition: color var(--med) var(--ease);
-  }
-  /* The brand colour wells up from the bottom on hover of the parent card. */
-  .logo::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
     background: var(--brand);
-    clip-path: circle(0% at 50% 110%);
-    transition: clip-path var(--slow) var(--ease);
+    color: var(--on-brand);
+    overflow: hidden;
+  }
+  /* Near-black brand tiles would melt into dark mode's surfaces; a faint ring keeps their edge. */
+  @media (prefers-color-scheme: dark) {
+    .logo.dark { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
   }
   .sm { width: 56px; }
-  .lg { width: 112px; border-radius: var(--r-lg); }
-  svg { width: 44%; height: 44%; fill: currentColor; transition: transform var(--med) var(--spring); }
+  .lg { width: 120px; border-radius: var(--r-lg); }
+  svg { width: 46%; height: 46%; fill: currentColor; transition: transform var(--med) var(--spring); }
   .mono { font-size: 30px; font-style: italic; line-height: 1; transform: translateY(-1px); transition: transform var(--med) var(--spring); }
-  .lg .mono { font-size: 60px; }
+  .lg .mono { font-size: 64px; }
 </style>

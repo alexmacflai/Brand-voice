@@ -1,34 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
+import VoiceShape from '../components/VoiceShape.astro';
 import { basisLabel, basisNote, dimensions, traits } from '../lib/taxonomy';
+
+const quiet = { humour: 1, formality: 1, respect: 1, energy: 1, language: 1 };
+const loud = { humour: 5, formality: 5, respect: 5, energy: 5, language: 5 };
+const single = (id: string) => Object.fromEntries(dimensions.map((d) => [d.id, d.id === id ? 5 : 1]));
 ---
 <Base title="How we describe voice">
   <article class="page about">
     <header class="rise">
-      <p class="micro">The taxonomy</p>
       <h1>How we describe voice.</h1>
-      <p class="lede">Every brand is placed on five dimensions and given a few traits from a fixed list. The dimensions make brands comparable; the traits say what makes each one distinct.</p>
+      <p class="lede">Every brand sits somewhere on five scales and gets a few traits from a short list. The scales make brands comparable. The traits say what makes each one itself.</p>
     </header>
 
-    <section class="block rise" style="--i:1">
-      <h2>Five dimensions</h2>
-      <p class="note">The first four are Nielsen Norman Group's tone dimensions, from Kate Moran's research. We add a fifth, for how crafted the words themselves are, because it is what separates a plain voice from a literary one when the other four agree.</p>
+    <section class="shapes rise" style="--i:1">
+      <div class="pair-shapes">
+        <figure><VoiceShape values={quiet} size={150} axes label="Quietest possible" /><figcaption>Quiet, formal, plain</figcaption></figure>
+        <figure><VoiceShape values={loud} size={150} axes label="Loudest possible" /><figcaption>Loud, loose, expressive</figcaption></figure>
+      </div>
+      <p>Each brand's <b>voice shape</b> is drawn from its five scores. Every lobe reaches out as the voice moves to the right-hand end of a scale, so you can compare voices at a glance before you read a word.</p>
+    </section>
+
+    <section class="flow">
+      <h2>Five scales</h2>
+      <p class="note">The first four are Nielsen Norman Group's tone dimensions, from Kate Moran's research. We add a fifth for how crafted the words are, because that is what separates a plain voice from a literary one when the other four agree.</p>
       <ol class="dims">
-        {dimensions.map((d, i) => (
+        {dimensions.map((d) => (
           <li>
-            <span class="n micro">{String(i + 1).padStart(2, '0')}</span>
+            <VoiceShape values={single(d.id) as never} size={56} label={`${d.right} lobe`} />
             <div>
-              <h3>{d.left} <span>↔</span> {d.right}</h3>
-              <p>{d.question}</p>
-              <p class="ends"><span><b>{d.left}:</b> {d.leftMeans}.</span> <span><b>{d.right}:</b> {d.rightMeans}.</span></p>
+              <h3>{d.left} <span>to</span> {d.right}</h3>
+              <p>{d.question} At one end, {d.leftMeans}. At the other, {d.rightMeans}.</p>
             </div>
           </li>
         ))}
       </ol>
-      <p class="micro">Positions run 1 to 5 · 3 is balanced</p>
     </section>
 
-    <section class="block rise" style="--i:2">
+    <section class="flow">
       <h2>Traits</h2>
       <p class="note">Two to four per brand, from this list only, so filters stay meaningful.</p>
       <dl class="traits">
@@ -36,19 +46,19 @@ import { basisLabel, basisNote, dimensions, traits } from '../lib/taxonomy';
       </dl>
     </section>
 
-    <section class="block rise" style="--i:3">
+    <section class="flow">
       <h2>How a brand is placed</h2>
       <ol class="steps">
-        <li><b>Evidence.</b> The brand's own voice guide if it publishes one; otherwise at least five pieces of its own copy from three or more places, such as its home page, pricing, help and press.</li>
-        <li><b>Dimensions.</b> Each is scored 1 to 5 against fixed anchors: for humour, 1 means no jokes anywhere and 5 means humour in most messages. We score the everyday voice, not the loudest campaign, and a published guide outranks our reading.</li>
-        <li><b>Traits.</b> Two to four that tell the brand apart from its neighbours on the dimensions.</li>
+        <li><b>Evidence.</b> The brand's own voice guide if it publishes one. Otherwise, at least five pieces of its own copy from three or more places, such as its home page, pricing, help and press.</li>
+        <li><b>Scales.</b> Each is scored 1 to 5 against fixed anchors: for humour, 1 means no jokes anywhere and 5 means humour in most messages. We score the everyday voice, not the loudest campaign, and a published guide outranks our reading.</li>
+        <li><b>Traits.</b> The two to four that tell the brand apart from its neighbours.</li>
         <li><b>Review.</b> Every entry lists its sources and is reviewed before it goes live.</li>
       </ol>
     </section>
 
-    <section class="block rise" style="--i:4">
+    <section class="flow">
       <h2>Where it comes from</h2>
-      <dl class="traits">
+      <dl class="traits two">
         {(['published', 'analysis'] as const).map((k) => (<div><dt>{basisLabel[k]}</dt><dd>{basisNote[k]}</dd></div>))}
       </dl>
       <p class="note">Example lines are marked as quoted, with a link, or as illustrative, written by us. Nothing here is endorsed by the brands.</p>
@@ -57,26 +67,38 @@ import { basisLabel, basisNote, dimensions, traits } from '../lib/taxonomy';
 </Base>
 
 <style>
-  .about { display: grid; gap: 20px; max-width: 860px; padding-top: 72px; }
-  header { display: grid; gap: 16px; padding-bottom: 32px; }
+  .about { display: grid; gap: 96px; max-width: 860px; padding-top: 72px; }
+  header { display: grid; gap: 18px; justify-items: center; text-align: center; }
   h1 { font-size: clamp(48px, 8vw, 88px); line-height: 0.95; }
-  .lede { color: var(--ink-2); font-size: 18px; max-width: 34em; }
-  .block { display: grid; gap: 22px; padding: 40px; border-radius: var(--r-lg); background: var(--surface); }
-  @media (max-width: 680px) { .block { padding: var(--pad); } }
-  h2 { font-size: 32px; }
-  .note { color: var(--ink-2); max-width: 40em; }
+  .lede { color: var(--ink-2); font-size: 19px; max-width: 32em; }
+  h2 { font-size: 38px; }
+  h3 { font-size: 26px; }
+  h3 span { color: var(--ink-3); font-style: italic; font-weight: 400; }
+
+  /* The one card on this page: a self-contained illustration. */
+  .shapes { display: grid; gap: 28px; justify-items: center; text-align: center; padding: 48px; border-radius: var(--r-lg); background: var(--surface); }
+  .pair-shapes { display: flex; gap: 72px; }
+  figure { margin: 0; display: grid; gap: 14px; justify-items: center; }
+  figcaption { font-size: 14px; color: var(--ink-3); }
+  .shapes p { max-width: 32em; color: var(--ink-2); font-size: 17px; }
+  .shapes b { color: var(--ink); font-weight: 600; }
+
+  .flow { display: grid; gap: 24px; }
+  .note { color: var(--ink-2); max-width: 38em; font-size: 17px; }
   .dims { list-style: none; margin: 0; padding: 0; display: grid; }
-  .dims li { display: grid; grid-template-columns: 40px 1fr; gap: 8px; padding-block: 14px; border-top: 1px solid var(--line); }
-  .n { padding-top: 8px; }
-  h3 { font-size: 22px; }
-  h3 span { color: var(--ink-3); font-family: var(--sans); font-size: 16px; }
-  .dims p { color: var(--ink-2); }
-  .ends { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13.5px; margin-top: 4px; }
-  .ends b { font-weight: 500; color: var(--ink); }
-  .traits { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 24px; }
-  dt { font-weight: 500; }
-  dd { margin: 0; color: var(--ink-2); font-size: 14px; }
-  .steps { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--ink-2); }
-  .steps b { color: var(--ink); font-weight: 500; }
-  .steps li::marker { font: 600 11px var(--sans); color: var(--ink-3); }
+  .dims li { display: grid; grid-template-columns: 56px 1fr; gap: 24px; align-items: center; padding-block: 22px; border-top: 1.5px solid var(--surface-2); }
+  .dims p { color: var(--ink-2); margin-top: 4px; }
+  .traits { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px 28px; }
+  .traits.two { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--ink-2); font-size: 15px; }
+  .steps { margin: 0; padding-left: 22px; display: grid; gap: 14px; color: var(--ink-2); font-size: 17px; max-width: 38em; }
+  .steps b { color: var(--ink); font-weight: 600; }
+  .steps li::marker { font: 600 14px var(--sans); color: var(--ink-3); }
+
+  @media (max-width: 680px) {
+    .about { gap: 72px; padding-top: 40px; }
+    .shapes { padding: var(--pad); }
+    .pair-shapes { gap: 28px; }
+  }
 </style>
