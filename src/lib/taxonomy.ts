@@ -105,13 +105,17 @@ export const traitById = new Map(traits.map((t) => [t.id, t]));
 export type Basis = 'published' | 'analysis';
 
 export const basisLabel: Record<Basis, string> = {
-  published: 'Published guide',
+  published: 'Verified',
   analysis: 'Analysis',
 };
-
+/** One line for the label's tooltip. */
+export const basisTip: Record<Basis, string> = {
+  published: 'Based on the brand’s own published voice guide. The summary is ours.',
+  analysis: 'The brand hasn’t published a voice guide. This is our reading of its public copy.',
+};
 export const basisNote: Record<Basis, string> = {
   published:
-    'Summarised from the brand’s own published voice guidelines, linked below. The summary and examples are ours.',
+    'Checked against the brand’s own published voice guidelines, linked below. The summary and examples are ours.',
   analysis:
     'The brand doesn’t publish voice guidelines. This is our reading of its public copy, not an official guide.',
 };
