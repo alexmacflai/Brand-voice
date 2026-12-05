@@ -127,6 +127,13 @@ function headerLogo(html, base) {
   return list.slice(0, 4);
 }
 
+// Hand-picked logos for brands the search can't find, checked by eye.
+// `ink` marks a white logo, which the site shows in ink on a white tile.
+const picked = {
+  tangle: { url: 'https://www.tangle.music/brand/tangle-mark-flat.svg' },
+  glossier: { url: 'https://glossier-prod.imgix.net/files/Cropped_logo_white.png?auto=compress,format&cs=srgb&w=600', mark: true, ink: true },
+};
+
 const results = [];
 for (const file of readdirSync('brands').filter((f) => f.endsWith('.md'))) {
   const slug = file.replace(/\.md$/, '');
@@ -150,7 +157,8 @@ for (const file of readdirSync('brands').filter((f) => f.endsWith('.md'))) {
   try {
     const name = field(text, 'name');
     const marks = [...(await wikidataLogo(name, domain, tried)), ...(html ? headerLogo(html, base) : [])];
-    for (const c of [...(html ? candidates(html, base) : []), ...marks, ...fallbacks]) {
+    const first = picked[slug] ? [picked[slug]] : [];
+    for (const c of [...first, ...(html ? candidates(html, base) : []), ...marks, ...fallbacks]) {
       try {
         let buf = c.body;
         let type = 'inline svg';
@@ -165,7 +173,7 @@ for (const file of readdirSync('brands').filter((f) => f.endsWith('.md'))) {
         if (ext !== 'svg' && !c.mark && width(buf) < 96) { tried.push(`${c.url} (${width(buf)}px)`); continue; } // too small to show at 112px
         if (ext !== 'svg' && c.mark && width(buf) < 200) { tried.push(`${c.url} (${width(buf)}px wide)`); continue; }
         if (ext === 'svg' && /<use\b/.test(buf.toString())) { tried.push(`${c.url} (svg points elsewhere)`); continue; }
-        writeFileSync(`${out}/${slug}${c.mark ? '.mark' : ''}.${ext}`, buf);
+        writeFileSync(`${out}/${slug}${c.mark ? '.mark' : ''}${c.ink ? '.ink' : ''}.${ext}`, buf);
         sources[slug] = c.url;
         results.push(`ok   ${slug} ${c.url}`);
         saved = true;

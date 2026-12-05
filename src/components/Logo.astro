@@ -9,7 +9,9 @@ const path = logoPath(slug);
 // fetched from its site by scripts/fetch-logos.mjs or added by hand.
 // A <slug>.mark.<ext> file is a wordmark, shown whole rather than filling the tile.
 const exts = ['svg', 'png', 'webp', 'jpg'];
-const found = path ? undefined : [...exts.map((e) => `${id}.${e}`), ...exts.map((e) => `${id}.mark.${e}`)].find((f) => existsSync(`public/logos/${f}`));
+// A .ink. file is a white logo, drawn in ink so it shows on the white tile.
+const names = ['', '.mark', '.mark.ink'].flatMap((k) => exts.map((e) => `${id}${k}.${e}`));
+const found = path ? undefined : names.find((f) => existsSync(`public/logos/${f}`));
 const file = found?.includes('.mark.') ? 'mark' : found?.endsWith('.svg') ? 'svg' : found ? 'png' : undefined;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -21,7 +23,7 @@ const onBrand = lum > 0.4 ? '#0b0c0e' : '#ffffff';
 // Without a mark, a serif monogram stands in: never a made-up logo.
 const monogram = name.replace(/[^A-Za-z]/g, '').slice(0, 1);
 ---
-<span class:list={['logo', size, file, { dark: !file && onBrand === '#ffffff' && lum < 0.03 }]} style={`--brand:${color};--on-brand:${onBrand}`} transition:name={transitionName}>
+<span class:list={['logo', size, file, { ink: found?.includes('.ink.') }, { dark: !file && onBrand === '#ffffff' && lum < 0.03 }]} style={`--brand:${color};--on-brand:${onBrand}`} transition:name={transitionName}>
   {path ? (
     <svg viewBox="0 0 24 24" role="img" aria-label={`${name} logo`}><path d={path} /></svg>
   ) : file ? (
@@ -62,4 +64,5 @@ const monogram = name.replace(/[^A-Za-z]/g, '').slice(0, 1);
   .svg img { width: 64%; height: 64%; object-fit: contain; }
   /* Wordmarks are wide: give them most of the tile's width. */
   .mark img { width: 80%; height: 64%; object-fit: contain; }
+  .ink img { filter: brightness(0); }
 </style>
