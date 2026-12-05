@@ -23,11 +23,11 @@ Never nest cards. Inside a card, group with space or a `surface-2` fill, not ano
 
 ## Logos
 
-Every brand should show its real logo; a serif monogram is the last resort. Marks come from Simple Icons first, drawn in white or near-black on the brand colour, whichever contrasts. Otherwise the brand's own icon is fetched from its site into `public/logos/` by `scripts/fetch-logos.mjs`: a touch icon fills the tile, and a vector mark sits on white. Colour is the fastest way to recognise a brand, touch screens have no hover, and on a monochrome site colour already means "this is a brand". Hover adds motion only. Near-black tiles get an inset ring in dark mode so they keep an edge.
+Every brand should show its real logo; a serif monogram is the last resort. Marks come from Simple Icons first, drawn in white or near-black on the brand colour, whichever contrasts. Otherwise the brand's own icon is fetched from its site into `public/logos/` by `scripts/fetch-logos.mjs`: a touch icon fills the tile, and a vector mark sits on white. When a site only has tiny favicons, the script takes the brand's logo from Wikidata, then the logo in the site's header; these wordmarks (`<slug>.mark.<ext>`) sit whole on white. A white logo drawn for a dark header is shown in ink (`.ink.`). Hand-picked logos go in the script's `picked` list. Never use a generated letter from a favicon service: that is a monogram pretending to be a logo. Colour is the fastest way to recognise a brand, touch screens have no hover, and on a monochrome site colour already means "this is a brand". Hover adds motion only. Near-black tiles get an inset ring in dark mode so they keep an edge.
 
 ## Source tag
 
-Each brand card says up front, as text with a dotted underline, whether it summarises a **published guide** (in ink) or is our **analysis** (in grey), because that is the first thing to know before trusting an entry. A tooltip explains the label on hover, and the same sentence is in the markup for screen readers. The label must make sense without the tooltip, since touch screens never show it.
+Each brand card says up front, as text with a dotted underline, whether it summarises a **published guide** (in ink) or is our **analysis** (in grey), because that is the first thing to know before trusting an entry. The brand page opens its note with the same label in bold text. Neither is a chip: chips are for traits, which you can filter by. A tooltip explains the label on hover, and the same sentence is in the markup for screen readers. The label must make sense without the tooltip, since touch screens never show it.
 
 ## Illustrations
 
