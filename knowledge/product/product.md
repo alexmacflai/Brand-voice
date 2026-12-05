@@ -8,7 +8,7 @@ tags: [principles]
 
 ## Overview
 
-Brand voice is a website that collects how brands sound. People browse brands by logo, filter them by tone of voice, open one to read how it writes, and download its voice as a Markdown guideline or a Claude skill, so they can give their own product a similar voice. Alex started it on 2026-12-05.
+Brand voice is a website that collects how brands sound. People browse brands by logo, filter them by tone of voice, open one to read how it writes, and download its guidelines as Markdown, so they can give their own product, or an AI writer, a similar voice. Alex started it on 2026-12-05.
 
 ## Problem
 
@@ -23,7 +23,7 @@ Designers, writers, founders and product teams choosing or shaping a voice, and 
 - Browse brands, identified by their logo.
 - Filter by trait, by position on each dimension, and by whether the entry comes from a published guide or our analysis.
 - A page per brand: summary, dimensions, traits, rules, tone by situation, examples and sources.
-- Downloads per brand: a Markdown guideline and a Claude `SKILL.md`.
+- A Markdown guideline per brand, to download or copy. Alex decided on 2026-12-05 against a Claude skill per brand.
 - Brands are added by hand, one at a time, with the [add-brand](../../.agents/skills/add-brand/SKILL.md) skill; see the [sourcing report](../reports/2026-12-05-brand-voice-sourcing.md) for why.
 
 Not in scope: accounts, user-submitted brands, scraping, and generating a voice for a brand automatically on request.

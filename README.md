@@ -1,14 +1,14 @@
 # Brand voice
 
-A library of how brands sound. Browse brands by logo, filter them by tone of voice, read how each one writes, and download its voice as a Markdown guideline or a Claude skill.
+A library of how brands sound. Browse brands by logo, filter them by tone of voice, read how each one writes, and download its guidelines as Markdown.
 
 ## Layout
 
 | Folder | What it holds |
 |---|---|
 | `brands/` | One Markdown file per brand: its position on each dimension, traits, rules, examples and sources |
-| `src/` | The Astro site: pages, components, the taxonomy and the download builders |
-| `tests/` | Tests for the download builders |
+| `src/` | The Astro site: pages, components, the taxonomy and the guideline builder |
+| `tests/` | Tests for the guideline builder |
 | [knowledge/](knowledge/README.md) | Instructions, docs and reports for people and agents |
 | [.agents/skills/](.agents/skills/README.md) | Procedures agents follow for recurring tasks, such as adding a brand |
 
