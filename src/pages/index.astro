@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
-import { basisLabel, basisTip, dimensions, traits, traitById } from '../lib/taxonomy';
-import Verified from '../components/Verified.astro';
+import BrandCard from '../components/BrandCard.astro';
+import Icon from '../components/Icon.astro';
+import Scale from '../components/Scale.astro';
+import { basisLabel, dimensions, traits, traitById } from '../lib/taxonomy';
 import { quickTraits } from '../lib/quick';
 
 const brands = (await getCollection('brands')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'en'));
@@ -15,7 +16,7 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
 ---
 <Base>
   <section class="hero page">
-    <h1 class="rise">How brands sound</h1>
+    <h1 class="display rise">How brands sound</h1>
     <p class="lede rise" style="--i:1">
       Find a voice you like, see how it works, and take its guidelines with you.
     </p>
@@ -23,50 +24,41 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
 
   <section class="tools page rise" style="--i:2" aria-label="Search and filter brands" data-dims={dimLabels}>
     <div class="row">
-      <div class="search">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" /><path d="m13.2 13.2 3.3 3.3" /></svg>
+      <label class="search">
+        <Icon name="search" />
         <input id="q" type="search" placeholder="Search brands or industries" aria-label="Search brands or industries" autocomplete="off" spellcheck="false" />
         <kbd>/</kbd>
-      </div>
-      <button type="button" class="btn toggle" id="toggle" aria-expanded="false" aria-controls="panel">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M6 10h8M8.5 14h3" /></svg>
+      </label>
+      <button type="button" class="btn" id="toggle" aria-expanded="false" aria-controls="panel">
+        <Icon name="filters" />
         Filters<span class="badge" id="badge" hidden></span>
       </button>
     </div>
 
     <div class="panel-wrap" id="panel">
-      <div class="panel">
+      <div class="panel card">
         <div class="group">
-          <h2 class="label">Traits</h2>
+          <h2 class="subhead">Traits</h2>
           <div class="chips">
             {usedTraits.map((t) => (
-              <button class="chip" type="button" aria-pressed="false" data-trait={t.id} title={t.means}>{t.label}</button>
+              <button class="chip" type="button" aria-pressed="false" data-trait={t.id} data-tip={t.means} aria-description={t.means}>{t.label}</button>
             ))}
           </div>
         </div>
         <div class="group">
-          <h2 class="label">Dimensions</h2>
-          <p class="hint">Pick a point on any scale. Brands within one step of it stay. <a href={`${base}/about`}>What the scales mean</a></p>
+          <h2 class="subhead">Dimensions</h2>
+          <p class="hint">Pick a point on any scale. Brands within one step of it stay. <a class="link quiet" href={`${base}/about`}>What the scales mean</a></p>
           <div class="scales">
-            {dimensions.map((d) => (
-              <div class="scale" data-dim={d.id}>
-                <span class="pole">{d.left}</span>
-                <span class="steps" role="radiogroup" aria-label={`${d.left} to ${d.right}`}>
-                  {[1, 2, 3, 4, 5].map((p) => (
-                    <button type="button" role="radio" aria-checked="false" data-pos={p} aria-label={`${p} of 5`}><i /></button>
-                  ))}
-                </span>
-                <span class="pole right">{d.right}</span>
-              </div>
-            ))}
+            {dimensions.map((d) => <Scale dim={d} input />)}
           </div>
         </div>
         <div class="group">
-          <h2 class="label">Source</h2>
+          <h2 class="subhead">Source</h2>
           <div class="seg" role="radiogroup" aria-label="Source" id="basis">
             <button type="button" role="radio" aria-checked="true" data-basis="">All</button>
-            <button type="button" role="radio" aria-checked="false" data-basis="published">Verified</button>
-            <button type="button" role="radio" aria-checked="false" data-basis="analysis">Analysis</button>
+            {(['published', 'analysis'] as const).map((k) => (
+              <button type="button" role="radio" aria-checked="false" data-basis={k}>{basisLabel[k]}</button>
+            ))}
             <span class="thumb" aria-hidden="true"></span>
           </div>
         </div>
@@ -74,47 +66,37 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
     </div>
 
     <div class="status">
-      <div class="quick" role="group" aria-label="Popular traits">
+      <div class="chips quick" role="group" aria-label="Popular traits">
         {quick.map((t) => (
-          <button class="chip" type="button" aria-pressed="false" data-trait={t.id} data-quick title={t.means}>{t.label}</button>
+          <button class="chip" type="button" aria-pressed="false" data-trait={t.id} data-quick data-tip={t.means} aria-description={t.means}>{t.label}</button>
         ))}
       </div>
-      <div class="active" id="active" aria-label="Other active filters"></div>
+      <div class="chips active" id="active" aria-label="Other active filters"></div>
+      <template id="remove-chip">
+        <button type="button" class="chip on"><span></span><Icon name="close" size="sm" /></button>
+      </template>
       <p class="count" aria-live="polite"><span id="shown">{brands.length}</span> of {brands.length}</p>
-      <button type="button" class="reset" id="reset" hidden>Clear all</button>
+      <button type="button" class="link" id="reset" hidden>Clear all</button>
     </div>
   </section>
 
   <section class="grid page" id="grid">
     {brands.map((b, i) => (
-      <a
-        class="card rise"
+      <BrandCard
+        brand={b}
+        class="rise"
         style={`--i:${i + 3}`}
-        href={`${base}/brands/${b.id}`}
         data-name={`${b.data.name} ${b.data.industry}`.toLowerCase()}
         data-traits={b.data.traits.join(' ')}
         data-basis={b.data.basis}
         {...Object.fromEntries(dimensions.map((d) => [`data-${d.id}`, b.data.dimensions[d.id]]))}
-      >
-        <div class="head">
-          <Logo id={b.id} name={b.data.name} slug={b.data.logo} color={b.data.color} />
-          <span class="tag" data-tip={basisTip[b.data.basis]}>
-            {b.data.basis === 'published' && <Verified />}{basisLabel[b.data.basis]}<span class="sr">: {basisTip[b.data.basis]}</span>
-          </span>
-        </div>
-        <h2>{b.data.name}</h2>
-        <p class="industry">{b.data.industry}</p>
-        <p class="summary">{b.data.summary}</p>
-        <div class="foot">
-          {b.data.traits.map((t) => <span class="chip small">{traitById.get(t)?.label}</span>)}
-        </div>
-      </a>
+      />
     ))}
   </section>
 
   <section class="empty page" id="empty" hidden>
     <svg viewBox="0 0 120 60" aria-hidden="true"><path d="M10 40 Q 30 10 50 34 T 90 30 T 112 22" /><circle cx="112" cy="22" r="3" /></svg>
-    <h2>No brand sounds quite like that yet.</h2>
+    <h2 class="title-lg">No brand sounds quite like that yet</h2>
     <p>Loosen a filter, or ask for a brand to be added.</p>
     <button type="button" class="btn" id="reset2">Clear filters</button>
   </section>
@@ -122,8 +104,7 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
 
 <script>
   type State = { q: string; traits: Set<string>; dims: Map<string, number>; basis: string };
-  const basisNames: Record<string, string> = { published: 'Verified', analysis: 'Analysis' };
-
+  
   function init() {
     const grid = document.getElementById('grid');
     if (!grid) return;
@@ -139,6 +120,7 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
     const panel = document.getElementById('panel')!;
     const badge = document.getElementById('badge')!;
     const activeRow = document.getElementById('active')!;
+    const removeChip = document.getElementById('remove-chip') as HTMLTemplateElement;
 
     const params = new URLSearchParams(location.search);
     const state: State = {
@@ -184,14 +166,11 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
         items.push([label, () => state.traits.delete(t)]);
       }
       for (const [d, v] of state.dims) items.push([dimText(d, v), () => state.dims.delete(d)]);
-      if (state.basis) items.push([basisNames[state.basis], () => (state.basis = '')]);
+      if (state.basis) items.push([basisSeg.querySelector(`[data-basis="${state.basis}"]`)!.textContent!, () => (state.basis = '')]);
       activeRow.replaceChildren(
         ...items.map(([label, remove]) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'chip on';
+          const b = removeChip.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
           b.setAttribute('aria-label', `Remove ${label}`);
-          b.innerHTML = `<span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>`;
           b.firstElementChild!.textContent = label;
           b.addEventListener('click', () => { remove(); apply(); });
           return b;
@@ -229,7 +208,7 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
         s.querySelectorAll<HTMLButtonElement>('[data-pos]').forEach((b) => {
           const p = Number(b.dataset.pos);
           b.setAttribute('aria-checked', String(p === v));
-          b.classList.toggle('near', v !== undefined && Math.abs(p - v) === 1);
+          b.classList.toggle('adjacent', v !== undefined && Math.abs(p - v) === 1);
         });
       });
       basisSeg.querySelectorAll<HTMLButtonElement>('[data-basis]').forEach((b) => {
@@ -245,7 +224,7 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
     const moveThumb = (b: HTMLElement) => {
       if (!b.offsetWidth) return; // panel closed: measured again when it opens
       thumb.style.width = `${b.offsetWidth}px`;
-      thumb.style.transform = `translateX(${b.offsetLeft - 4}px)`;
+      thumb.style.transform = `translateX(${b.offsetLeft - thumb.offsetLeft}px)`;
     };
 
     const setOpen = (open: boolean) => {
@@ -311,159 +290,88 @@ const dimLabels = JSON.stringify(Object.fromEntries(dimensions.map((d) => [d.id,
 
 <style>
   /* ---------- Hero: one line of what, one of why, then the brands ---------- */
-  .hero { padding-block: 64px 40px; display: grid; gap: 14px; }
-  h1 { font-size: clamp(44px, 6.4vw, 76px); line-height: 0.98; }
-  .lede { max-width: 36em; color: var(--ink-2); font-size: 19px; text-wrap: pretty; }
+  .hero { display: grid; gap: var(--space-md); padding-block: var(--page-top) var(--space-xl); }
 
   /* ---------- Tools: search and a Filters button; the rest on demand ---------- */
-  .tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .row { display: flex; gap: 10px; }
+  .tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .row { display: flex; gap: var(--space-xs); }
   .search {
     flex: 1;
     min-width: 0;
     display: flex;
     align-items: center;
-    gap: 10px;
-    height: 54px;
-    padding: 0 22px;
+    gap: var(--space-xs);
+    height: var(--control-lg);
+    padding: 0 var(--space-lg);
     border-radius: var(--pill);
-    background: var(--surface);
-    transition: box-shadow var(--fast);
+    background: var(--fill);
+    color: var(--ink-3);
+    cursor: text;
+    transition: box-shadow var(--motion-fade-fast);
   }
   .search:focus-within { box-shadow: var(--focus); }
-  .search svg { width: 18px; height: 18px; fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-linecap: round; }
-  .search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 16px; color: var(--ink); outline: none; }
+  .search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: var(--ink); outline: none; }
   .search input::placeholder { color: var(--ink-3); }
   .search input::-webkit-search-cancel-button { display: none; }
-  kbd { font: 500 12px var(--sans); color: var(--ink-3); padding: 3px 8px; border-radius: 7px; background: var(--bg); transition: opacity var(--fast); }
+  kbd { font: 500 var(--text-xs) var(--sans); padding: 2px var(--space-xs); border-radius: var(--r-xs); background: var(--surface-2); transition: opacity var(--motion-fade-fast); }
   .search:focus-within kbd { opacity: 0; }
 
-  .toggle { background: var(--surface); }
-  .toggle svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-  .toggle[aria-expanded='true'] { background: var(--ink); color: var(--bg); }
-  .badge {
-    display: inline-grid;
-    place-items: center;
-    min-width: 22px;
-    height: 22px;
-    padding: 0 6px;
-    margin-left: 2px;
-    border-radius: var(--pill);
-    background: var(--ink);
-    color: var(--bg);
-    font-size: 12px;
-    animation: pop var(--med) var(--spring);
-  }
-  .toggle[aria-expanded='true'] .badge { background: var(--bg); color: var(--ink); }
-  .badge[hidden] { display: none; }
-  @keyframes pop { from { transform: scale(0.4); } }
-
   /* The panel is a card: a control surface that appears on demand. */
-  .panel-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--slow) var(--ease); }
+  .panel-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--motion-move); }
   .panel-wrap.open { grid-template-rows: 1fr; }
-  .panel-wrap > .panel { overflow: hidden; min-height: 0; }
   .panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding: 0 var(--pad);
-    border-radius: var(--r-lg);
-    background: var(--surface);
+    gap: var(--space-xl);
+    min-height: 0;
+    overflow: hidden;
+    padding-block: 0;
     opacity: 0;
-    transform: translateY(-6px);
-    transition: opacity var(--med) var(--ease), transform var(--med) var(--ease), padding var(--slow) var(--ease);
+    transform: translateY(calc(var(--nudge) * -2));
+    transition: opacity var(--motion-fade), transform var(--motion-move), padding var(--motion-move);
   }
   .open .panel { padding-block: var(--pad); opacity: 1; transform: none; }
-  .group { display: grid; gap: 12px; }
-  .label { font: 600 15px/1.2 var(--sans); letter-spacing: 0; }
-  .hint { color: var(--ink-3); font-size: 14px; margin-top: -6px; }
-  .hint a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .group { display: grid; gap: var(--space-sm); }
+  .hint { color: var(--ink-3); font-size: var(--text-sm); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .scales { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 var(--space-xl); }
 
-  .scales { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 28px; }
-  .scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding: 6px 0; }
-  .pole { font-size: 14px; color: var(--ink-3); text-align: right; transition: color var(--fast); }
-  .pole.right { text-align: left; }
-  .scale.set .pole, .scale:hover .pole { color: var(--ink); }
-  .steps { position: relative; display: flex; gap: 2px; }
-  .steps::before { content: ''; position: absolute; left: 12px; right: 12px; top: 50%; height: 1.5px; background: var(--surface-2); }
-  .steps button { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
-  .steps i { width: 8px; height: 8px; border-radius: 50%; background: var(--surface-2); transition: transform var(--med) var(--spring), background var(--fast); }
-  .steps button:hover i { transform: scale(1.5); background: var(--ink-3); }
-  .steps button.near i { background: var(--ink-3); transform: scale(1.1); }
-  .steps button[aria-checked='true'] i { background: var(--ink); transform: scale(1.9); }
-
-  .seg { position: relative; display: inline-flex; justify-self: start; padding: 4px; border-radius: var(--pill); background: var(--surface-2); }
-  .seg button { position: relative; z-index: 1; height: 40px; padding: 0 18px; border: 0; background: none; border-radius: var(--pill); font-size: 14px; font-weight: 500; color: var(--ink-2); cursor: pointer; transition: color var(--fast); }
+  /* A segmented control: the dark thumb slides to the chosen option. */
+  .seg { position: relative; display: inline-flex; justify-self: start; padding: var(--space-2xs); border-radius: var(--pill); background: var(--fill); }
+  .seg button { position: relative; z-index: 1; height: var(--control); padding: 0 var(--space-md); border: 0; background: none; border-radius: var(--pill); font-size: var(--text-sm); font-weight: 500; color: var(--ink-2); cursor: pointer; transition: color var(--motion-fade-fast); }
   .seg button[aria-checked='true'] { color: var(--bg); }
-  .thumb { position: absolute; top: 4px; left: 4px; height: 40px; border-radius: var(--pill); background: var(--ink); transition: transform var(--med) var(--spring), width var(--med) var(--spring); }
+  .thumb { position: absolute; top: var(--space-2xs); left: var(--space-2xs); height: var(--control); border-radius: var(--pill); background: var(--ink); transition: transform var(--motion-press), width var(--motion-press); }
 
   /* Popular traits stay one tap away; everything else waits behind Filters. */
-  .status { display: flex; align-items: center; gap: 8px; min-height: 38px; flex-wrap: wrap; }
-  .quick, .active { display: flex; flex-wrap: wrap; gap: 8px; }
+  .status { display: flex; align-items: center; gap: var(--space-xs); min-height: var(--control); flex-wrap: wrap; }
   .active:empty { display: none; }
-  .quick .chip { background: var(--surface); }
-  .quick .chip:hover { background: var(--surface-2); }
-  .quick .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
-  .active:not(:empty)::before { content: ''; align-self: center; width: 1.5px; height: 22px; margin: 0 6px; background: var(--ink-3); opacity: 0.4; }
-  .active :global(.chip.on) { background: var(--ink); color: var(--bg); padding-right: 12px; animation: pop var(--med) var(--spring); }
-  .active :global(.chip.on svg) { width: 10px; height: 10px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; opacity: 0.6; transition: opacity var(--fast); }
-  .active :global(.chip.on:hover svg) { opacity: 1; }
-  .count { margin-left: auto; font-size: 14px; color: var(--ink-3); }
+  .active::before { content: ''; align-self: center; width: var(--stroke); height: 22px; margin-inline: var(--space-2xs); background: var(--ink-3); opacity: 0.4; }
+  .active :global(.chip) { padding-right: var(--space-sm); animation: pop var(--motion-press); }
+  .active :global(.chip .icon) { opacity: 0.6; transition: opacity var(--motion-fade-fast); }
+  .active :global(.chip:hover .icon) { opacity: 1; }
+  .count { margin-left: auto; font-size: var(--text-sm); color: var(--ink-3); }
   #shown { display: inline-block; color: var(--ink); font-weight: 600; }
-  #shown.tick { animation: tick var(--med) var(--spring); }
-  @keyframes tick { from { transform: translateY(-5px); opacity: 0; } }
-  .reset { border: 0; background: none; cursor: pointer; padding: 8px 10px; border-radius: var(--pill); font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
+  #shown.tick { animation: tick var(--motion-press); }
+  #reset { font-size: var(--text-sm); padding: var(--space-xs); }
 
   /* ---------- Grid: each brand is a card, because it is one clickable object ---------- */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: 20px; padding-top: 20px; }
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 28px;
-    border-radius: var(--r-lg);
-    background: var(--surface);
-    transition: transform var(--med) var(--spring);
-  }
-  .card:hover { transform: translateY(-4px); }
-  .card:active { transform: scale(0.985); }
-  .card:focus-visible { border-radius: var(--r-lg); }
-  .card.out { display: none; }
-  .card:hover :global(.logo svg), .card:hover :global(.logo .mono), .card:hover :global(.logo img) { transform: scale(1.1) rotate(-4deg); }
-
-  .head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
-  /* Where the entry comes from, said up front; the tooltip says what that means.
-     One colour for both: the verified badge alone tells them apart. */
-  .tag { display: inline-flex; align-items: center; gap: 5px; padding-top: 4px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: help; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .card h2 { font-size: 30px; line-height: 1.05; }
-  .industry { font-size: 14px; color: var(--ink-3); margin-bottom: 8px; }
-  .summary { color: var(--ink-2); font-size: 15px; text-wrap: pretty; }
-  /* Traits as chips (Alex's call), but flat and without hover, so they don't read as buttons. */
-  .foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 20px; }
-  .foot .chip { cursor: inherit; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: var(--space-lg); padding-top: var(--space-lg); }
+  .grid :global(.card.out) { display: none; }
 
   /* ---------- Empty ---------- */
-  .empty { display: grid; justify-items: center; gap: 12px; padding-block: 96px; text-align: center; }
+  .empty { display: grid; justify-items: center; gap: var(--space-sm); padding-block: var(--section); text-align: center; }
   .empty[hidden] { display: none; }
-  .empty svg { width: 120px; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 200; animation: draw 1.4s var(--ease) both; }
+  .empty svg { width: 120px; fill: none; stroke: var(--ink); stroke-width: var(--stroke); stroke-linecap: round; stroke-dasharray: 200; animation: draw var(--motion-draw) both; }
   .empty svg circle { fill: var(--ink); }
   @keyframes draw { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
-  .empty h2 { font-size: 34px; }
-  .empty p { color: var(--ink-2); margin-bottom: 8px; }
+  .empty p { color: var(--ink-2); margin-bottom: var(--space-xs); }
 
   @media (max-width: 560px) {
     kbd { display: none; }
-    .hero { padding-block: 48px 28px; }
-    .toggle { padding: 0 18px; }
+    #toggle { padding-inline: var(--space-md); }
     .scales { grid-template-columns: minmax(0, 1fr); }
-    .scale { gap: 8px; }
-    .pole { font-size: 12.5px; }
-    .steps button { width: 21px; }
-    .chip { height: 34px; padding: 0 14px; font-size: 13.5px; }
-    .quick { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; width: calc(100% + 32px); }
+    .quick { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; width: calc(100% + var(--gutter) * 2); }
     .count { margin-left: 0; }
-    .seg button { padding: 0 12px; }
+    .seg button { padding: 0 var(--space-sm); }
   }
 </style>

@@ -1,0 +1,91 @@
+---
+// The site's one tooltip (knowledge/design/components.md#tooltips). Rendered
+// once, in Base.astro. Any element with data-tip="…" gets it; never use the
+// native title attribute, which looks and behaves differently in every browser.
+// The tip's text is not read out from here: give the element the same text for
+// screen readers (aria-description, or a .sr-only span), since touch never shows it.
+---
+<script>
+  // It follows the pointer, centred on it, sitting wholly above it, or wholly
+  // below when there is no room above, and slides sideways only as far as the
+  // window edge needs. Keyboard focus shows it over the focused element.
+  const GAP = 14; // from the pointer to the tip
+  const CURSOR = 8; // extra room below, so the pointer doesn't cover the tip
+  const EDGE = 12; // nearest the tip comes to the window's edge
+  let tip: HTMLDivElement | null = null;
+  let current: HTMLElement | null = null;
+  let stop = () => {};
+
+  const tipFor = () => {
+    if (!tip || !tip.isConnected) {
+      tip = document.createElement('div');
+      tip.className = 'tip';
+      tip.setAttribute('aria-hidden', 'true');
+      document.body.append(tip);
+    }
+    return tip;
+  };
+  // x is the point to centre on; top and bottom bound what it must not cover.
+  const place = (x: number, top: number, bottom = top) => {
+    const t = tipFor();
+    const { width: w, height: h } = t.getBoundingClientRect();
+    const left = Math.min(Math.max(x - w / 2, EDGE), innerWidth - EDGE - w);
+    const below = top - GAP - h < EDGE;
+    const y = below ? bottom + GAP + CURSOR : top - GAP - h;
+    t.style.transform = `translate(${Math.round(left)}px, ${Math.round(y)}px)`;
+    t.dataset.side = below ? 'below' : 'above';
+  };
+  const hide = () => { stop(); stop = () => {}; tip?.classList.remove('on'); current = null; };
+  const show = (el: HTMLElement) => {
+    hide();
+    current = el;
+    const t = tipFor();
+    t.textContent = el.dataset.tip!;
+    t.classList.add('on');
+  };
+
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return;
+    const el = (e.target as Element).closest<HTMLElement>('[data-tip]');
+    if (!el || el === current) return;
+    show(el);
+    place(e.clientX, e.clientY);
+    const move = (m: PointerEvent) => place(m.clientX, m.clientY);
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerleave', hide, { once: true });
+    stop = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', hide); };
+  });
+  document.addEventListener('focusin', (e) => {
+    const el = (e.target as Element).closest<HTMLElement>('[data-tip]');
+    if (!el || !el.matches(':focus-visible')) return;
+    show(el);
+    const r = el.getBoundingClientRect();
+    place(r.left + r.width / 2, r.top, r.bottom);
+    el.addEventListener('focusout', hide, { once: true });
+    stop = () => el.removeEventListener('focusout', hide);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  document.addEventListener('astro:before-swap', hide);
+</script>
+
+<style is:global>
+  .tip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    max-width: 240px;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--r-sm);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 1.4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--motion-fade-fast);
+  }
+  .tip.on { opacity: 1; transition: opacity var(--motion-fade) var(--hover-delay); }
+  [data-tip]:not(button, a) { cursor: help; }
+</style>

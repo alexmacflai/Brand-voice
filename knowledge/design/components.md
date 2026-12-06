@@ -1,12 +1,33 @@
 ---
 kind: doc
-description: When to use cards, logos, tags, illustrations, micro labels and filters on the brand voice site, and why.
+description: The site's reusable components, and when to use cards, logos, tags, tooltips, illustrations, micro labels and filters, and why.
 tags: [principles]
 ---
 
 # Components
 
-Decisions from Alex's two design audits on 2026-12-05. Each rule says when to use the component and when not to.
+Decisions from Alex's design audits on 2026-12-05 and 2026-12-06. Each rule says when to use the component and when not to.
+
+## Building blocks
+
+Every repeated piece of interface is one component or one shared class, so it looks and moves the same everywhere (Alex, 2026-12-06: "100% consistency"). Use these rather than restyling a copy; if a new need doesn't fit, change the shared one.
+
+| Need | Use |
+|---|---|
+| A brand that opens its page | `BrandCard` (full in the list, `compact` for Similar voices) |
+| A scale, read or set | `Scale` (`input` in the filters, a `value` on brand pages) |
+| Verified or Analysis | `SourceTag` (`tip` where nothing nearby explains it) |
+| A brand's logo | `Logo` |
+| An interface icon | `Icon`: one line weight, sized by `--icon-*` |
+| A hint on hover or focus | `data-tip` (see Tooltips); never `title` |
+| One thing on a surface | `.card`; `a.card` lifts and presses |
+| Buttons, chips, quiet links | `.btn`, `.btn.primary`, `.chip`, `.chip.small`, `.ghost`, `.link` |
+| Text styles | `.display`, `.title-lg/md/sm`, `.lede`, `.note`, `.subhead`, `.micro`, `.sr-only` |
+| Page rhythm | `.sections`, `.flow`, `.divided` |
+
+Components are in `src/components/`; shared classes and every token are in `src/styles/global.css`. Pages only lay things out: they set no colours, sizes or motion of their own.
+
+Controls take the next surface up from what they sit on: white on the page, grey inside a card. `--fill` and `--fill-hover` do this, so a chip or button never picks its own background. Anything that can be on (a pressed chip, an open Filters button, the chosen source) is ink with page-coloured text.
 
 ## Cards
 
@@ -31,7 +52,12 @@ Each brand card says up front where the entry comes from: **Verified**, with a v
 
 ## Tooltips
 
-Any element with `data-tip` gets a tooltip that follows the pointer (script in `src/layouts/Base.astro`). It sits wholly above the pointer, or wholly below when there is no room above, and is centred on it, sliding sideways only as far as the window edge needs. It never appears on touch.
+There is one tooltip, `src/components/Tooltip.astro`, and any element with `data-tip` gets it. The browser's own `title` tooltip is never used: it looked and behaved differently from ours, side by side on the same page (Alex, 2026-12-06: "use one, with the same behaviour too").
+
+- It follows the pointer and is centred on it, sitting wholly above it, or wholly below when there is no room above, and slides sideways only as far as the window edge needs.
+- Keyboard focus shows it over the focused element, by the same rules. Escape hides it.
+- It fades in after a short hover delay and out at once, on the motion tokens.
+- It never appears on touch, so it may only repeat what is said elsewhere. Give the element the same text for screen readers, with `aria-description` or a `.sr-only` span.
 
 ## Similar voices
 

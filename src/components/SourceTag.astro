@@ -1,0 +1,17 @@
+---
+// Where an entry comes from: "Verified", with the badge, or "Analysis".
+// Plain text in ink, never a chip (components.md#source-tag). With tip, it
+// explains itself in the tooltip, and to screen readers in the same words.
+import Verified from './Verified.astro';
+import { basisLabel, basisTip, type Basis } from '../lib/taxonomy';
+
+interface Props { basis: Basis; tip?: boolean }
+const { basis, tip = false } = Astro.props;
+---
+<span class="source" data-tip={tip ? basisTip[basis] : undefined}>
+  {basis === 'published' && <Verified />}{basisLabel[basis]}{tip && <span class="sr-only">: {basisTip[basis]}</span>}
+</span>
+
+<style>
+  .source { display: inline-flex; align-items: center; gap: var(--space-2xs); font-weight: 600; color: var(--ink); vertical-align: bottom; }
+</style>

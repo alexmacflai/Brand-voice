@@ -1,0 +1,85 @@
+---
+// One of the five scales, drawn the same way wherever it appears: the two ends
+// as words and five steps between them. As a reading (brand pages), a marker
+// shows where the brand sits and the end it leans towards is set in ink. As an
+// input (the filters), each step is a radio button.
+import { positionLabel, type Dimension, type Position } from '../lib/taxonomy';
+
+interface Props { dim: Dimension; value?: Position; input?: boolean; index?: number }
+const { dim, value, input = false, index = 0 } = Astro.props;
+const lean = value === undefined ? '' : value < 3 ? 'lean-l' : value > 3 ? 'lean-r' : '';
+const reading = value && positionLabel(dim, value);
+---
+<div class:list={['scale', lean, { input }]} data-dim={dim.id} style={value ? `--p:${value}; --d:${index}` : undefined}>
+  <span class="pole">{dim.left}</span>
+  {input ? (
+    <span class="track" role="radiogroup" aria-label={`${dim.left} to ${dim.right}`}>
+      {[1, 2, 3, 4, 5].map((p) => (
+        <button type="button" class="step" role="radio" aria-checked="false" data-pos={p} aria-label={`${p} of 5`}><i /></button>
+      ))}
+    </span>
+  ) : (
+    <span class="track" role="img" aria-label={`${dim.left} to ${dim.right}: ${reading}`} data-tip={reading}>
+      {[1, 2, 3, 4, 5].map(() => <span class="step"><i /></span>)}
+      <b class="marker" />
+    </span>
+  )}
+  <span class="pole right">{dim.right}</span>
+</div>
+
+<style>
+  .scale {
+    --step: 24px;
+    --dot: 8px;
+    --mark: 16px;
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(120px, 240px) minmax(max-content, 1fr);
+    align-items: center;
+    gap: var(--space-md);
+    min-height: 40px;
+  }
+  .pole { font-size: var(--text-md); color: var(--ink-3); text-align: right; transition: color var(--motion-fade-fast); }
+  .pole.right { text-align: left; }
+  /* The end a brand leans towards reads in ink, so the row reads as a sentence. */
+  .lean-l .pole:not(.right), .lean-r .pole.right { color: var(--ink); font-weight: 500; }
+  .input:hover .pole, :global(.set) > .pole { color: var(--ink); }
+
+  .track { position: relative; display: flex; justify-content: space-between; align-items: center; height: var(--step); }
+  .track::before {
+    content: '';
+    position: absolute;
+    inset-inline: calc(var(--step) / 2);
+    height: var(--stroke);
+    background: var(--surface-2);
+  }
+  .step { position: relative; display: grid; place-items: center; width: var(--step); height: var(--step); padding: 0; border: 0; background: none; border-radius: 50%; }
+  i {
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: var(--surface-2);
+    transition: transform var(--motion-press), background var(--motion-fade-fast);
+  }
+  button.step { cursor: pointer; }
+  button.step:hover i { transform: scale(1.5); background: var(--ink-3); }
+  :global(.adjacent) > i { background: var(--ink-3); transform: scale(1.1); }
+  .step[aria-checked='true'] i { background: var(--ink); transform: scale(calc(var(--mark) / var(--dot))); }
+
+  .marker {
+    position: absolute;
+    left: calc((var(--p) - 1) / 4 * (100% - var(--step)) + (var(--step) - var(--mark)) / 2);
+    width: var(--mark);
+    height: var(--mark);
+    border-radius: 50%;
+    background: var(--ink);
+    outline: 5px solid var(--surface);
+    animation: slide var(--motion-settle) both;
+    animation-delay: calc(var(--md-duration-medium1) + var(--d) * var(--stagger));
+  }
+  @keyframes slide { from { left: calc(50% - var(--mark) / 2); transform: scale(0.4); opacity: 0; } }
+
+  @media (max-width: 560px) {
+    .scale { --step: 21px; grid-template-columns: minmax(max-content, 1fr) minmax(105px, 1fr) minmax(max-content, 1fr); gap: var(--space-xs); }
+    .pole { font-size: var(--text-xs); }
+  }
+</style>

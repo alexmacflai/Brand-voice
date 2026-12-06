@@ -1,0 +1,51 @@
+---
+// A brand as a card that opens its page. The full card is for the list; the
+// compact one, for "Similar voices", shows the logo, name and one line.
+// Other attributes (the list's data-* filter values) go on the link.
+import type { CollectionEntry } from 'astro:content';
+import Logo from './Logo.astro';
+import SourceTag from './SourceTag.astro';
+import { traitById } from '../lib/taxonomy';
+
+interface Props { brand: CollectionEntry<'brands'>; compact?: boolean; line?: string; class?: string; [attr: string]: unknown }
+const { brand, compact = false, line, class: cls, ...rest } = Astro.props;
+const b = brand.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<a class:list={['card', 'brand-card', { compact }, cls]} href={`${base}/brands/${brand.id}`} {...rest}>
+  {compact ? (
+    <>
+      <Logo id={brand.id} name={b.name} slug={b.logo} color={b.color} />
+      <span class="who">
+        <span class="name serif">{b.name}</span>
+        <span class="line">{line}</span>
+      </span>
+    </>
+  ) : (
+    <>
+      <div class="head">
+        <Logo id={brand.id} name={b.name} slug={b.logo} color={b.color} />
+        <SourceTag basis={b.basis} tip />
+      </div>
+      <h2 class="title-md">{b.name}</h2>
+      <p class="line">{b.industry}</p>
+      <p class="summary">{b.summary}</p>
+      <div class="traits">
+        {b.traits.map((t) => <span class="chip small">{traitById.get(t)?.label}</span>)}
+      </div>
+    </>
+  )}
+</a>
+
+<style>
+  .brand-card { display: flex; flex-direction: column; gap: var(--space-xs); }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-md); }
+  .head :global(.source) { font-size: var(--text-xs); padding-top: var(--space-2xs); }
+  .line { font-size: var(--text-sm); color: var(--ink-3); }
+  .summary { margin-top: var(--space-xs); color: var(--ink-2); font-size: var(--text-md); text-wrap: pretty; }
+  .traits { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-md); }
+
+  .compact { flex-direction: row; align-items: center; gap: var(--space-md); padding: var(--space-md); }
+  .who { display: grid; gap: 2px; min-width: 0; }
+  .name { font-size: var(--title-sm); line-height: 1.1; }
+</style>
