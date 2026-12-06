@@ -2,38 +2,44 @@
 name: Fishwife
 domain: eatfishwife.com
 industry: "Food"
-summary: "Cheerful, illustrated tinned fish: upbeat calls to snack, puns, and plain answers about storage."
+summary: "Upbeat, gift-shop enthusiasm for tinned fish: superlatives, food words and a wink, then careful, plain food-safety answers."
 basis: analysis
 color: "#e94e2f"
-dimensions: { humour: 3, formality: 5, respect: 2, energy: 5, language: 3 }
-traits: [playful, warm, optimistic]
+dimensions: { humour: 2, formality: 4, respect: 2, energy: 4, language: 3 }
+traits: [playful, warm, optimistic, sensory]
 do:
-  - Write short, excited invitations with exclamation marks.
-  - Use sensory words for flavour.
-  - Answer practical questions plainly.
+  - Sell with superlatives and title-case headlines ("The World's Tastiest Tinned Fish").
+  - "Describe texture and taste in pairs: caramelised and crispy, buttery and tender."
+  - Use casual shorthand in small UI moments ("LMK When it's Back!").
+  - Name the people behind the tins, with nicknames, as a small family business would.
+  - Switch to full, calm sentences with exact numbers for storage and safety.
 dont:
-  - Don't make tinned fish sound like survival food.
-  - Don't be snobby about seafood.
-  - Don't let the fun obscure food-safety answers.
+  - Never sound like a fussy delicatessen; tinned fish is an everyday meal, not a luxury ritual.
+  - Don't joke about spoiled or damaged food; say clearly what to do.
+  - Don't let the hype run into the FAQ.
 tone:
-  - situation: "Shop and launches"
-    shift: "Cheerful and punny."
-  - situation: "FAQ"
-    shift: "Practical and direct."
+  - situation: "Product and gift pages"
+    shift: "Most excited: superlatives, exclamation marks, party talk."
+  - situation: "Story and about"
+    shift: "Warm and personal, with founders and the illustrator by name."
+  - situation: "FAQ, food safety and errors"
+    shift: "Apologetic and precise; the 404 is a plain sorry."
 examples:
-  - { text: "Time to add some tins!", kind: quoted, source: "https://eatfishwife.com/" }
-  - { text: "Let's go fishing!", kind: quoted, source: "https://eatfishwife.com/" }
-  - { text: "This dish is creamy, buttery, and the just the right amount of zesty.", kind: quoted, source: "https://eatfishwife.com/" }
-  - { text: "Our anchovies are semi-preserved.", kind: quoted, source: "https://eatfishwife.com/pages/faq" }
-  - { text: "We'll get back to you as soon as possible.", kind: quoted, source: "https://eatfishwife.com/pages/story" }
-  - { text: "Crack a tin, grab some crackers, call it dinner.", kind: illustrative }
+  - { text: "The World's Tastiest Tinned Fish", kind: quoted, source: "https://eatfishwife.com/pages/story" }
+  - { text: "LMK When it's Back!", kind: quoted, source: "https://eatfishwife.com/products/beach-mermaid-hat" }
+  - { text: "A staple for any true Fishwife.", kind: quoted, source: "https://eatfishwife.com/products/beach-mermaid-hat" }
+  - { text: "Our salmon and trout have a four-year shelf life.", kind: quoted, source: "https://eatfishwife.com/pages/faq" }
+  - { text: "We're so sorry your tin of anchovies arrived bloated, bulging, or leaking.", kind: quoted, source: "https://eatfishwife.com/pages/faq" }
 sources:
-  - { title: "eatfishwife.com home page", url: "https://eatfishwife.com/" }
-  - { title: "Fishwife FAQ", url: "https://eatfishwife.com/pages/faq" }
+  - { title: "Fishwife home page", url: "https://eatfishwife.com/" }
+  - { title: "Smoked salmon with Sichuan chili crisp product page", url: "https://eatfishwife.com/products/smoked-salmon-with-flybyjing-sichuan-chili-crisp" }
+  - { title: "Beach Mermaid Hat product page", url: "https://eatfishwife.com/products/beach-mermaid-hat" }
   - { title: "Fishwife story", url: "https://eatfishwife.com/pages/story" }
-reviewed: 2026-12-05
+  - { title: "Fishwife FAQ", url: "https://eatfishwife.com/pages/faq" }
+  - { title: "Fishwife 404 page", url: "https://eatfishwife.com/nope-xyz" }
+reviewed: 2026-12-06
 ---
 
-Fishwife publishes no voice guide; this entry is our analysis of its public copy. Much of its story page didn't load, so its scores are provisional.
+Fishwife publishes no voice guide; this entry is our analysis of its home, product, story and FAQ pages and its error page. It has the highest reading grade in this batch (6.6), mostly from food description.
 
-Designers know it for illustrated tins that look like art prints. The copy is cheerful and snack-happy, with straightforward answers when people ask how to store it.
+The product pages sell tinned fish like a party gift, with superlatives and texture words. The FAQ drops the hype completely and explains storage and spoiled tins in careful, plain sentences.
