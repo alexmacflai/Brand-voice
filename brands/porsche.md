@@ -2,38 +2,45 @@
 name: Porsche
 domain: porsche.com
 industry: "Cars"
-summary: Polished, proud storytelling about heritage and driving, beside crisp, factual model descriptions.
+summary: "Spec-sheet precision wrapped in heritage and emotion: driving pleasure, craft and history, described in exact detail."
 basis: analysis
 logo: porsche
 color: "#b12b28"
-dimensions: { humour: 1, formality: 2, respect: 1, energy: 4, language: 3 }
-traits: [bold, precise, sensory]
+dimensions: { humour: 1, formality: 2, respect: 1, energy: 3, language: 3 }
+traits: [precise, sensory, bold]
 do:
-  - Describe each model in one precise line of facts.
-  - Tie new products to heritage and places with history.
-  - Write about driving as an emotional experience.
+  - Lead with numbers on overview pages (0–100 km/h, kW, PS, top speed).
+  - On model pages, pair engineering with emotion ("puristic driving pleasure").
+  - Name materials and finishes exactly ("open-pored plywood ball in walnut").
+  - Ground stories in heritage, names and dates.
+  - Use British spelling, en dashes, and full stops after headings ("Highlights.").
 dont:
-  - Don't joke about the cars.
-  - Don't overuse superlatives; let history and numbers impress.
-  - Don't be casual in model descriptions.
+  - Never sound casual or jokey; there is no humour anywhere.
+  - Don't make a claim without the data or the provenance behind it.
+  - Don't use exclamation marks.
 tone:
-  - situation: "Model range"
-    shift: "Factual and compact."
-  - situation: "Stories"
-    shift: "Proud, cinematic storytelling."
+  - situation: "Model pages"
+    shift: "Most expressive: emotion, craft and character."
+  - situation: "Model overviews"
+    shift: "Pure specification, in short descriptive fragments."
+  - situation: "Help and errors"
+    shift: "Polite and procedural; the 404 is one formal line."
 examples:
-  - { text: "Iconic sports car with rear engine: 2 doors, 2+2 seats.", kind: quoted, source: "https://www.porsche.com/international/" }
-  - { text: "Your Porsche journey starts now.", kind: quoted, source: "https://www.porsche.com/international/" }
-  - { text: "The next chapter for 718.", kind: quoted, source: "https://www.porsche.com/international/" }
-  - { text: "Every new Porsche has to prove itself here.", kind: quoted, source: "https://www.porsche.com/stories/dreams/new-porsche-718-boxster-prototype-grossglockner-livery/" }
-  - { text: "Fast forward – at pace – to today.", kind: quoted, source: "https://www.porsche.com/stories/dreams/new-porsche-718-boxster-prototype-grossglockner-livery/" }
-  - { text: "Forty-eight bends, one mountain pass, and a car built for every one of them.", kind: illustrative }
+  - { text: "The one and always.", kind: quoted, source: "https://www.porsche.com/international/models/911/carrera-models/911-carrera-t/" }
+  - { text: "Precise mid-engine sports car: 2 doors, 2 seats.", kind: quoted, source: "https://www.porsche.com/international/" }
+  - { text: "Austria's Grossglockner High Alpine Road is steeped in Porsche history.", kind: quoted, source: "https://www.porsche.com/stories/dreams/new-porsche-718-boxster-prototype-grossglockner-livery/" }
+  - { text: "If you require further guidance, we can assist you in finding the right solution.", kind: quoted, source: "https://ask.porsche.com/gb/en-GB/forgotten-porsche-id-password/" }
+  - { text: "The page you are trying to access can not be found.", kind: quoted, source: "https://www.porsche.com/international/nope-xyz/" }
 sources:
   - { title: "porsche.com international home page", url: "https://www.porsche.com/international/" }
-  - { title: "Porsche stories: 718 Boxster prototype on the Grossglockner", url: "https://www.porsche.com/stories/dreams/new-porsche-718-boxster-prototype-grossglockner-livery/" }
-reviewed: 2026-12-05
+  - { title: "911 model overview", url: "https://www.porsche.com/international/models/911/" }
+  - { title: "911 Carrera T page", url: "https://www.porsche.com/international/models/911/carrera-models/911-carrera-t/" }
+  - { title: "Porsche story: 718 Boxster prototype livery", url: "https://www.porsche.com/stories/dreams/new-porsche-718-boxster-prototype-grossglockner-livery/" }
+  - { title: "Ask Porsche: forgotten password", url: "https://ask.porsche.com/gb/en-GB/forgotten-porsche-id-password/" }
+  - { title: "Porsche 404 page", url: "https://www.porsche.com/international/nope-xyz/" }
+reviewed: 2026-12-06
 ---
 
-Porsche publishes a design system for its digital products but no voice guide; this entry is our analysis of its public copy, from two pages, so its scores are provisional.
+Porsche publishes no voice guide; this entry is our analysis of its international home and model pages, a story, a help article and its error page.
 
-Two registers sit side by side: crisp, factual model lines, and proud stories that tie every new car to the brand's history and roads.
+Most of the site is specification. The voice shows on model pages and in stories, where engineering detail meets heritage and emotion: "puristic driving pleasure", walnut gear knobs and mountain roads. It never jokes and stays formal in help.

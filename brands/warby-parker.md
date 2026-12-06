@@ -2,36 +2,47 @@
 name: Warby Parker
 domain: warbyparker.com
 industry: "Retail"
-summary: "Friendly, witty and value-minded: glasses made to sound easy, with help that's a text away."
+summary: "Friendly and quietly cheeky: a challenger's story told with asides in brackets, and help that is warm and practical."
 basis: analysis
 color: "#00a2e1"
-dimensions: { humour: 3, formality: 4, respect: 2, energy: 3, language: 2 }
+dimensions: { humour: 3, formality: 3, respect: 3, energy: 3, language: 2 }
 traits: [witty, warm, helpful, conversational]
 do:
-  - Use light wordplay about eyes and seeing.
-  - Promise ease and fair prices in one breath.
-  - Make help easy to reach, in many channels.
+  - Use contractions and plain "you"; keep sentences complete and friendly.
+  - Add a dry aside in brackets ("(We don't recommend this.)").
+  - "Tell the founding story as a problem with the industry: glasses cost too much."
+  - Back the mission with numbers and sources.
+  - Use em dashes without spaces and exclamation marks in help ("we're happy to help!").
 dont:
-  - Don't sound clinical about eye care in marketing.
-  - Don't overload the reader with options at once.
-  - Don't let wit get in the way of contact details.
+  - Never sound smug or preachy about doing good.
+  - Don't joke about health; prescriptions and contacts are handled seriously.
+  - Don't hide limits or conditions; say them plainly.
 tone:
-  - situation: "Marketing"
-    shift: "Upbeat and witty."
-  - situation: "Help"
-    shift: "Friendly and direct."
+  - situation: "Brand story"
+    shift: "Wittiest and most pointed about the eyewear industry."
+  - situation: "Product and mission"
+    shift: "Descriptive and factual, with evidence."
+  - situation: "Help and errors"
+    shift: "Warm and practical; medical issues send you to a doctor."
 examples:
-  - { text: "Glasses, sunglasses, and contacts—we've got your eyes covered.", kind: quoted, source: "https://www.warbyparker.com/" }
-  - { text: "Try 5 frames at home for free", kind: quoted, source: "https://www.warbyparker.com/" }
-  - { text: "How do I get in contact with Warby Parker?", kind: quoted, source: "https://ca.warbyparker.com/help/faqs" }
-  - { text: "Here's how to get in touch:", kind: quoted, source: "https://ca.warbyparker.com/help/faqs" }
-  - { text: "Your five frames are on their way. Try them on everyone you know.", kind: illustrative }
+  - { text: "Every idea starts with a problem. Ours was simple: Glasses are too expensive.", kind: quoted, source: "https://www.warbyparker.com/history" }
+  - { text: "(We don't recommend this.)", kind: quoted, source: "https://www.warbyparker.com/history" }
+  - { text: "(It's like looking in a magic mirror!)", kind: quoted, source: "https://www.warbyparker.com/home-try-on" }
+  - { text: "Vision correction can be life-changing.", kind: quoted, source: "https://www.warbyparker.com/buy-a-pair-give-a-pair" }
+  - { text: "We process orders quickly, but we'll do our best to accommodate any changes.", kind: quoted, source: "https://www.warbyparker.com/help/orders/KT29u8X-SQaX9e_ErEAdpQ" }
 sources:
   - { title: "warbyparker.com home page", url: "https://www.warbyparker.com/" }
-  - { title: "Warby Parker help FAQs (Canada)", url: "https://ca.warbyparker.com/help/faqs" }
-reviewed: 2026-12-05
+  - { title: "Samson frame page", url: "https://www.warbyparker.com/eyeglasses/samson/striped-sassafras-with-polished-silver" }
+  - { title: "Warby Parker history", url: "https://www.warbyparker.com/history" }
+  - { title: "Buy a Pair, Give a Pair", url: "https://www.warbyparker.com/buy-a-pair-give-a-pair" }
+  - { title: "Home Try-On", url: "https://www.warbyparker.com/home-try-on" }
+  - { title: "Warby Parker help centre", url: "https://www.warbyparker.com/help" }
+  - { title: "Help: changing or cancelling an order", url: "https://www.warbyparker.com/help/orders/KT29u8X-SQaX9e_ErEAdpQ" }
+  - { title: "Help: issues with my prescription", url: "https://www.warbyparker.com/help/returns-and-exchanges/W_aBkbbSTPi1xBU-a2mbmQ" }
+  - { title: "Warby Parker 404 page", url: "https://www.warbyparker.com/nope-xyz" }
+reviewed: 2026-12-06
 ---
 
-Warby Parker publishes no voice guide; this entry is our analysis of its public copy, from two pages, so its scores are provisional.
+Warby Parker publishes no voice guide; this entry is our analysis of its home, product, history, mission and Home Try-On pages, its help centre and two help articles, and its error page.
 
-It set the template for the friendly direct-to-consumer voice: a pun about eyes, a fair price and an easy way to try at home. Its founding line still sets the tone: eyewear should leave you happy, good-looking and with money in your pocket.
+The voice is friendly and a little cheeky, at its sharpest in the founding story, which calls out an industry that keeps prices high. Elsewhere it is warm and practical, with a bracketed joke here and there, and it turns serious for anything medical.
