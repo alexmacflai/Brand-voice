@@ -2,35 +2,45 @@
 name: "Tony's Chocolonely"
 domain: "tonyschocolonely.com"
 industry: "Food"
-summary: "Punny and earnest at once: chocolate jokes alongside a serious mission to end exploitation."
-basis: "analysis"
+summary: "Crazy about chocolate, serious about people: lowercase, punny and warm about choco, blunt and factual about exploitation in cocoa."
+basis: analysis
 color: "#e30613"
 dimensions: { humour: 4, formality: 5, respect: 3, energy: 4, language: 3 }
-traits: [playful, bold, warm]
+traits: [playful, bold, warm, rebellious]
 do:
-  - "Pun freely about chocolate."
-  - "State the mission in plain, serious words."
-  - "Invite people to join (“Are you in?”)."
-  - "Use cheeky asides."
+  - Write headings in lowercase and coin "choco" words (choco cheers, Choco Phone, Choco Fancare).
+  - Pun on chunks and bars ("GIFT BIG WITH CHUNKING GOOD GESTURES").
+  - Name the problem bluntly, with numbers and sources (1.5 million children, NORC report).
+  - Use short, shocked questions to set up a hard fact ("what?! forced labour?").
+  - Give delivery deadlines and dates exactly, with a friendly aside.
 dont:
-  - "Don’t joke about exploitation."
-  - "Don’t sound corporate."
-  - "Don’t let the fun hide the mission."
+  - Never sound like a polite, neutral confectioner; it takes a side on exploitation.
+  - Don't joke about child labour or farmers; the mission is told straight.
+  - Don't let lowercase playfulness blur a deadline or a fact.
 tone:
-  - situation: "Products and gifting"
-    shift: "Punny and cheeky."
+  - situation: "Home and products"
+    shift: "Most playful: lowercase, puns and choco words."
   - situation: "Mission"
-    shift: "Earnest and direct."
+    shift: "Blunt, factual and angry about the cocoa industry."
+  - situation: "FAQ, contact and errors"
+    shift: "Warm and exact; the 404 says \"yikes\" and jokes about a jumping bar."
 examples:
-  - { text: "We exist to end exploitation in the cocoa industry", kind: quoted, source: "https://uk.tonyschocolonely.com/" }
-  - { text: "Are you in?", kind: quoted, source: "https://uk.tonyschocolonely.com/" }
-  - { text: "Branded pens? Boring.", kind: quoted, source: "https://uk.tonyschocolonely.com/" }
-  - { text: "Let’s be serious friends", kind: quoted, source: "https://uk.tonyschocolonely.com/" }
+  - { text: "We're crazy about chocolate and serious about people.", kind: quoted, source: "https://uk.tonyschocolonely.com/products/big-chocolate-advent-calendar" }
+  - { text: "Great for your mum, neighbour or very favourite bus driver.", kind: quoted, source: "https://uk.tonyschocolonely.com/" }
+  - { text: "what?! forced labour?", kind: quoted, source: "https://uk.tonyschocolonely.com/pages/our-promise" }
+  - { text: "This isn't normal or acceptable to us.", kind: quoted, source: "https://uk.tonyschocolonely.com/pages/our-promise" }
+  - { text: "a fellow Tony's elf will get back to you", kind: quoted, source: "https://uk.tonyschocolonely.com/pages/faqs" }
+  - { text: "yikes", kind: quoted, source: "https://uk.tonyschocolonely.com/nope-xyz" }
 sources:
-  - { title: "tonyschocolonely.com UK home page", url: "https://uk.tonyschocolonely.com/" }
-reviewed: 2026-12-05
+  - { title: "Tony's Chocolonely UK home page", url: "https://uk.tonyschocolonely.com/" }
+  - { title: "Big chocolate advent calendar product page", url: "https://uk.tonyschocolonely.com/products/big-chocolate-advent-calendar" }
+  - { title: "Our promise", url: "https://uk.tonyschocolonely.com/pages/our-promise" }
+  - { title: "FAQs", url: "https://uk.tonyschocolonely.com/pages/faqs" }
+  - { title: "Contact", url: "https://uk.tonyschocolonely.com/pages/contact" }
+  - { title: "Tony's Chocolonely 404 page", url: "https://uk.tonyschocolonely.com/nope-xyz" }
+reviewed: 2026-12-06
 ---
 
-Tony's Chocolonely publishes no voice guide. This is our reading of its own copy. Like Ben & Jerry's, it runs a playful register about the product and a serious one about its mission.
+Tony's Chocolonely publishes no public voice guide we could cite; this entry is our analysis of its UK home, product, mission, FAQ and contact pages and its error page.
 
-Dutch in origin, it adds a European mission-led voice to the library.
+It pairs two registers, as its own line says: crazy about chocolate, serious about people. Shop pages are lowercase and punny; the mission pages are blunt, sourced and angry about exploitation.
