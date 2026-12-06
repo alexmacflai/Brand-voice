@@ -2,38 +2,46 @@
 name: Panic
 domain: panic.com
 industry: "Software and games"
-summary: Playful, witty and fond of its own products, from Mac developer tools to a yellow console with a crank.
+summary: "A small, independent team that jokes everywhere, even in help pages, and gets excited about good tools."
 basis: analysis
 color: "#ffc833"
 dimensions: { humour: 4, formality: 4, respect: 3, energy: 4, language: 3 }
 traits: [playful, witty, warm, conversational]
 do:
-  - Describe each product in one vivid, funny line.
-  - Ask the reader a casual question.
-  - Keep help articles practical, with a friendly aside.
+  - "Write like a person: contractions, \"Yeah\", \"Nice\", one-word reactions."
+  - Coin cheerful compounds ("megapowerful", "mega-stable", "zippy").
+  - Joke about yourselves and the world ("rainy, extremely beautiful Portland").
+  - In help, answer honestly, even when the answer is "Maybe!", then explain why.
+  - Use short sentences and fragments; exclamation marks are fine.
 dont:
-  - Don't sound like enterprise software.
-  - Don't let the jokes get in the way of instructions.
-  - Don't take the company too seriously.
+  - Never sound corporate or stiff, even in support.
+  - Don't hide limits; say plainly what isn't supported.
+  - Don't let jokes get in the way of a fix; steps stay clear.
 tone:
-  - situation: "Product line-up"
-    shift: "Witty one-liners."
-  - situation: "Help library"
-    shift: "Clear steps, the odd emoji."
+  - situation: "Product pages"
+    shift: "Most excitable: superlatives, invented words and asides."
+  - situation: "Help articles"
+    shift: "Calmer and practical, but still chatty and allowed a joke."
+  - situation: "Errors"
+    shift: "Plain and helpful: what happened, where to go."
 examples:
-  - { text: "Panic codes Mac apps for developers.", kind: quoted, source: "https://panic.com/" }
-  - { text: "It's a lovely morning in the village, and you are a horrible goose.", kind: quoted, source: "https://panic.com/" }
-  - { text: "A new, tiny, yellow console with a crank.", kind: quoted, source: "https://panic.com/" }
-  - { text: "Need to transfer files?", kind: quoted, source: "https://panic.com/" }
-  - { text: "Set up Transmit just the way you like it.", kind: quoted, source: "https://help.panic.com/" }
-  - { text: "Beta versions of operating systems are not officially supported.", kind: quoted, source: "https://help.panic.com/" }
-  - { text: "Your files are on the server. Go get a snack.", kind: illustrative }
+  - { text: "Panic publishes amazing video games.", kind: quoted, source: "https://panic.com/" }
+  - { text: "Sign up for our nice mailing lists.", kind: quoted, source: "https://panic.com/" }
+  - { text: "One price, one app... four platforms. Nice", kind: quoted, source: "https://panic.com/prompt/" }
+  - { text: "The world is so expensive. We wanted to give you a small break.", kind: quoted, source: "https://panic.com/prompt/" }
+  - { text: "Are your apps compatible with the latest macOS or iOS betas? Maybe!", kind: quoted, source: "https://help.panic.com/general/beta-os/" }
 sources:
   - { title: "panic.com home page", url: "https://panic.com/" }
-  - { title: "Panic Library (help)", url: "https://help.panic.com/" }
-reviewed: 2026-12-05
+  - { title: "Panic jobs", url: "https://panic.com/jobs/" }
+  - { title: "Prompt page", url: "https://panic.com/prompt/" }
+  - { title: "Transmit page", url: "https://panic.com/transmit/" }
+  - { title: "Help: should I install the new beta?", url: "https://help.panic.com/general/beta-os/" }
+  - { title: "Help: connection troubleshooting", url: "https://help.panic.com/general/connection-troubleshooting/" }
+  - { title: "Help: serial numbers", url: "https://help.panic.com/general/serial-numbers/" }
+  - { title: "Panic 404 page", url: "https://panic.com/nope-xyz" }
+reviewed: 2026-12-06
 ---
 
-Panic publishes no voice guide; this entry is our analysis of its public copy, from two pages, so its scores are provisional.
+Panic publishes no voice guide; this entry is our analysis of its home, jobs and product pages, three help articles and its error page.
 
-Panic makes Mac apps such as Transmit and Nova, publishes Untitled Goose Game and makes the Playdate. Its voice is fond, playful and a bit silly about all of them, while the help library stays clear.
+It sounds like the small, independent team it is: excited about its tools, quick to joke about itself and Portland's weather, and honest in help pages even when the answer is "maybe". Only the 404 is entirely straight.
