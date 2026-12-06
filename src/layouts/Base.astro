@@ -22,35 +22,79 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         e.newDocument.documentElement.dataset.nav = '';
       });
 
-      // Between a brand card and its page, the card grows into the page's
-      // heading block, cross-fading as it goes, and shrinks back on the way out.
-      // Only the card being opened, or returned to, carries the shared name.
-      // data-morph tells the CSS which way it runs, so a list card's logo can be
-      // kept lined up with the page's logo the whole way.
+      // Between a brand card and its page, the card's box grows into the page's
+      // heading block while its contents fade through, and shrinks back on the
+      // way out (see the Page transitions part of global.css).
+      // Only the card being opened, or returned to, carries the shared name, and
+      // the logo inside it, or inside the page's heading block, carries its own.
+      // data-morph tells the CSS which way it runs; data-motion picks the motion
+      // scheme: standard into a brand page, expressive on the way back out.
       const slugOf = (url: URL) => url.pathname.match(/\/brands\/([^/]+)\/?$/)?.[1];
+      const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
       const name = (doc: Document, url: URL) => {
-        doc.querySelectorAll<HTMLElement>('.card').forEach((c) => (c.style.viewTransitionName = ''));
+        doc.querySelectorAll<HTMLElement>('.card, .logo').forEach((c) => (c.style.viewTransitionName = ''));
+        if (reduce()) return '';
         const slug = slugOf(url);
         const card = slug && doc.querySelector<HTMLElement>(`.card[href$="/brands/${slug}"]`);
-        if (!card || matchMedia('(prefers-reduced-motion: reduce)').matches) return '';
-        card.style.viewTransitionName = 'brand';
-        // On a brand page, the page's own heading block gives way to the card.
         const sheet = doc.querySelector<HTMLElement>('[data-sheet]');
-        if (sheet) sheet.style.viewTransitionName = 'none';
-        return card.closest('.near') ? 'similar' : 'list';
+        if (card) {
+          card.style.viewTransitionName = 'brand';
+          // On a brand page, the page's own heading block gives way to the card.
+          if (sheet) sheet.style.viewTransitionName = 'none';
+        } else if (sheet) sheet.style.viewTransitionName = '';
+        const holder = card || sheet;
+        const logo = holder && holder.querySelector<HTMLElement>('.logo');
+        if (logo) logo.style.viewTransitionName = 'brand-logo';
+        return card ? (card.closest('.near') ? 'similar' : 'list') : '';
       };
       const html = document.documentElement;
       document.addEventListener('astro:before-preparation', (e) => {
         const kind = name(document, e.to);
         if (kind) html.dataset.morph = `open-${kind}`;
         else delete html.dataset.morph;
+        html.dataset.motion = slugOf(e.to) ? 'standard' : 'expressive';
       });
       document.addEventListener('astro:before-swap', (e) => {
         const kind = name(e.newDocument, e.from);
         // Astro copies the new page's root attributes over, so set them there too.
+        const root = e.newDocument.documentElement;
         const morph = kind ? `close-${kind}` : html.dataset.morph;
-        if (morph) e.newDocument.documentElement.dataset.morph = morph;
+        if (morph) root.dataset.morph = morph;
+        root.dataset.motion = html.dataset.motion!;
       });
+      // When the list is shown again, the card being returned to must be on
+      // screen for the page to shrink back into it. Browser Back restores the
+      // scroll; a link to the list starts at the top, so bring the card into view.
+      document.addEventListener('astro:after-swap', () => {
+        const card = document.querySelector<HTMLElement>('.card[style*="brand"]');
+        if (!card || html.dataset.morph !== 'close-list') return;
+        const r = card.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > innerHeight) scrollBy(0, r.top - (innerHeight - r.height) / 2);
+      });
+
+      // "All brands" goes back in history when the list is the page we came
+      // from, so it is exactly the same move as the browser's Back button:
+      // the list keeps its filters and scroll, and history doesn't fill up.
+      // Each history entry remembers the page it was opened from.
+      const key = () => `from:${history.state?.index ?? 0}`;
+      let opener: string | null | undefined; // undefined: the page was loaded, not navigated to
+      document.addEventListener('astro:before-preparation', (e) => {
+        opener = e.direction === 'back' ? null : e.from.href;
+      });
+      document.addEventListener('astro:page-load', () => {
+        if (opener) sessionStorage.setItem(key(), opener);
+        else if (opener === undefined) sessionStorage.removeItem(key());
+        opener = undefined;
+      });
+      document.addEventListener('click', (e) => {
+        const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-back]');
+        if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const from = sessionStorage.getItem(key());
+        if (from && new URL(from).pathname === new URL(link.href).pathname) {
+          e.preventDefault();
+          history.back();
+        }
+      }, { capture: true });
 
       // Tooltips follow the pointer. Any element with data-tip gets one. It sits
       // wholly above the pointer, or wholly below when there is no room above,

@@ -1,5 +1,6 @@
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/newsreader/opsz-italic.css';
+@import './motion.css';
 
 /* ---------- Tokens ---------- */
 :root {
@@ -142,49 +143,76 @@ button { font: inherit; color: inherit; }
 .rise { animation: rise var(--slow) var(--ease) both; animation-delay: calc(min(var(--i, 0), 8) * 45ms); }
 [data-nav] .rise { animation: none; }
 
-/* Between pages the rest of the page is a short cross-fade. */
+/* ---------- Page transitions ----------
+   Built on Material 3's motion system (tokens in motion.css, reasons in
+   knowledge/design/motion.md). Every change of page is a fade through: the
+   old page fades out completely before the new one fades in, so the two never
+   overlap. Opening a brand uses the standard scheme; going back to the list
+   uses the expressive one, so the card settles into place with a little give. */
+:root {
+  --vt-out: var(--md-spring-standard-fast-effects);
+  --vt-out-time: var(--md-spring-standard-fast-effects-duration);
+  --vt-in: var(--md-spring-standard-slow-effects);
+  --vt-in-time: var(--md-spring-standard-slow-effects-duration);
+  --vt-move: var(--md-spring-standard-default-spatial);
+  --vt-move-time: var(--md-spring-standard-default-spatial-duration);
+}
+:root[data-motion='expressive'] {
+  --vt-move: var(--md-spring-expressive-default-spatial);
+  --vt-move-time: var(--md-spring-expressive-default-spatial-duration);
+}
+/* What shows between the two pages, while neither is visible. */
+::view-transition { background: var(--bg); }
+::view-transition-old(*),
+::view-transition-new(*) { mix-blend-mode: normal; }
 ::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 180ms; }
-::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease); }
+::view-transition-old(brand) { animation: fade-out var(--vt-out-time) var(--vt-out) both; }
+::view-transition-new(root),
+::view-transition-new(brand) { animation: fade-in var(--vt-in-time) var(--vt-in) var(--vt-out-time) both; }
+::view-transition-group(*) { animation-duration: var(--vt-move-time); animation-timing-function: var(--vt-move); }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
 
-/* A brand card grows into its page's opening: the whole card scales up and
-   cross-fades into the brand's heading block over the full move, which keeps
-   growing into place. Going back runs the same in reverse. The card's title
-   scales to about the size of the page's, so the two line up as they blend.
-   The rest of the page fades in around it. */
-[data-sheet] { view-transition-name: brand; }
-/* With reduced motion, pages only cross-fade: nothing grows or moves. */
+/* A brand card opens into its page (Material's container transform): the
+   card's box grows into the page's heading block while its contents fade
+   through, and shrinks back on the way out. The box keeps its surface the
+   whole way, so there is always something on screen to follow, and the logo
+   travels on its own, staying solid, as the anchor between the two. */
+[data-sheet] { view-transition-name: brand; background: var(--bg); }
+/* With reduced motion, pages only fade through: nothing grows or moves. */
 @media (prefers-reduced-motion: reduce) { [data-sheet] { view-transition-name: none; } }
-::view-transition-group(brand) { animation-duration: 520ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-/* Clip both snapshots to the moving box. No fill here: the snapshots blend
-   additively, so a fill would wash them out. The page's heading block has the
-   page colour itself, so shrinking back its text never floats over the list. */
 ::view-transition-image-pair(brand) { overflow: clip; border-radius: var(--r-lg); }
-[data-sheet] { background: var(--bg); }
-/* From a list card, keep the card's logo on top of the page's logo all the
-   way: the card's 56px logo sits 28px in; the page's 112px logo sits 32px
-   down. Scaling the card by 2 from its corner and nudging it lines them up, so
-   the logo is the cut's anchor while everything else cross-fades. */
-:root[data-morph='open-list']::view-transition-old(brand) { transform-origin: 0 0; animation-name: vt-fade-out, card-up; }
-:root[data-morph='open-list']::view-transition-new(brand) { transform-origin: 0 0; animation-name: vt-fade-in, page-in; }
-:root[data-morph='close-list']::view-transition-old(brand) { transform-origin: 0 0; animation-name: vt-fade-out, page-out; }
-:root[data-morph='close-list']::view-transition-new(brand) { transform-origin: 0 0; animation-name: vt-fade-in, card-down; }
-/* Shown at their own size, so the transforms above are all that scale them. */
+:root[data-morph^='open']::view-transition-image-pair(brand) { animation: surface-to-page var(--vt-move-time) var(--md-easing-standard) both; }
+:root[data-morph^='close']::view-transition-image-pair(brand) { animation: page-to-surface var(--vt-move-time) var(--md-easing-standard) both; }
+@keyframes surface-to-page { from { background: var(--surface); } to { background: var(--bg); } }
+@keyframes page-to-surface { from { background: var(--bg); } to { background: var(--surface); } }
+/* From a list card, each snapshot is shown at its own size and scaled with
+   the box, so text is never stretched: the card scales by 2 from its corner
+   to match the page's heading block, which starts at half size. */
 :root[data-morph$='-list']::view-transition-old(brand),
-:root[data-morph$='-list']::view-transition-new(brand) { inline-size: auto; block-size: auto; }
-@keyframes vt-fade-out { to { opacity: 0; } }
-@keyframes vt-fade-in { from { opacity: 0; } }
-/* The card keeps its springy ease as it leaves and comes back; the page's
-   heading block moves close to linear, so the page itself settles calmly
-   (Alex, 2026-12-05). */
-:root[data-morph='open-list']::view-transition-new(brand),
-:root[data-morph='close-list']::view-transition-old(brand) { animation-timing-function: cubic-bezier(0.4, 0.2, 0.6, 0.8); }
+:root[data-morph$='-list']::view-transition-new(brand) { inline-size: auto; block-size: auto; transform-origin: 0 0; }
+:root[data-morph='open-list']::view-transition-old(brand) {
+  animation: fade-out var(--vt-out-time) var(--vt-out) both, card-up var(--vt-move-time) var(--vt-move) both;
+}
+:root[data-morph='open-list']::view-transition-new(brand) {
+  animation: fade-in var(--vt-in-time) var(--vt-in) var(--vt-out-time) both, page-in var(--vt-move-time) var(--vt-move) both;
+}
+:root[data-morph='close-list']::view-transition-old(brand) {
+  animation: fade-out var(--vt-out-time) var(--vt-out) both, page-out var(--vt-move-time) var(--vt-move) both;
+}
+:root[data-morph='close-list']::view-transition-new(brand) {
+  animation: fade-in var(--vt-in-time) var(--vt-in) var(--vt-out-time) both, card-down var(--vt-move-time) var(--vt-move) both;
+}
 @keyframes card-up { to { transform: translate(-56px, -24px) scale(2); } }
 @keyframes page-in { from { transform: translate(28px, 12px) scale(0.5); } }
 @keyframes page-out { to { transform: translate(28px, 12px) scale(0.5); } }
 @keyframes card-down { from { transform: translate(-56px, -24px) scale(2); } }
-::view-transition-old(brand),
-::view-transition-new(brand) { animation-duration: 520ms; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+/* The logo is the same picture at two sizes, so it simply moves and scales. */
+::view-transition-old(brand-logo) { animation: none; opacity: 0; }
+::view-transition-new(brand-logo) { animation: none; }
+/* Without a partner on the other page, it fades through with everything else. */
+::view-transition-old(brand-logo):only-child { animation: fade-out var(--vt-out-time) var(--vt-out) both; opacity: 1; }
+::view-transition-new(brand-logo):only-child { animation: fade-in var(--vt-in-time) var(--vt-in) var(--vt-out-time) both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
