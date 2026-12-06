@@ -1,43 +1,45 @@
 ---
-name: Bang & Olufsen
-domain: bang-olufsen.com
+name: "Bang & Olufsen"
+domain: "bang-olufsen.com"
 industry: "Consumer electronics"
-summary: "Poetic, premium and heritage-proud: short rhythmic fragments about sound, design and moments that last."
+summary: "Refined and sensory: short, polished fragments about sound and craft, a sense of heritage, and courteous help text."
 basis: analysis
 color: "#000000"
 dimensions: { humour: 1, formality: 2, respect: 1, energy: 3, language: 4 }
 traits: [sensory, minimal, calm]
 do:
-  - Write short, rhythmic fragments.
-  - Pair sound with design and emotion.
-  - Draw on a century of craft.
-  - Keep service copy concise and polished.
+  - "Write in short, balanced fragments (\"Big sound. Sleek presence. Compact design.\")."
+  - "Describe sound and materials with sensory words (immense, sleek, wrapped)."
+  - "Draw on heritage and dates to show craft (\"Since 1925\")."
+  - "Keep sentences short (under eight words on average) and use few contractions."
+  - "Make help headings plain lists of what each section covers."
 dont:
-  - Don't joke or use slang.
-  - Don't lead with specs; lead with the experience.
-  - Don't sound discount-driven.
+  - "Never sound cheap, jokey or bargain-driven."
+  - "Don't use slang or exclamation marks."
+  - "Don't over-explain technology in headlines."
 tone:
-  - situation: "Brand story"
-    shift: "Poetic and emotional."
-  - situation: "Shop and gifting"
-    shift: "Elegant and brief."
-  - situation: "FAQ"
-    shift: "Clear topic labels."
+  - situation: "Product and gifting"
+    shift: "Polished, sensory fragments."
+  - situation: "Heritage"
+    shift: "Grand and storytelling, with dates and founders."
+  - situation: "Help and errors"
+    shift: "Courteous and plain, with a soft \"Oh no…\" on the 404."
 examples:
-  - { text: "Discover Bang & Olufsen – where sound meets design.", kind: quoted, source: "https://www.bang-olufsen.com/en/gb" }
-  - { text: "Wrap them in beautiful sound.", kind: quoted, source: "https://www.bang-olufsen.com/en/gb" }
+  - { text: "Big sound. Sleek presence. Compact design.", kind: quoted, source: "https://www.bang-olufsen.com/en/gb" }
   - { text: "Some moments call for something extraordinary.", kind: quoted, source: "https://www.bang-olufsen.com/en/gb" }
-  - { text: "There’s no production in our workshop.", kind: quoted, source: "https://www.bang-olufsen.com/en/gb/story/about-bang-and-olufsen" }
-  - { text: "Only creation.", kind: quoted, source: "https://www.bang-olufsen.com/en/gb/story/about-bang-and-olufsen" }
+  - { text: "Immense sound meant to be moved.", kind: quoted, source: "https://www.bang-olufsen.com/en/gb/speakers/beosound-a5" }
+  - { text: "For 100 years, we've been crafting magical moments.", kind: quoted, source: "https://www.bang-olufsen.com/en/gb/story/about-bang-and-olufsen" }
   - { text: "Certified refurbished products, restored by Bang & Olufsen.", kind: quoted, source: "https://www.bang-olufsen.com/en/gb/faq" }
-  - { text: "Aluminium, oak, and a sound that fills the room.", kind: illustrative }
+  - { text: "It looks like something has gone wrong", kind: quoted, source: "https://www.bang-olufsen.com/en/gb/nope-xyz" }
 sources:
-  - { title: "bang-olufsen.com UK home page", url: "https://www.bang-olufsen.com/en/gb" }
+  - { title: "Bang & Olufsen UK home page", url: "https://www.bang-olufsen.com/en/gb" }
+  - { title: "Beosound A5 page", url: "https://www.bang-olufsen.com/en/gb/speakers/beosound-a5" }
   - { title: "About Bang & Olufsen", url: "https://www.bang-olufsen.com/en/gb/story/about-bang-and-olufsen" }
   - { title: "Bang & Olufsen FAQ", url: "https://www.bang-olufsen.com/en/gb/faq" }
-reviewed: 2026-12-05
+  - { title: "Bang & Olufsen 404 page", url: "https://www.bang-olufsen.com/en/gb/nope-xyz" }
+reviewed: 2026-12-06
 ---
 
-Bang & Olufsen publishes no voice guide; this entry is our analysis of its public copy.
+Bang & Olufsen publishes no voice guide; this entry is our analysis of its UK home, a product page, its heritage page, its FAQ and its error page.
 
-The voice is as polished as the products: short, rhythmic and emotional, with a century of Danish craft behind it. Service pages stay clean and brief.
+The voice is refined and sensory. Sentences are the shortest in this batch (under eight words on average), most of them polished fragments in twos and threes. The heritage page is grander and tells a story; help text is courteous and plain.
