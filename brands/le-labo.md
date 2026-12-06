@@ -1,41 +1,44 @@
 ---
-name: Le Labo
-domain: lelabofragrances.com
+name: "Le Labo"
+domain: "lelabofragrances.com"
 industry: "Skincare and fragrance"
-summary: "Lowercase, understated and quietly irreverent: a perfume lab that believes explanation kills art."
+summary: "Irreverent manifesto, hushed product poetry and very formal service text: a fragrance house that refuses to explain itself."
 basis: analysis
 color: "#000000"
 dimensions: { humour: 3, formality: 3, respect: 4, energy: 2, language: 4 }
 traits: [dry, minimal, rebellious, sensory]
 do:
-  - Write short lowercase lines that trail off with an ellipsis.
-  - "State beliefs as a manifesto: \"we believe…\"."
-  - Mock the pomp of luxury perfumery while taking craft seriously.
+  - "Write beliefs as a run of \"We believe…\" lines that mix sincerity and mischief."
+  - "Describe scents in short, sensory fragments trailing off in ellipses (\"An open fire...\")."
+  - "Use lower case for small homepage taglines."
+  - "Keep service notices formal and courteous (\"Kindly\", \"We apologize\")."
+  - "Leave things unexplained; the brand says explanation kills art."
 dont:
-  - Don't explain the scents too much.
-  - Don't use luxury clichés or celebrity glamour.
-  - Don't let the quirk leak into order and service messages, which stay courteous.
+  - "Never sound like mass-market perfume advertising."
+  - "Don't explain a fragrance note by note in marketing copy."
+  - "Don't joke in service or order messages."
 tone:
-  - situation: "Shop and product"
-    shift: "Spare and lowercase, with ellipses."
+  - situation: "Product and home"
+    shift: "Hushed, sensory fragments, often in lower case."
   - situation: "Manifesto"
-    shift: "Irreverent declarations."
-  - situation: "Service messages"
-    shift: "Formal and apologetic."
+    shift: "Irreverent and witty, in short belief statements."
+  - situation: "Help and errors"
+    shift: "Formal and apologetic, with full sentences."
 examples:
-  - { text: "a trio for even the roughest of hands…", kind: quoted, source: "https://www.lelabofragrances.com/" }
+  - { text: "An open fire...", kind: quoted, source: "https://www.lelabofragrances.com/santal-33.html" }
+  - { text: "Where sensuality rises after the light has gone.", kind: quoted, source: "https://www.lelabofragrances.com/santal-33.html" }
+  - { text: "it is more humane to test cosmetics on New Yorkers than on animals", kind: quoted, source: "https://www.lelabofragrances.com/about-us.html" }
   - { text: "We believe celebrities should pay full price", kind: quoted, source: "https://www.lelabofragrances.com/about-us.html" }
-  - { text: "We believe that fine perfumery must be irreverent", kind: quoted, source: "https://www.lelabofragrances.com/about-us.html" }
-  - { text: "And we believe that explanation kills art", kind: quoted, source: "https://www.lelabofragrances.com/about-us.html" }
-  - { text: "We apologize for any inconvenience.", kind: quoted, source: "https://www.lelabofragrances.com/faq.html" }
-  - { text: "hand-poured, labelled with your name, and smelling of rain…", kind: illustrative }
+  - { text: "And we believe that explanation kills art.", kind: quoted, source: "https://www.lelabofragrances.com/about-us.html" }
+  - { text: "We're sorry, you have reached the allowable limit for daily orders placed.", kind: quoted, source: "https://www.lelabofragrances.com/faq.html" }
 sources:
   - { title: "lelabofragrances.com home page", url: "https://www.lelabofragrances.com/" }
-  - { title: "Le Labo about us and manifesto", url: "https://www.lelabofragrances.com/about-us.html" }
-  - { title: "Le Labo FAQ", url: "https://www.lelabofragrances.com/faq.html" }
-reviewed: 2026-12-05
+  - { title: "Santal 33 page", url: "https://www.lelabofragrances.com/santal-33.html" }
+  - { title: "About Le Labo", url: "https://www.lelabofragrances.com/about-us.html" }
+  - { title: "Le Labo FAQ and service notices", url: "https://www.lelabofragrances.com/faq.html" }
+reviewed: 2026-12-06
 ---
 
-Le Labo publishes no voice guide; this entry is our analysis of its public copy. Its manifesto is the clearest statement of the voice.
+Le Labo publishes no voice guide; this entry is our analysis of its home page, a fragrance page, its about page and the service notices on its FAQ page.
 
-Designers know it for lab-style labels printed with your name. The words match: lowercase, spare and a little cheeky about the perfume industry, while service messages stay formal.
+The voice has three moods. The manifesto is irreverent and funny, product copy is hushed and sensory, and service text is very formal, with almost no contractions. Short lines and ellipses keep it all spare.
