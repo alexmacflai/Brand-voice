@@ -2,37 +2,46 @@
 name: Heinz
 domain: heinz.com
 industry: "Food"
-summary: "Playful, all-in and self-aware about an icon: short punchy lines, exclamation marks, and pride in the ketchup."
+summary: "Big, proud and a bit cheeky: shouty all-caps slogans and fan-culture jokes around careful claims about tomatoes."
 basis: analysis
 color: "#c8102e"
-dimensions: { humour: 3, formality: 4, respect: 2, energy: 5, language: 3 }
-traits: [playful, bold, optimistic]
+dimensions: { humour: 3, formality: 3, respect: 2, energy: 4, language: 3 }
+traits: [bold, playful, optimistic]
 do:
-  - Write short, punchy lines with a twist.
-  - Celebrate the brand's place in culture.
-  - Be enthusiastic about new flavours and collaborations.
+  - Set headlines in capitals, short and punchy ("CHECK 'EM OUT", "WE'RE ALL-IN").
+  - Celebrate fans and how far they go for the brand.
+  - Use taste words in threes ("Rich, tangy, unmistakably classic").
+  - Back the boasts with tomato facts and numbers (hours from field, percentages ripe).
+  - Use contractions in headlines; keep product and sustainability text in full sentences.
 dont:
-  - Don't over-explain; the bottle is iconic.
-  - Don't be solemn about food.
-  - Don't lose the confidence of a category leader.
+  - Never sound unsure of itself; Heinz is "the original".
+  - Don't let jokes touch the quality claims; those stay factual.
+  - Don't mock other brands; the fun is about loving Heinz.
 tone:
-  - situation: "Brand"
-    shift: "Playful and proud."
-  - situation: "Product news"
-    shift: "Upbeat and newsy."
+  - situation: "Home and brand"
+    shift: "Loudest: all-caps slogans, superlatives and fan culture."
+  - situation: "Product and sustainability"
+    shift: "Calmer and factual, still proud of quality and provenance."
+  - situation: "Errors"
+    shift: "Dramatic joke headline, then a reassuring line and a way home."
 examples:
   - { text: "We believe if you love something, you should go all in.", kind: quoted, source: "https://www.heinz.com/who-we-are" }
-  - { text: "Burgers as art.", kind: quoted, source: "https://www.heinz.com/who-we-are" }
-  - { text: "Stains as fashion.", kind: quoted, source: "https://www.heinz.com/who-we-are" }
-  - { text: "New products, exciting flavors, great collabs and more.", kind: quoted, source: "https://www.heinz.com/" }
-  - { text: "Crowd-pleasing recipes you can only find here.", kind: quoted, source: "https://www.heinz.com/" }
-  - { text: "Fries without ketchup? We don't know her.", kind: illustrative }
+  - { text: "Burgers as art. Stains as fashion.", kind: quoted, source: "https://www.heinz.com/who-we-are" }
+  - { text: "Rich, tangy, unmistakably classic", kind: quoted, source: "https://www.heinz.com/" }
+  - { text: "GOOD FOR THE PLANET IS GOOD FOR BUSINESS", kind: quoted, source: "https://www.heinz.com/sustainability" }
+  - { text: "OH THE HORROR", kind: quoted, source: "https://www.heinz.com/nope-xyz" }
+  - { text: "Something went wrong, but you can make it right.", kind: quoted, source: "https://www.heinz.com/nope-xyz" }
 sources:
   - { title: "heinz.com home page", url: "https://www.heinz.com/" }
   - { title: "Heinz: who we are", url: "https://www.heinz.com/who-we-are" }
-reviewed: 2026-12-05
+  - { title: "Heinz sustainability", url: "https://www.heinz.com/sustainability" }
+  - { title: "Simply Tomato Ketchup product page", url: "https://www.heinz.com/products/00013000014458-simply-tomato-ketchup-with-no-artificial-sweeteners" }
+  - { title: "Heinz Verified", url: "https://www.heinz.com/heinzverified" }
+  - { title: "Shepherd's Pie Bowls recipe", url: "https://www.heinz.com/recipes/shepherd-s-pie-bowls" }
+  - { title: "Heinz 404 page", url: "https://www.heinz.com/nope-xyz" }
+reviewed: 2026-12-06
 ---
 
-Heinz publishes no voice guide; this entry is our analysis of its public copy, from two pages, so its scores are provisional.
+Heinz publishes no voice guide; this entry is our analysis of its US home, brand, sustainability, product, campaign and recipe pages and its error page.
 
-Designers know Heinz for minimal, witty ad campaigns that lean on the bottle and the colour. The site copy has the same self-aware confidence: short, playful and proud.
+The brand voice is loud and proud, with capitals, "all in" and fans tattooing the logo, and it jokes readily. Underneath, product and sustainability pages are careful and factual about tomatoes and sourcing, which keeps the boasting believable.
