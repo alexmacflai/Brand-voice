@@ -1,42 +1,45 @@
 ---
-name: Basecamp
-domain: basecamp.com
+name: "Basecamp"
+domain: "basecamp.com"
 industry: "Software for teams"
-summary: Plain-spoken and opinionated, like a peer who's sick of software hype and says so, then wishes you a great day.
+summary: "Blunt, personal and anti-bloat: plain words, short sentences and a founder's voice that calls out complicated software."
 basis: analysis
 logo: basecamp
 color: "#1d2d35"
-dimensions: { humour: 3, formality: 4, respect: 4, energy: 3, language: 3 }
+dimensions: { humour: 3, formality: 4, respect: 4, energy: 3, language: 2 }
 traits: [plainspoken, rebellious, warm, witty]
 do:
-  - Talk like a peer who has run a business and seen the chaos.
-  - Take a stand against the category's habits, such as long contracts and sales pitches.
-  - Coin a memorable name for the problem, then promise to remove it.
-  - Keep help titles neutral and task-shaped.
+  - "Write like a person talking, sometimes in the founder's first person (\"Hey there—\")."
+  - "Keep words plain and sentences short (about eight words on average)."
+  - "Name the problem bluntly, including your own past mistakes."
+  - "Call out bloated, complicated software without naming rivals."
+  - "Make pricing and trials no-risk and say so plainly (\"Zero obligation, no risk.\")."
 dont:
-  - Don't use enterprise buzzwords or growth-at-all-costs language.
-  - Don't lock people in or make leaving hard, in words or in product.
-  - Don't let the opinions leak into help docs.
+  - "Never sound like enterprise jargon or a feature checklist."
+  - "Don't stack buzzwords or superlatives."
+  - "Don't apologise at length; one plain line is enough."
 tone:
-  - situation: "Marketing and pricing"
-    shift: "Opinionated, warm and a little cheeky."
-  - situation: "Help"
-    shift: "Neutral and practical."
+  - situation: "Home and sales"
+    shift: "A personal letter: frank, a bit cheeky, confident."
+  - situation: "Pricing"
+    shift: "Plain and reassuring, with the risk removed."
+  - situation: "Help and errors"
+    shift: "One plain sentence and a next step."
 examples:
-  - { text: "Remember when companies cared about service?", kind: quoted, source: "https://basecamp.com/" }
-  - { text: "No slides, no sales pitch.", kind: quoted, source: "https://basecamp.com/" }
-  - { text: "Have a great day!", kind: quoted, source: "https://basecamp.com/" }
-  - { text: "Basecamp eliminates the Hassle Tax", kind: quoted, source: "https://basecamp.com/pricing" }
-  - { text: "Zero debt, privately held, and built to stay, not exit", kind: quoted, source: "https://basecamp.com/pricing" }
-  - { text: "Solving common problems", kind: quoted, source: "https://5.basecamp-help.com/" }
-  - { text: "One price. No per-seat maths. No surprises on the invoice.", kind: illustrative }
+  - { text: "The famously straightforward, easiest-to-use project management platform.", kind: quoted, source: "https://basecamp.com/" }
+  - { text: "And software that's hard to use doesn't get used.", kind: quoted, source: "https://basecamp.com/" }
+  - { text: "In software, longevity like this isn't luck — it's proof it works.", kind: quoted, source: "https://basecamp.com/" }
+  - { text: "We needed it bad. Without it, we were embarrassing ourselves.", kind: quoted, source: "https://basecamp.com/about" }
+  - { text: "Zero obligation, no risk.", kind: quoted, source: "https://basecamp.com/pricing" }
+  - { text: "Sorry, there isn't a page here. Go back to the home page.", kind: quoted, source: "https://basecamp.com/nope-xyz" }
 sources:
   - { title: "basecamp.com home page", url: "https://basecamp.com/" }
+  - { title: "About Basecamp", url: "https://basecamp.com/about" }
   - { title: "Basecamp pricing", url: "https://basecamp.com/pricing" }
-  - { title: "Basecamp help", url: "https://5.basecamp-help.com/" }
-reviewed: 2026-12-05
+  - { title: "Basecamp 404 page", url: "https://basecamp.com/nope-xyz" }
+reviewed: 2026-12-06
 ---
 
-Basecamp, made by 37signals, publishes no voice guide; this entry is our analysis of its public copy. Its founders' books, such as Rework and Shape Up, are written in the same voice.
+Basecamp publishes no voice guide; this entry is our analysis of its home, about and pricing pages and its error page. Its help site would not load in our browser, so the pricing page and 404 stand in for help text.
 
-The voice is a running argument with the software industry: no hype, no lock-in, no slides. It stays warm by sounding like a person, down to the "Have a great day!" at the bottom of the page.
+The voice is blunt and personal. The home page is a letter from the founder, the about page admits the company was "embarrassing ourselves", and the copy takes swipes at bloated software. Words are plain and sentences short, with about four contractions per 100 words.

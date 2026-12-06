@@ -1,40 +1,45 @@
 ---
-name: Field Notes
-domain: fieldnotesbrand.com
+name: "Field Notes"
+domain: "fieldnotesbrand.com"
 industry: "Stationery"
-summary: "Midwestern, plain-spoken and friendly: letters from Jim, honest products, and a dry joke about beer."
+summary: "Folksy, dry and proud of the details: plain talk about notebooks, loving print specs, and small jokes in out-of-the-way places."
 basis: analysis
 color: "#8b6b4a"
-dimensions: { humour: 3, formality: 5, respect: 2, energy: 2, language: 3 }
-traits: [warm, dry, plainspoken, humble]
+dimensions: { humour: 3, formality: 4, respect: 2, energy: 2, language: 4 }
+traits: [dry, warm, plainspoken, humble]
 do:
-  - Write like a letter from a colleague, signed by a person.
-  - Praise regular people and honest work.
-  - "Promise restraint: rare emails, no data sharing."
+  - "Talk like a small shop (\"Hi, it's Jim from Field Notes.\")."
+  - "List print specs lovingly and exactly, including ink and press names."
+  - "Hide small, dry jokes in odd places, like a 404 or a spec sheet."
+  - "Use title case for product names and campaign lines; plain sentence case elsewhere."
+  - "Give shipping and pickup facts in full, with days and times."
 dont:
-  - Don't hype; the notebook is a tool.
-  - Don't sound slick or corporate.
-  - Don't email often.
+  - "Never sound slick, corporate or hyped."
+  - "Don't oversell; let the product details do it."
+  - "Don't drop the facts in support text for a joke."
 tone:
-  - situation: "Dispatches"
-    shift: "Chatty and personal."
-  - situation: "Contact and shop"
-    shift: "Plain and reassuring."
+  - situation: "Products"
+    shift: "Proud and detailed, with dry asides."
+  - situation: "Newsletter and story"
+    shift: "Folksy and personal, signed by a person."
+  - situation: "Help and errors"
+    shift: "Plain on shipping; playful on the 404."
 examples:
-  - { text: "Hi, it’s Jim from Field Notes.", kind: quoted, source: "https://fieldnotesbrand.com/dispatches/staple-day-10" }
-  - { text: "Regular people working really hard.", kind: quoted, source: "https://fieldnotesbrand.com/dispatches/staple-day-10" }
-  - { text: "Sadly, we can’t ship beer.", kind: quoted, source: "https://fieldnotesbrand.com/dispatches/staple-day-10" }
-  - { text: "We'll never share your data, and we don't email often.", kind: quoted, source: "https://fieldnotesbrand.com/contact" }
+  - { text: "A Pocketful of the Future", kind: quoted, source: "https://fieldnotesbrand.com/" }
+  - { text: "We reversed the direction, and put the staples on the other side.", kind: quoted, source: "https://fieldnotesbrand.com/products/original-kraft" }
+  - { text: "Got a southpaw in your life?", kind: quoted, source: "https://fieldnotesbrand.com/products/original-kraft" }
   - { text: "In less than a week, a company was born.", kind: quoted, source: "https://fieldnotesbrand.com/contact" }
-  - { text: "Email list subscribers get early notice on offers and new releases, including Quarterly Editions.", kind: quoted, source: "https://fieldnotesbrand.com/" }
-  - { text: "48 pages, a staple, and a pocket. That's about it.", kind: illustrative }
+  - { text: "Hi, it's Jim from Field Notes.", kind: quoted, source: "https://fieldnotesbrand.com/dispatches/staple-day-10" }
+  - { text: "Watch this little video before you go so your visit wasn't a total waste.", kind: quoted, source: "https://fieldnotesbrand.com/nope-xyz" }
 sources:
   - { title: "fieldnotesbrand.com home page", url: "https://fieldnotesbrand.com/" }
-  - { title: "Field Notes contact", url: "https://fieldnotesbrand.com/contact" }
-  - { title: "Field Notes dispatch: Staple Day", url: "https://fieldnotesbrand.com/dispatches/staple-day-10" }
-reviewed: 2026-12-05
+  - { title: "Original Kraft product page", url: "https://fieldnotesbrand.com/products/original-kraft" }
+  - { title: "About and contact", url: "https://fieldnotesbrand.com/contact" }
+  - { title: "Field Notes dispatch: Staple Day 10", url: "https://fieldnotesbrand.com/dispatches/staple-day-10" }
+  - { title: "Field Notes 404 page", url: "https://fieldnotesbrand.com/nope-xyz" }
+reviewed: 2026-12-06
 ---
 
-Field Notes publishes no voice guide; this entry is our analysis of its public copy.
+Field Notes publishes no voice guide; this entry is our analysis of its home, product, about and contact pages, a newsletter and its error page.
 
-The packaging borrows from American farm notebooks, and the voice matches: friendly, Midwestern and plain, with dispatches signed by a real person and a dry sense of humour.
+The voice is folksy and dry. It has the longest sentences in this batch (about 13 words on average) because it loves detail: ink colours, paper weights and the printers' names. Jokes are small and tucked away, and shipping facts are given in full.

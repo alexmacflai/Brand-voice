@@ -1,42 +1,46 @@
 ---
-name: Klarna
-domain: klarna.com
+name: "Klarna"
+domain: "klarna.com"
 industry: "Payments"
-summary: "Upbeat, short and reassuring: shopping and paying made to sound simple, positive and under your control."
+summary: "Friendly and simple about money: short reassuring lines, a little Swedish charm, and plain credit warnings."
 basis: analysis
 logo: klarna
 color: "#ffb3c7"
-dimensions: { humour: 2, formality: 4, respect: 2, energy: 4, language: 2 }
-traits: [optimistic, conversational, helpful]
+dimensions: { humour: 2, formality: 3, respect: 2, energy: 3, language: 2 }
+traits: [conversational, helpful, optimistic]
 do:
-  - Write short, upbeat headlines addressed to "you".
-  - Pair every promise of freedom with a word about control or security.
-  - Keep help copy practical and fast.
+  - "Keep words short and plain; this sample has the fewest long words in the batch."
+  - "Put the reader in control (\"so you stay in control\")."
+  - "Allow a light, self-aware line (\"Hej, we're Klarna\")."
+  - "Use short questions to name a worry (\"Something off?\"), then give the action."
+  - "Give credit warnings in full, plain sentences next to the offer."
 dont:
-  - Don't make borrowing sound weightless; mention control and choice.
-  - Don't write long explanations where a short line works.
-  - Don't sound stern or legalistic outside the legal small print.
+  - "Never sound pushy about borrowing."
+  - "Don't hide APR or late-fee warnings."
+  - "Don't joke about debt or missed payments."
 tone:
   - situation: "Marketing"
-    shift: "Bright, playful and positive."
-  - situation: "Security and payments"
-    shift: "Reassuring and concrete."
-  - situation: "Customer service"
-    shift: "Practical: how to get help, right now."
+    shift: "Upbeat and simple, framed around control and rewards."
+  - situation: "Credit and legal"
+    shift: "Plain, complete and serious."
+  - situation: "Help and errors"
+    shift: "Reassuring and short; the 404 \"took a detour\"."
 examples:
   - { text: "Your money treated right", kind: quoted, source: "https://www.klarna.com/uk/" }
-  - { text: "Say yes to more", kind: quoted, source: "https://www.klarna.com/uk/" }
-  - { text: "Pick how you pay", kind: quoted, source: "https://www.klarna.com/uk/" }
-  - { text: "Get support anytime, anywhere", kind: quoted, source: "https://www.klarna.com/uk/customer-service/" }
-  - { text: "Everything in one place, so you stay in control.", kind: quoted, source: "https://www.klarna.com/uk/about-us/" }
-  - { text: "Your next payment is £12.50 on 3 March. You can pay early any time.", kind: illustrative }
+  - { text: "Hej, we're Klarna", kind: quoted, source: "https://www.klarna.com/uk/about-us/" }
+  - { text: "The numbers don't lie", kind: quoted, source: "https://www.klarna.com/uk/about-us/" }
+  - { text: "Instant account lock: Something off? Lock your account in seconds.", kind: quoted, source: "https://www.klarna.com/uk/klarna-app/" }
+  - { text: "Borrowing more than you can afford, or paying late, may make it harder", kind: quoted, source: "https://www.klarna.com/uk/" }
+  - { text: "Looks like this page took a detour.", kind: quoted, source: "https://www.klarna.com/uk/nope-xyz/" }
 sources:
-  - { title: "klarna.com home page (UK)", url: "https://www.klarna.com/uk/" }
+  - { title: "Klarna UK home page", url: "https://www.klarna.com/uk/" }
+  - { title: "About Klarna (UK)", url: "https://www.klarna.com/uk/about-us/" }
+  - { title: "Klarna app (UK)", url: "https://www.klarna.com/uk/klarna-app/" }
   - { title: "Klarna customer service (UK)", url: "https://www.klarna.com/uk/customer-service/" }
-  - { title: "Klarna about us (UK)", url: "https://www.klarna.com/uk/about-us/" }
-reviewed: 2026-12-05
+  - { title: "Klarna 404 page", url: "https://www.klarna.com/uk/nope-xyz/" }
+reviewed: 2026-12-06
 ---
 
-Klarna publishes visual and messaging guidelines for retailers, but no voice guide for its own writing; this entry is our analysis of its public copy.
+Klarna publishes no voice guide; this entry is our analysis of its UK home, about, app and customer service pages and its error page.
 
-The voice is bright and short, with the pink identity doing a lot of the playful work. The copy keeps returning to control and safety, which is the tension at the heart of a buy-now-pay-later brand.
+The voice is friendly and simple, with the fewest long words in this batch and a reading grade of about 5. It allows a little charm ("Hej", "not the best name") but keeps credit warnings plain and complete. It says "you" about two and a half times as often as "we".
