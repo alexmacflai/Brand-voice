@@ -1,0 +1,32 @@
+---
+// Every interface icon on the site: one line weight, round ends, drawn in the
+// text colour. Sizes come from the --icon-* tokens.
+const paths = {
+  search: { box: 20, d: '<circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/>' },
+  filters: { box: 20, d: '<path d="M3 6h14M6 10h8M8.5 14h3"/>' },
+  back: { box: 16, d: '<path d="M10 3 5 8l5 5"/>' },
+  download: { box: 16, d: '<path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/>' },
+  copy: { box: 16, d: '<rect x="5" y="5" width="8" height="8" rx="2"/><path d="M3 10V4a1 1 0 0 1 1-1h6"/>' },
+  close: { box: 12, d: '<path d="M3 3l6 6M9 3l-6 6"/>' },
+};
+interface Props { name: keyof typeof paths; size?: 'sm' | 'md' | 'lg' }
+const { name, size = 'lg' } = Astro.props;
+const p = paths[name];
+---
+<svg class:list={['icon', size]} viewBox={`0 0 ${p.box} ${p.box}`} aria-hidden="true" set:html={p.d} />
+
+<style>
+  .icon {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--motion-press);
+  }
+  .icon :global(*) { vector-effect: non-scaling-stroke; }
+  .sm { width: var(--icon-sm); height: var(--icon-sm); }
+  .md { width: var(--icon-md); height: var(--icon-md); }
+  .lg { width: var(--icon-lg); height: var(--icon-lg); }
+</style>

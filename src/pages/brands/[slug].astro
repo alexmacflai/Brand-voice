@@ -2,8 +2,11 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Logo from '../../components/Logo.astro';
-import Verified from '../../components/Verified.astro';
-import { basisLabel, basisNote, dimensions, positionLabel, traitById, type Position } from '../../lib/taxonomy';
+import BrandCard from '../../components/BrandCard.astro';
+import Icon from '../../components/Icon.astro';
+import Scale from '../../components/Scale.astro';
+import SourceTag from '../../components/SourceTag.astro';
+import { basisNote, dimensions, traitById, type Position } from '../../lib/taxonomy';
 import { guidelineMarkdown } from '../../lib/exports';
 import { similarVoices, type VoicePoint } from '../../lib/similar';
 
@@ -36,27 +39,24 @@ const near = similarVoices(point(brand), all.map(point)).map((s) => {
 });
 ---
 <Base title={b.name} description={b.summary}>
-  <article class="page brand" style={`--brand:${b.color}`}>
-    <a href={`${base}/`} class="back" data-back>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>All brands
+  <article class="page sections brand">
+    <a href={`${base}/`} class="ghost back" data-back>
+      <Icon name="back" size="md" />All brands
     </a>
 
     <header class="intro" data-sheet>
       <Logo id={brand.id} name={b.name} slug={b.logo} color={b.color} size="lg" />
       <h1>{b.name}</h1>
-      <p class="meta rise">{b.industry} · <a href={`https://${b.domain}`} rel="noopener" target="_blank">{b.domain}</a></p>
-      <p class="summary serif rise" style="--i:1">{b.summary}</p>
-      <p class="basis rise" style="--i:2">
-        <strong class="tag">{b.basis === 'published' && <Verified size={14} />}{basisLabel[b.basis]}.</strong>{' '}
-        {basisNote[b.basis]}
-      </p>
+      <p class="meta rise">{b.industry} · <a class="link quiet" href={`https://${b.domain}`} rel="noopener" target="_blank">{b.domain}</a></p>
+      <p class="summary serif title-sm rise" style="--i:1">{b.summary}</p>
+      <p class="basis rise" style="--i:2"><SourceTag basis={b.basis} />. {basisNote[b.basis]}</p>
       <div class="actions rise" style="--i:3">
         <a class="btn primary" href={`${base}/brands/${brand.id}/guidelines.md`} download={`${brand.id}-tone-of-voice.md`}>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10" /></svg>Download guideline
+          <Icon name="download" />Download guideline
         </a>
         <button class="btn" type="button" id="copy" data-text={guideline}>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="2" /><path d="M3 10V4a1 1 0 0 1 1-1h6" /></svg>
-          <span class="label"><span class="a">Copy as Markdown</span><span class="b">Copied</span></span>
+          <Icon name="copy" />
+          <span class="swap"><span class="a">Copy as Markdown</span><span class="b">Copied</span></span>
         </button>
       </div>
     </header>
@@ -64,74 +64,62 @@ const near = similarVoices(point(brand), all.map(point)).map((s) => {
     {lead && (
       <figure class="lead rise" style="--i:4">
         <blockquote class="serif">{lead.text}</blockquote>
-        <figcaption>{b.name}{lead.source && <>, <a href={lead.source} rel="noopener" target="_blank">{host(lead.source)}</a></>}</figcaption>
+        <figcaption>{b.name}{lead.source && <>, <a class="link quiet" href={lead.source} rel="noopener" target="_blank">{host(lead.source)}</a></>}</figcaption>
       </figure>
     )}
 
     <section class="prose">
-      <h2>The voice</h2>
+      <h2 class="title-lg">The voice</h2>
       <Content />
     </section>
 
-    <section class="instrument">
-      <div class="readings">
-        <div class="ihead">
-          <h2>Where it sits</h2>
-          <a class="more" href={`${base}/about`}>What the scales mean</a>
-        </div>
-        <ol class="dims">
-          {dimensions.map((d, i) => {
-            const p = b.dimensions[d.id] as Position;
-            return (
-              <li style={`--p:${p}; --d:${i}`} class:list={[p < 3 ? 'l' : p > 3 ? 'r' : 'mid']}>
-                <span class="pole">{d.left}</span>
-                <span class="track" title={positionLabel(d, p)}>
-                  {[1, 2, 3, 4, 5].map((n) => <i class:list={{ on: n === p }} />)}
-                  <b class="marker" />
-                </span>
-                <span class="pole right">{d.right}</span>
-              </li>
-            );
-          })}
-        </ol>
-        <ul class="traitlist">
-          {b.traits.map((t) => (
-            <li>
-              <a class="chip" href={`${base}/?traits=${t}`}>{traitById.get(t)?.label}</a>
-              <span>{traitById.get(t)?.means}</span>
-            </li>
-          ))}
-        </ul>
+    <section class="card instrument">
+      <div class="ihead">
+        <h2 class="title-lg">Where it sits</h2>
+        <a class="link" href={`${base}/about`}>What the scales mean</a>
       </div>
+      <ol class="dims">
+        {dimensions.map((d, i) => (
+          <li><Scale dim={d} value={b.dimensions[d.id] as Position} index={i} /></li>
+        ))}
+      </ol>
+      <ul class="traitlist divided">
+        {b.traits.map((t) => (
+          <li>
+            <a class="chip" href={`${base}/?traits=${t}`}>{traitById.get(t)?.label}</a>
+            <span>{traitById.get(t)?.means}</span>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section class="pair">
-      <div class="panel">
-        <h3>Do</h3>
+      <div class="card">
+        <h3 class="title-md">Do</h3>
         <ul class="rules">{b.do.map((x) => <li>{x}</li>)}</ul>
       </div>
-      <div class="panel">
-        <h3>Don't</h3>
+      <div class="card">
+        <h3 class="title-md">Don't</h3>
         <ul class="rules dont">{b.dont.map((x) => <li>{x}</li>)}</ul>
       </div>
     </section>
 
     <section class="flow">
-      <h2>How it shifts</h2>
+      <h2 class="title-lg">How it shifts</h2>
       <dl class="tone">
-        {b.tone.map((t) => (<div><dt>{t.situation}</dt><dd>{t.shift}</dd></div>))}
+        {b.tone.map((t) => (<div class="divided"><dt class="serif title-sm">{t.situation}</dt><dd>{t.shift}</dd></div>))}
       </dl>
     </section>
 
     {rest.length > 0 && (
       <section class="flow">
-        <h2>More lines</h2>
+        <h2 class="title-lg">More lines</h2>
         <ul class="examples">
           {rest.map((e) => (
             <li>
-              <q class="serif">{e.text}</q>
+              <q class="serif title-md">{e.text}</q>
               {e.kind === 'quoted' ? (
-                <span class="cite">Quoted{e.source && <> from <a href={e.source} rel="noopener" target="_blank">{host(e.source)}</a></>}</span>
+                <span class="cite">Quoted{e.source && <> from <a class="link quiet" href={e.source} rel="noopener" target="_blank">{host(e.source)}</a></>}</span>
               ) : (
                 <span class="cite">Illustrative: written by us in this style, not by {b.name}</span>
               )}
@@ -141,8 +129,8 @@ const near = similarVoices(point(brand), all.map(point)).map((s) => {
       </section>
     )}
 
-    <footer class="sources">
-      <h2>Sources</h2>
+    <footer class="sources divided">
+      <h2 class="subhead">Sources</h2>
       <ul>
         {b.sources.map((s) => (
           <li><a href={s.url} rel="noopener" target="_blank">{s.title}<span aria-hidden="true"> ↗</span></a></li>
@@ -152,18 +140,10 @@ const near = similarVoices(point(brand), all.map(point)).map((s) => {
     </footer>
 
     {near.length > 0 && (
-      <section class="flow similar">
-        <h2>Similar voices</h2>
+      <section class="flow">
+        <h2 class="title-lg">Similar voices</h2>
         <div class="near">
-          {near.map(({ brand: o, how }) => (
-            <a class="card" href={`${base}/brands/${o.id}`}>
-              <Logo id={o.id} name={o.data.name} slug={o.data.logo} color={o.data.color} />
-              <span class="who">
-                <span class="name serif">{o.data.name}</span>
-                <span class="how">{how}</span>
-              </span>
-            </a>
-          ))}
+          {near.map(({ brand: o, how }) => <BrandCard brand={o} compact line={how} />)}
         </div>
       </section>
     )}
@@ -174,13 +154,14 @@ const near = similarVoices(point(brand), all.map(point)).map((s) => {
   document.addEventListener('astro:page-load', () => {
     const btn = document.getElementById('copy') as HTMLButtonElement | null;
     if (!btn) return;
+    const COPIED_FOR = 1600; // long enough to read "Copied"
     let t: number | undefined;
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(btn.dataset.text ?? '');
         btn.classList.add('done');
         clearTimeout(t);
-        t = window.setTimeout(() => btn.classList.remove('done'), 1600);
+        t = window.setTimeout(() => btn.classList.remove('done'), COPIED_FOR);
       } catch {
         btn.querySelector('.a')!.textContent = 'Copy failed';
       }
@@ -189,99 +170,52 @@ const near = similarVoices(point(brand), all.map(point)).map((s) => {
 </script>
 
 <style>
-  .brand { display: grid; gap: 96px; padding-top: 24px; max-width: 800px; }
-  h2 { font-size: 38px; line-height: 1.05; }
-
-  .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    justify-self: start;
-    margin-bottom: -64px;
-    padding: 8px 14px 8px 10px;
-    border-radius: var(--pill);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink);
-    transition: background var(--fast);
-  }
-  .back svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform var(--med) var(--spring); }
-  .back:hover { background: var(--surface); }
-  .back:hover svg { transform: translateX(-3px); }
+  .brand { max-width: var(--column); padding-top: var(--space-lg); }
+  /* Sits in the space above the heading block rather than pushing it down. */
+  .back { justify-self: start; margin: 0 0 calc(var(--section) * -1 + var(--space-xl)) calc(var(--space-xs) * -1); }
+  .back:hover :global(.icon) { transform: translateX(calc(var(--nudge) * -1)); }
 
   /* ---------- Intro: on the page, left-aligned with everything below it ---------- */
-  .intro { display: grid; justify-items: start; gap: 14px; padding-top: 32px; }
-  .intro :global(.logo) { margin-bottom: 18px; }
-  h1 { font-size: clamp(56px, 10vw, 104px); line-height: 0.9; }
-  .meta { color: var(--ink-3); font-size: 15px; }
-  .meta a { color: inherit; transition: color var(--fast); }
-  .meta a:hover { color: var(--ink); }
-  .summary { font-size: 26px; line-height: 1.3; max-width: 24em; margin-top: 10px; text-wrap: pretty; }
-  .basis { max-width: 36em; color: var(--ink-2); font-size: 15px; margin-top: 6px; text-wrap: pretty; }
-  /* The source reads as text, like the card's, not as a chip: chips are for traits you can filter by. */
-  .tag { font-weight: 600; color: var(--ink); }
-  .tag :global(.verified) { display: inline; vertical-align: -2px; margin-right: 4px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .btn svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .label { display: inline-grid; overflow: hidden; height: 1.3em; }
-  .label > span { grid-area: 1 / 1; transition: transform var(--med) var(--spring), opacity var(--fast); }
-  .label .b { transform: translateY(110%); opacity: 0; }
-  .done .label .a { transform: translateY(-110%); opacity: 0; }
-  .done .label .b { transform: none; opacity: 1; }
+  .intro { display: grid; justify-items: start; gap: var(--space-sm); padding-top: var(--space-xl); }
+  .intro :global(.logo) { margin-bottom: var(--space-md); }
+  h1 { font-size: var(--display-lg); line-height: 0.9; }
+  .meta { color: var(--ink-3); font-size: var(--text-md); }
+  .summary { max-width: 24em; margin-top: var(--space-xs); text-wrap: pretty; }
+  .basis { max-width: var(--measure); color: var(--ink-2); font-size: var(--text-md); text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
+  /* "Copy as Markdown" rolls up to "Copied". */
+  .swap { display: inline-grid; overflow: hidden; height: 1.3em; }
+  .swap > span { grid-area: 1 / 1; transition: transform var(--motion-press), opacity var(--motion-fade-fast); }
+  .swap .b { transform: translateY(110%); opacity: 0; }
+  .done .swap .a { transform: translateY(-110%); opacity: 0; }
+  .done .swap .b { transform: none; opacity: 1; }
 
   /* ---------- The brand's own words, large ---------- */
-  .lead { margin: 0; display: grid; gap: 18px; }
-  blockquote { margin: 0; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 500; max-width: 14em; text-wrap: balance; }
+  .lead { display: grid; gap: var(--space-md); }
+  blockquote { margin: 0; font-size: var(--display-sm); line-height: 1.08; letter-spacing: -0.02em; font-weight: 500; max-width: 14em; text-wrap: balance; }
   blockquote::before { content: '“'; }
   blockquote::after { content: '”'; }
-  figcaption { font-size: 15px; color: var(--ink-3); }
-  figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  figcaption, .cite { font-size: var(--text-sm); color: var(--ink-3); }
 
   /* ---------- Reading: on the page, comfortable measure ---------- */
-  .prose { display: grid; gap: 22px; max-width: 36em; }
-  .prose :global(p) { font-size: 19px; line-height: 1.65; color: var(--ink-2); }
+  .prose { display: grid; gap: var(--space-lg); max-width: var(--measure); }
+  .prose :global(p) { font-size: var(--text-xl); line-height: 1.65; color: var(--ink-2); }
   .prose :global(p:first-of-type) { color: var(--ink); }
 
   /* ---------- The instrument: a card, because it is one self-contained chart ---------- */
-  .instrument {
-    padding: 48px;
-    border-radius: var(--r-lg);
-    background: var(--surface);
-  }
-  .readings { display: grid; gap: 28px; }
-  .ihead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .more { font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
-  .dims { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .dims li { display: grid; grid-template-columns: 1fr minmax(140px, 260px) 1fr; gap: 20px; align-items: center; min-height: 40px; }
-  .pole { font-size: 15px; color: var(--ink-3); text-align: right; transition: color var(--fast); }
-  /* The end a brand leans towards reads in ink, so the row reads as a sentence. */
-  .dims li.l .pole:not(.right), .dims li.r .pole.right { color: var(--ink); font-weight: 500; }
-  .pole.right { text-align: left; }
-  .track { position: relative; display: flex; justify-content: space-between; align-items: center; height: 18px; }
-  .track::before { content: ''; position: absolute; left: 3px; right: 3px; height: 1.5px; background: var(--surface-2); }
-  .track i { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--surface-2); }
-  .marker {
-    position: absolute;
-    left: calc((var(--p) - 1) / 4 * (100% - 16px));
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--ink);
-    box-shadow: 0 0 0 5px var(--surface);
-    animation: slide 900ms var(--spring) both;
-    animation-delay: calc(240ms + var(--d) * 70ms);
-  }
-  @keyframes slide { from { left: calc(50% - 8px); transform: scale(0.4); opacity: 0; } }
-  .traitlist { list-style: none; margin: 0; padding: 22px 0 0; border-top: 1.5px solid var(--surface-2); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 24px; }
-  .traitlist li { display: grid; justify-items: start; gap: 6px; }
-  .traitlist span { font-size: 14px; color: var(--ink-2); }
+  .instrument { display: grid; gap: var(--space-lg); }
+  .ihead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); flex-wrap: wrap; }
+  .ihead .link { font-size: var(--text-sm); }
+  .dims { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); }
+  .traitlist { list-style: none; margin: 0; padding: var(--space-lg) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-md) var(--space-lg); }
+  .traitlist li { display: grid; justify-items: start; gap: var(--space-xs); }
+  .traitlist span { font-size: var(--text-sm); color: var(--ink-2); }
 
-  /* ---------- Do and don't: two panels, because they are read against each other ---------- */
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .panel { display: grid; align-content: start; gap: 20px; padding: 40px; border-radius: var(--r-lg); background: var(--surface); }
-  h3 { font-size: 30px; }
-  .rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .rules li { position: relative; padding-left: 28px; font-size: 16px; }
+  /* ---------- Do and don't: two cards, because they are read against each other ---------- */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+  .pair .card { display: grid; align-content: start; gap: var(--space-lg); }
+  .rules { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+  .rules li { position: relative; padding-left: 28px; }
   .rules li::before {
     content: '';
     position: absolute;
@@ -293,50 +227,28 @@ const near = similarVoices(point(brand), all.map(point)).map((s) => {
     border-bottom: 2px solid var(--ink);
     transform: rotate(-45deg);
   }
-  .rules.dont li::before { width: 11px; height: 2px; border: 0; background: var(--ink-3); transform: none; top: 0.75em; }
+  .rules.dont li::before { height: 2px; border: 0; background: var(--ink-3); transform: none; top: 0.75em; }
 
   /* ---------- Flowing sections: on the page ---------- */
-  .flow { display: grid; gap: 28px; }
-  .tone { margin: 0; display: grid; }
-  .tone div { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding-block: 22px; border-top: 1.5px solid var(--surface-2); }
-  .tone dt { font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.25; }
-  .tone dd { margin: 0; color: var(--ink-2); font-size: 17px; padding-top: 2px; }
+  .tone { display: grid; }
+  .tone div { display: grid; grid-template-columns: 240px 1fr; gap: var(--space-lg); padding-block: var(--space-lg); }
+  .tone dd { color: var(--ink-2); font-size: var(--text-lg); }
 
-  .examples { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
-  .examples li { display: grid; gap: 10px; }
-  q { font-size: 32px; line-height: 1.2; letter-spacing: -0.015em; quotes: '“' '”'; }
-  .cite { font-size: 14px; color: var(--ink-3); }
-  .cite a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .examples { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xl); }
+  .examples li { display: grid; gap: var(--space-xs); }
+  q { line-height: 1.2; letter-spacing: -0.015em; quotes: '“' '”'; }
 
-  .sources { display: grid; gap: 12px; padding-top: 32px; border-top: 1.5px solid var(--surface-2); }
-  .sources h2 { font: 600 15px/1.2 var(--sans); letter-spacing: 0; }
-  .sources ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
-  .sources a { color: var(--ink-2); transition: color var(--fast); }
+  .sources { display: grid; gap: var(--space-sm); padding-top: var(--space-xl); }
+  .sources ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2xs); font-size: var(--text-md); }
+  .sources a { color: var(--ink-2); transition: color var(--motion-fade-fast); }
   .sources a:hover { color: var(--ink); }
-  .sources p { color: var(--ink-3); font-size: 14px; }
+  .sources p { color: var(--ink-3); font-size: var(--text-sm); }
 
-  /* One brand per card; the line under the name says how its voice differs. */
-  .near { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .near .card {
-    display: flex; align-items: center; gap: 16px; padding: 18px;
-    border-radius: var(--r-lg); background: var(--surface);
-    transition: transform var(--med) var(--spring);
-  }
-  .near .card:hover { transform: translateY(-3px); }
-  .near .card:active { transform: scale(0.985); }
-  .who { display: grid; gap: 2px; min-width: 0; }
-  .name { font-size: 24px; line-height: 1.1; }
-  .how { font-size: 14px; color: var(--ink-3); }
+  .near { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
 
   @media (max-width: 760px) {
-    .near { grid-template-columns: 1fr; }
-    .brand { gap: 72px; }
-    .instrument { padding: var(--pad); }
-    .dims li { grid-template-columns: 1fr 104px 1fr; gap: 10px; }
-    .pole { font-size: 13.5px; }
-    .pair { grid-template-columns: 1fr; }
-    .panel { padding: var(--pad); }
-    .tone div { grid-template-columns: 1fr; gap: 6px; }
-    q { font-size: 26px; }
+    .near, .pair { grid-template-columns: 1fr; }
+    .tone div { grid-template-columns: 1fr; gap: var(--space-2xs); }
+    q { font-size: var(--title-sm); }
   }
 </style>

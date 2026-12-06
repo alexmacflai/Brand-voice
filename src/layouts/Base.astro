@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
+import Tooltip from '../components/Tooltip.astro';
 
 interface Props { title?: string; description?: string }
 const { title, description = 'How brands sound: browse tone of voice, read how each brand writes, take the guidelines with you.' } = Astro.props;
@@ -95,54 +96,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           history.back();
         }
       }, { capture: true });
-
-      // Tooltips follow the pointer. Any element with data-tip gets one. It sits
-      // wholly above the pointer, or wholly below when there is no room above,
-      // centred on it, and slides sideways only as far as the window edge needs.
-      // Touch has no hover, so the same text is in the markup for everyone.
-      const GAP = 14, EDGE = 12;
-      let tip: HTMLDivElement | null = null;
-      let current: HTMLElement | null = null;
-      const tipFor = () => {
-        if (!tip || !tip.isConnected) {
-          tip = document.createElement('div');
-          tip.className = 'tip';
-          tip.setAttribute('aria-hidden', 'true');
-          document.body.append(tip);
-        }
-        return tip;
-      };
-      const place = (x: number, y: number) => {
-        const t = tipFor();
-        const { width: w, height: h } = t.getBoundingClientRect();
-        const left = Math.min(Math.max(x - w / 2, EDGE), innerWidth - EDGE - w);
-        const below = y - GAP - h < EDGE;
-        t.style.transform = `translate(${Math.round(left)}px, ${Math.round(below ? y + GAP + 8 : y - GAP - h)}px)`;
-        t.dataset.side = below ? 'below' : 'above';
-      };
-      document.addEventListener('pointerover', (e) => {
-        if (e.pointerType === 'touch') return;
-        const el = (e.target as Element).closest<HTMLElement>('[data-tip]');
-        if (!el || el === current) return;
-        current = el;
-        const t = tipFor();
-        t.textContent = el.dataset.tip!;
-        place(e.clientX, e.clientY);
-        t.classList.add('on');
-        const move = (m: PointerEvent) => place(m.clientX, m.clientY);
-        const leave = () => { t.classList.remove('on'); el.removeEventListener('pointermove', move); current = null; };
-        el.addEventListener('pointermove', move);
-        el.addEventListener('pointerleave', leave, { once: true });
-      });
-      document.addEventListener('astro:before-swap', () => { tip?.classList.remove('on'); current = null; });
-
     </script>
   </head>
   <body>
     <header class="top page">
       <a href={`${base}/`} class="wordmark serif" aria-label="brand voice, home">brand voice</a>
       <nav>
-        <a href={`${base}/about`} class="navlink">How we describe voice</a>
+        <a href={`${base}/about`} class="ghost">How we describe voice</a>
       </nav>
     </header>
     <main>
@@ -151,6 +111,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <footer class="foot page">
       <p class="micro">Brand names and logos belong to their owners. Not affiliated with any brand listed.</p>
     </footer>
+    <Tooltip />
   </body>
 </html>
 
@@ -159,18 +120,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-block: 28px;
+    padding-block: var(--space-lg);
     view-transition-name: top;
   }
-  .wordmark { font-size: 24px; font-weight: 500; letter-spacing: -0.025em; }
-  .navlink {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink);
-    padding: 10px 16px;
-    border-radius: var(--pill);
-    transition: background var(--fast), color var(--fast);
-  }
-  .navlink:hover { background: var(--surface); color: var(--ink); }
-  .foot { padding-block: 96px 48px; }
+  .wordmark { font-size: var(--title-sm); font-weight: 500; letter-spacing: -0.025em; }
+  .foot { padding-block: var(--section) var(--space-2xl); }
 </style>

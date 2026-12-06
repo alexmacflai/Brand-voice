@@ -17,7 +17,19 @@ The tokens live in [src/styles/motion.css](../../src/styles/motion.css), generat
 - **Kinds:** `spatial` springs move, scale and resize; `effects` springs change opacity and colour and never overshoot.
 - **Easing and duration** (`--md-easing-*`, `--md-duration-*`): Material 3's cubic-bezier curves and durations (short1 50ms to extra-long4 1000ms), for small state changes that don't need a spring.
 
-The older `--spring`, `--ease`, `--fast`, `--med` and `--slow` in [global.css](../../src/styles/global.css) still drive hovers, presses and entrances.
+Nothing uses these directly except page transitions. Everything else uses a token named for its job, in [global.css](../../src/styles/global.css), so the same kind of movement always looks the same. Each holds a duration and an easing, for a `transition` or `animation` shorthand:
+
+| Token | Spring | For |
+|---|---|---|
+| `--motion-press` | expressive fast spatial | hovers, presses, markers, the segmented thumb, small pops |
+| `--motion-move` | standard default spatial | a panel opening or anything changing size |
+| `--motion-enter` | standard slow spatial | content rising in on the first visit |
+| `--motion-settle` | expressive slow spatial | scale markers sliding to their place |
+| `--motion-fade-fast` | standard fast effects | colour changes on hover |
+| `--motion-fade` | standard default effects | something appearing, such as the tooltip |
+| `--motion-draw` | emphasized decelerate, 1000ms | a line drawing itself |
+
+`--stagger` (50ms) spaces items that enter one after another and `--hover-delay` (100ms) holds a tooltip back. Hovered things move by `--nudge` (`--lift` raises them), press with `--press` (`--press-surface` for cards) and tilt with `--wiggle`. The hand-tuned `--spring`, `--ease`, `--fast`, `--med` and `--slow` are gone.
 
 ## Page transitions
 
