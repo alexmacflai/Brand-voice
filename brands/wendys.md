@@ -2,37 +2,43 @@
 name: "Wendy's"
 domain: "wendys.com"
 industry: "Fast food"
-summary: "Casual, quick and a bit cheeky: the fast-food chain that talks back, with deals in plain words."
-basis: "analysis"
+summary: "Loud, sassy and self-mocking: capital-letter hype, cheeky FAQ answers and jokes at its own expense, with the menu and prices kept plain."
+basis: analysis
 color: "#e2203d"
-dimensions: { humour: 3, formality: 5, respect: 3, energy: 4, language: 2 }
-traits: [playful, conversational, bold]
+dimensions: { humour: 5, formality: 5, respect: 4, energy: 5, language: 2 }
+traits: [playful, conversational, bold, witty]
 do:
-  - "Use short, casual lines with a little slang."
-  - "Answer like a person (“Yup”)."
-  - "Turn practical info into a friendly offer to help."
-  - "Keep calls to action blunt."
+  - Answer FAQs with attitude ("Where have you BEEN?!").
+  - Laugh at yourself first ("After ghosting the UK for TWO DECADES (our bad)").
+  - Shout key words in capitals and stack punctuation (?!).
+  - Use everyday slang and short sentences; it averages about 9 words.
+  - Keep menu names, prices, times and legal notes plain.
 dont:
-  - "Don’t sound corporate."
-  - "Don’t bury the deal."
-  - "Don’t let a joke punch down at customers."
+  - Never sound like a polite family restaurant brochure.
+  - Don't punch down at customers; the sass is affectionate.
+  - Don't joke inside allergy, price or legal notes.
 tone:
-  - situation: "Website and app"
-    shift: "Casual and upbeat, deal-led."
-  - situation: "Promotions"
-    shift: "Festive and nostalgic, with urgency."
-  - situation: "Social"
-    shift: "Known for sharper, roasting replies; not scored here."
+  - situation: "Home and offers"
+    shift: "Loud and festive, with capitals and \"you're welcome!\"."
+  - situation: "FAQ"
+    shift: "Sassiest: every answer has a joke, then the fact."
+  - situation: "About and errors"
+    shift: "Warmer about quality; the 404 is an arcade game."
 examples:
-  - { text: "Yup, that’s the deal.", kind: quoted, source: "https://www.wendys.com/" }
-  - { text: "Nostalgia is officially back on the menu", kind: quoted, source: "https://www.wendys.com/" }
-  - { text: "Think you know it all? Now you can prove it.", kind: quoted, source: "https://www.wendys.com/" }
-  - { text: "Allergens. Calories. Ingredients. Let’s find something that checks all your boxes.", kind: quoted, source: "https://www.wendys.com/" }
+  - { text: "either way we've sorted Christmas for you, you're welcome!", kind: quoted, source: "https://www.wendys.com/en-gb/" }
+  - { text: "After ghosting the UK for TWO DECADES (our bad), we came back in 2021.", kind: quoted, source: "https://www.wendys.com/en-gb/faq-page-uk" }
+  - { text: "Oh, you haven't heard about our Biggie Bag yet? Where have you BEEN?!", kind: quoted, source: "https://www.wendys.com/en-gb/faq-page-uk" }
+  - { text: "It's the best deal since people started exchanging money for food.", kind: quoted, source: "https://www.wendys.com/en-gb/faq-page-uk" }
+  - { text: "Turn this 404 into a 444 in the game below!", kind: quoted, source: "https://www.wendys.com/en-gb/nope-xyz" }
 sources:
-  - { title: "wendys.com home page", url: "https://www.wendys.com/" }
-reviewed: 2026-12-05
+  - { title: "Wendy's UK home page", url: "https://www.wendys.com/en-gb/" }
+  - { title: "Wendy's UK FAQ", url: "https://www.wendys.com/en-gb/faq-page-uk" }
+  - { title: "Who we are", url: "https://www.wendys.com/en-gb/who-we-are" }
+  - { title: "What's new", url: "https://www.wendys.com/en-gb/whats-new" }
+  - { title: "Wendy's UK 404 page", url: "https://www.wendys.com/en-gb/nope-xyz" }
+reviewed: 2026-12-06
 ---
 
-Wendy's publishes no voice guide. This is our reading of its own copy. On its own site the voice is casual and lightly cheeky; it is far better known for sharper replies on social media, which we don't score because the method scores the everyday voice.
+Wendy's publishes no public voice guide; this entry is our analysis of its UK home, FAQ, about and menu pages and its error page. wendys.com redirected to the UK site from the browser we used, so this sample is the UK voice; the US site and its famous social accounts may differ.
 
-Read this entry as the baseline Wendy's voice. Its social voice would sit further towards funny and irreverent.
+It is loud, sassy and self-mocking, with a joke in nearly every FAQ answer. Menu names, prices and legal notes stay plain.
