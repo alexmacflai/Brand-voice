@@ -1,40 +1,42 @@
 ---
-name: Penguin
-domain: penguin.co.uk
+name: "Penguin"
+domain: "penguin.co.uk"
 industry: "Publishing"
-summary: Warm and inclusive about reading, proud of its history, and plain and courteous in its FAQs.
+summary: "Warm, British and bookish: a story about a railway platform, books for everyone, and clear, polite answers."
 basis: analysis
 color: "#ff6600"
 dimensions: { humour: 2, formality: 3, respect: 1, energy: 3, language: 3 }
 traits: [warm, inclusive, helpful]
 do:
-  - Talk about books as something for everyone.
-  - Use playful repetition to describe what books do.
-  - Tell the founding story of good books at a fair price.
-  - Keep FAQs courteous and direct.
+  - "Tell the founding story with a light touch (\"in 1934, to be precise\")."
+  - "Repeat the mission plainly: books for everyone."
+  - "Use British spelling and full, well-punctuated sentences (about 14 words on average)."
+  - "Answer FAQs politely, give the reason for a no, and say what happens instead."
+  - "Ask readers a simple question (\"What do you want to read?\")."
 dont:
-  - Don't be literary-snobbish.
-  - Don't hide policies; explain the reason in a clause.
-  - Don't oversell individual titles in brand copy.
+  - "Never sound snobbish about what people read."
+  - "Don't use marketing hype about \"must-read\" books in help text."
+  - "Don't refuse a request without saying why or what else to do."
 tone:
-  - situation: "Brand"
-    shift: "Warm, celebratory and inclusive."
-  - situation: "FAQs"
-    shift: "Courteous and practical."
+  - situation: "Home and discovery"
+    shift: "Warm and inviting."
+  - situation: "About"
+    shift: "Storytelling with gentle humour and pride."
+  - situation: "Help and FAQ"
+    shift: "Polite and plain, with reasons."
 examples:
+  - { text: "What do you want to read?", kind: quoted, source: "https://www.penguin.co.uk/" }
   - { text: "We make books for everyone, because a book can change anyone.", kind: quoted, source: "https://www.penguin.co.uk/" }
-  - { text: "The one you can’t put down.", kind: quoted, source: "https://www.penguin.co.uk/about/who-we-are" }
-  - { text: "The one that makes you laugh out loud.", kind: quoted, source: "https://www.penguin.co.uk/about/who-we-are" }
+  - { text: "What was needed, he realised, were quality books at a reasonable price.", kind: quoted, source: "https://www.penguin.co.uk/about/who-we-are" }
+  - { text: "Penguin has always, always made books for everyone.", kind: quoted, source: "https://www.penguin.co.uk/about/who-we-are" }
   - { text: "We cannot give out personal mail or email addresses for our authors.", kind: quoted, source: "https://www.penguin.co.uk/about/useful-links/faqs" }
-  - { text: "Most agents will ask you to submit your manuscript digitally.", kind: quoted, source: "https://www.penguin.co.uk/about/useful-links/faqs" }
-  - { text: "The one you read twice. The one you lent and never got back.", kind: illustrative }
 sources:
   - { title: "penguin.co.uk home page", url: "https://www.penguin.co.uk/" }
-  - { title: "Penguin: who we are", url: "https://www.penguin.co.uk/about/who-we-are" }
+  - { title: "Who we are", url: "https://www.penguin.co.uk/about/who-we-are" }
   - { title: "Penguin FAQs", url: "https://www.penguin.co.uk/about/useful-links/faqs" }
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
-Penguin publishes no voice guide; this entry is our analysis of its public copy. Designers know it for its cover design and the classic three-band grid.
+Penguin publishes no voice guide; this entry is our analysis of its UK home page, its who-we-are page and its FAQs.
 
-The voice is warm and inclusive about reading, proud of its founding promise of good books at a fair price, and plain when it answers questions.
+The voice is warm and bookish. It has the longest sentences in this batch (about 14 words on average), British spelling and careful punctuation. The founding story has a gentle wink, and FAQ answers explain each no.

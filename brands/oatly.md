@@ -1,37 +1,43 @@
 ---
-name: Oatly
-domain: oatly.com
-industry: Food and drink
-summary: A self-aware challenger that picks fights with dairy, laughs at itself and refuses to sound like a brand.
+name: "Oatly"
+domain: "oatly.com"
+industry: "Food and drink"
+summary: "Self-aware, chatty and a bit absurd: an oat drink company that jokes about itself while explaining its ingredients plainly."
 basis: analysis
 color: "#000000"
-dimensions: { humour: 5, formality: 5, respect: 5, energy: 4, language: 4 }
+dimensions: { humour: 4, formality: 5, respect: 4, energy: 3, language: 3 }
 traits: [rebellious, playful, humble, conversational]
 do:
-  - Write like a person with an opinion, talking straight to the reader.
-  - Make fun of yourself, your packaging and the act of advertising.
-  - Name the skepticism out loud and use it as material.
-  - Keep a point of view in every line.
+  - "Make fun of yourself and of brand marketing (\"We made an entire website, just to explain.\")."
+  - "Write in a chatty first person, with asides like \"if you ask us\"."
+  - "Answer real questions with facts first and a joke nearby."
+  - "Use lower case and odd phrasing where a normal brand would be tidy."
+  - "Say what you don't know (\"We can't really know.\")."
 dont:
-  - Don't list product virtues solemnly.
-  - Don't make comparison claims you can't back with evidence; the UK ad regulator upheld complaints about some of Oatly's.
-  - Don't let a fixed template flatten it; the attitude matters more than consistency.
+  - "Never sound corporate, polished or self-important."
+  - "Don't let the jokes blur nutrition or allergen facts."
+  - "Don't brag without undercutting it."
 tone:
-  - situation: "Packaging and ads"
-    shift: "Loudest and silliest; long, chatty copy is fine."
-  - situation: "Mission and climate"
-    shift: "Still frank, but sincere and backed by facts."
+  - situation: "Home and brand"
+    shift: "Rambling, self-mocking and absurd."
+  - situation: "Planet and mission"
+    shift: "Earnest underneath, still chatty."
+  - situation: "FAQ"
+    shift: "Plain facts with the odd joke at the start."
 examples:
-  - { text: "Oatly Who?", kind: quoted, source: "https://www.oatly.com/" }
-  - { text: "Pee for the Planet", kind: quoted, source: "https://www.oatly.com/" }
-  - { text: "This is an oat drink. We could tell you it's life-changing, but you'd stop reading.", kind: illustrative }
+  - { text: "We made an entire website, just to explain.", kind: quoted, source: "https://www.oatly.com/oatly-who" }
+  - { text: "a pretty attractive proposition, if you ask us.", kind: quoted, source: "https://www.oatly.com/oatly-who" }
+  - { text: "We can't really know.", kind: quoted, source: "https://www.oatly.com/oatly-who" }
+  - { text: "Everything goes bad eventually, just look at your favorite sitcoms", kind: quoted, source: "https://www.oatly.com/random-answers" }
+  - { text: "Our oat base is just oats and water.", kind: quoted, source: "https://www.oatly.com/random-answers" }
 sources:
   - { title: "oatly.com home page", url: "https://www.oatly.com/" }
+  - { title: "Oatly who?", url: "https://www.oatly.com/oatly-who" }
+  - { title: "Random answers (FAQ)", url: "https://www.oatly.com/random-answers" }
   - { title: "LBB: How Oatly's spirit of Jantelagen conquered the world", url: "https://www.lbbonline.com/news/how-oatlys-spirit-of-jantelagen-conquered-the-world" }
-  - { title: "MarketSmiths on Oatly's self-deprecating copy", url: "https://www.marketsmiths.com/2019/gotaltmilk-the-oat-milk-wars-read-on-for-swedish-milk-scandal-and-the-joys-of-putting-down-your-brand/" }
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
-Oatly has no public voice guide; its creative director has said it has no brand guidelines at all and describes the approach as "consistently inconsistent". What holds it together is an attitude: Swedish modesty, frankness, silliness, and a willingness to argue with the dairy industry.
+Oatly publishes no public voice guide; this entry is our analysis of its home page, its "Oatly who?" page and its FAQ, which it calls Random answers. An LBB article gives background on its self-deprecating style.
 
-Read it as a voice for challengers. It works when the product is new enough that people need persuading and when the brand can take a joke at its own expense.
+The voice is self-aware and chatty. It mocks its own website and mission statement, admits what it doesn't know, and still gives ingredient answers plainly. On its own site it is calmer than its famous packaging and ads.

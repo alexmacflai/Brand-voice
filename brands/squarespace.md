@@ -1,42 +1,44 @@
 ---
-name: Squarespace
-domain: squarespace.com
+name: "Squarespace"
+domain: "squarespace.com"
 industry: "Design software"
-summary: Confident and encouraging for entrepreneurs, with a design-first belief stated as plainly as a slogan.
+summary: "Polished and aspirational: short, confident lines about making ideas real, with plain, reassuring answers on pricing."
 basis: analysis
 logo: squarespace
 color: "#000000"
 dimensions: { humour: 1, formality: 3, respect: 1, energy: 4, language: 2 }
 traits: [optimistic, bold, minimal]
 do:
-  - Write short, aspirational headlines about what a website makes possible.
-  - State beliefs about design as short principles.
-  - "Remove friction from calls to action: free, no card."
+  - "Lead with short, aspirational headlines (\"A website makes it real\")."
+  - "Address the entrepreneur directly (\"You deserve a website that can do it all.\")."
+  - "Answer pricing questions with \"Yes.\" or a plain fact first."
+  - "Use few contractions and clean, polished sentences."
+  - "Remove risk in plain words (\"No credit card required.\")."
 dont:
-  - Don't make jokes; the confidence is in the design.
-  - Don't use long sentences in headlines.
-  - Don't talk down to first-time business owners.
+  - "Never sound scrappy, jokey or unpolished."
+  - "Don't hide trial or cancellation terms."
+  - "Don't use technical web jargon in marketing."
 tone:
   - situation: "Marketing"
-    shift: "Aspirational and encouraging."
-  - situation: "Company values"
-    shift: "Short, declarative principles."
-  - situation: "Help"
-    shift: "Neutral and thorough."
+    shift: "Aspirational and polished."
+  - situation: "Company"
+    shift: "Formal, values-led and proud of design."
+  - situation: "Pricing and help"
+    shift: "Plain, reassuring answers."
 examples:
   - { text: "A website makes it real", kind: quoted, source: "https://www.squarespace.com/" }
-  - { text: "Start for free. No credit card required.", kind: quoted, source: "https://www.squarespace.com/" }
-  - { text: "Design is not a luxury.", kind: quoted, source: "https://www.squarespace.com/about/company" }
-  - { text: "Be the customer.", kind: quoted, source: "https://www.squarespace.com/about/company" }
+  - { text: "You deserve a website that can do it all.", kind: quoted, source: "https://www.squarespace.com/" }
+  - { text: "We believe design is the ultimate competitive advantage.", kind: quoted, source: "https://www.squarespace.com/about/company" }
+  - { text: "Yes. You can upgrade, downgrade, or cancel your plan at any time.", kind: quoted, source: "https://www.squarespace.com/pricing" }
   - { text: "In-depth articles and videos on everything Squarespace.", kind: quoted, source: "https://support.squarespace.com/hc/en-us" }
-  - { text: "Your shop is open. Share the link and make your first sale.", kind: illustrative }
 sources:
   - { title: "squarespace.com home page", url: "https://www.squarespace.com/" }
-  - { title: "Squarespace company page", url: "https://www.squarespace.com/about/company" }
+  - { title: "About Squarespace", url: "https://www.squarespace.com/about/company" }
+  - { title: "Squarespace pricing", url: "https://www.squarespace.com/pricing" }
   - { title: "Squarespace help centre", url: "https://support.squarespace.com/hc/en-us" }
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
-Squarespace publishes brand-usage rules for others but no voice guide for its own writing; this entry is our analysis of its public copy.
+Squarespace publishes no voice guide; this entry is our analysis of its home, company and pricing pages and its help centre. The pricing FAQ stands in for help text.
 
-The voice is confident and spare, matching the templates it sells. Its values read as slogans, "Design is not a luxury", and its marketing promises that a website turns an idea into a real business.
+The voice is polished and aspirational, with very few contractions. Headlines are short and confident, the company page is values-led, and pricing answers begin with a plain "Yes."
